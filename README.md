@@ -1,25 +1,128 @@
-欢迎访问萌芽の资料库，本页面由管理员AME维护并更新。
+<div align="center">
+  <img src="images/favicon-192x192.png" width="112" height="112" alt="萌芽の资料库 · 霜地主题图标">
+</div>
 
-将站长所热爱的（主要是动漫游戏相关）藏了起来，期待着被发掘...
+<h1 align="center">萌芽の资料库</h1>
 
-本站可通过以下域名地址访问。
+<p align="center">专注动画、游戏等内容的转载与分享<br>纯静态 HTML / CSS / JavaScript 站点，无需构建，随主题而变。</p>
 
-[AMEMOES.COM](https://amemoes.com/) / AMEMOES.CN / AMEMOES.COM.CN / AMEMOES.MOE
+<p align="center">
+  <a href="http://amemoes.com.cn/">在线访问</a> ·
+  <a href="changelog.html">版本记录</a> ·
+  <a href="CHANGELOG.md">更新日志</a>
+</p>
 
-站可通过以下链接获取搬运动态。
+## 项目简介
 
-[萌芽（AMEMOES）项目总表](https://kdocs.cn/l/cgSZOsLx9Jxd)
+这里是 **萌芽の资料库（AMEMOES）** 的站点源代码。它是一个轻量、纯静态的个人导航页：把站长喜欢的动画、游戏等内容整理成若干张入口卡片，同时展示搬运内容索引、相关站点和群组入口。
 
-本站可通过以下配套站点获取资料。
+整个站点不依赖框架、打包工具、第三方字体或 CDN，克隆后即可直接预览，也可以放进任意静态空间托管。
 
-[萌芽（AMEMOES）相关站点](https://kdocs.cn/l/cadl0Uh2cCl1)
+## 在线访问
 
-本站除博客外还欢迎加入QQ群组来聊天灌水。
+- 主域名：[AMEMOES.COM.CN](http://amemoes.com.cn/)
+- 其他域名：`AMEMOES.COM`、`AMEMOES.CN`、`AMEMOES.MOE`
+- 搬运内容索引：[萌芽（AMEMOES）项目总表](https://kdocs.cn/l/cgSZOsLx9Jxd)
+- 配套站点：[萌芽（AMEMOES）相关站点](https://kdocs.cn/l/cadl0Uh2cCl1)
+- 群组：[QQ群组](https://qm.qq.com/q/ggdiwYFR5u) / [TG公告栏](https://t.me/AME_MOE_MOES)
+- 联系邮箱：[amemoes@outlook.com](mailto:amemoes@outlook.com)
 
-[QQ群组](https://qm.qq.com/q/ggdiwYFR5u)
+## 页面与功能
 
-*本站网页为**静态页面**，请再次访问时使用Ctrl+F5刷新本页面获取最新页面。*
+- **导航首页 `index.html`**：渐变首屏与角色头像、欢迎语、访问域名、内容索引、相关站点、群组入口、站点说明与页脚信息。
+- **版本历史 `changelog.html`**：版本概况、正式版本区、测试版本归档、按日归并的更新记录与版本号规则说明。测试版本归档默认折叠并支持键盘展开。
+- **主题与外观**：右下角「主题」悬浮窗提供主题配色与外观模式选择，也会显示当前状态。
+- **持久化与同步**：主题与外观分别写入 `localStorage`，刷新或打开同源的另一页时保持一致，多个标签页之间也会同步更新。
+- **细节体验**：跳过导航链接、键盘焦点样式、语义化标题层级、外部链接新窗口打开与 `noopener noreferrer`。
 
-**如对站点内容有任何疑问，请联系站点管理员：amemoes@outlook.com （任何盈利推广邮件均不回复。)**
+## 主题与外观
 
-本页面于2024年10月1日更新。国庆节快乐！热烈祝贺中华人民共和国成立75周年！祝愿伟大的祖国更加繁荣昌盛！
+三套主题均配有完整的浅色、深色变量，默认主题为「霜地」。
+
+| 主题 | 主题色 | 视觉特征 |
+| --- | --- | --- |
+| **霜地**（默认） | `#E2F0CB` | 霜白、浅绿与雾松绿；清透、轻盈 |
+| **霞绯** | `#FF6B6B` | 绯红、暖杏与莓紫；像晚霞落在暗红上 |
+| **梨花白** | `#F8F5F0` | 梨花白、淡紫灰与暖金；柔和、安静 |
+
+外观支持 **跟随系统 / 浅色 / 深色** 三项。配色与外观切换时优先通过 `document.startViewTransition()` 做整页柔和交叉淡入淡出；不支持该 API 的浏览器直接切换，功能不受影响。
+
+首屏使用主题变量生成三色渐变，叠加细密的霜点 / 星点纹样、斜向光束与缓慢漂移的半透明柔光。组件、边框、按钮、头像光环、阴影与各种快捷入口都跟当前主题联动；所有相关动效均遵循 `prefers-reduced-motion` 设置。
+
+> **配色来源**：本项目主题配色源自 [中国色](https://zhongguose.com/)（[zhongguose.com](https://zhongguose.com/)）。站点页脚、主题面板与样式注释中均已注明来源。
+
+## 项目结构
+
+```text
+.
+├── index.html              首页（内联基础样式与主题变量）
+├── changelog.html          版本历史页（与首页共享主题与外观设置）
+├── appearance.css          三套主题配色、渐变、纹样、外观悬浮窗与过渡样式
+├── appearance.js           主题 / 外观状态、持久化、同步与 View Transitions
+├── CHANGELOG.md            版本记录维护底稿
+├── README.md               本文件
+└── images/
+    ├── apple-touch-icon.png  180 × 180 Apple Touch 图标（全幅不透明）
+    ├── favicon.ico           多尺寸 ICO：16 / 32 / 48 / 64 / 128 / 256px
+    ├── favicon-16x16.png     16px PNG 图标
+    ├── favicon-32x32.png     32px PNG 图标
+    ├── favicon-48x48.png     48px PNG 图标
+    ├── favicon-192x192.png   192px PNG 图标
+    ├── favicon-512x512.png   512px PNG 图标
+    ├── mascot.png            首屏角色立绘（PNG 回退）
+    └── mascot.webp           首屏角色立绘（WebP 优先）
+```
+
+## 本地预览
+
+无需安装依赖或执行构建。推荐在项目根目录启动任意静态文件服务器：
+
+```bash
+git clone https://github.com/AMEMOES/AMEMOES.git
+cd AMEMOES
+python -m http.server 8000
+```
+
+然后打开 <http://localhost:8000/>。直接双击 `index.html` 也可以浏览；使用本地服务器时 `localStorage` 的行为更接近正式部署环境。
+
+如果使用 HTTP 服务器，至少需要能正常返回静态文件的 HTML、CSS、JavaScript、PNG、WebP 和 ICO。
+
+## 部署
+
+这是一个纯静态站点，**没有构建步骤，也没有环境变量或后端服务**。将项目根目录的全部文件按原目录结构放到静态托管根目录，确保 `index.html` 与 `images/` 位于同一级即可。
+
+- GitHub Pages：可在仓库 `Settings → Pages` 中选择从 `main` 分支根目录部署。
+- 其他平台：Cloudflare Pages、Vercel、Netlify 或自建静态服务器均可，直接指定仓库根目录即可。
+- 站点内路径全部是相对路径；迁移时请保留 `images/` 目录及其中文件名。
+- 更新图标后，可调整两页 `<link rel="icon">` 的 `?v=` 参数以刷新浏览器缓存。
+
+## 主题与主题变量
+
+- 页面的基础主题变量位于 `index.html` 与 `changelog.html` 的 `<style>` 区块中；三套主题的完整浅深配色与衍生色规则位于 `appearance.css`。
+- 主题用 `data-palette="shuangdi | xiafei | lihua"` 区分，外观用 `data-mode="light | dark"` 区分；`appearance.js` 会在页面渲染前同步状态，避免首屏闪烁。
+- 偏好的存储键为 `mengya.theme.palette` 与 `mengya.appearance`。旧版默认主题编号 `mengya` 会自动解析为当前默认主题「霜地」。
+- 主题变量同时控制文字、卡片、按钮、边框、阴影、头像光环与首屏渐变；新增主题时建议沿用这一变量结构并检查浅深两套对比度。
+
+## 技术与可访问性
+
+- **技术栈**：语义化 HTML5、原生 CSS（自定义属性、`color-mix()`、多层渐变、`@keyframes`）与原生 JavaScript；无第三方运行时依赖。
+- **响应式**：适配从 320px 小屏到 1440px 以上桌面宽度的布局，包含窄屏排版与主题悬浮窗的安全区内边距。
+- **可访问性**：跳过导航链接、可见键盘焦点、带标签的表单控件、`aria-*` 状态与关系、装饰图形 `aria-hidden`、系统 `prefers-reduced-motion` 与 `forced-colors` 回退。
+- **浏览器**：面向支持 CSS 自定义属性、`color-mix()`、`:has()` 的现代浏览器；不支持 View Transitions 时自动降级为普通切换。
+
+## 版本记录
+
+当前版本：**`v0.1.0-test.20`**（2026-12-22，测试版）。
+
+- 版本规则：测试阶段统一为 `v0.1.0-test.N`，正式版发布后采用 `v1.0.0` 起的 `vMAJOR.MINOR.PATCH`。
+- 同日多次更新在版本页合并为一条，并保留当日更新次数与版本轨迹；历史测试记录默认收进折叠归档。
+- 完整记录见 [CHANGELOG.md](CHANGELOG.md) 与可交互版本页 [changelog.html](changelog.html)。
+
+## 版权与致谢
+
+- Copyright © by AMEMOES All Rights Reserved.
+- 主题配色源自 [中国色 · zhongguose.com](https://zhongguose.com/)，感谢其提供的色名与配色来源。
+- 角色立绘、站点图标等素材版权归原权利人所有，未经许可请勿另行商用或二次分发。
+- 本仓库未声明开源许可证，除 GitHub 平台默认功能外，未经 AMEMOES 许可请勿复制、再分发或用于商业用途。
+
+如需反馈问题或交换链接，欢迎通过上方群组入口或邮箱联系站长。
