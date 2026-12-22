@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<!--
+  萌芽の资料库（AMEMOES）静态导航页
+  · 纯静态 HTML + 原生主题与外观脚本，无第三方依赖，可直接部署到任意静态空间。
+  · 常用维护位置：正文在 <main>，默认霜地配色在 :root，三套主题配色、渐变与悬浮窗样式在 appearance.css、交互在 appearance.js，响应式规则在样式表末尾。
+  · 所有新窗口外链均使用 target="_blank" 与 rel="noopener noreferrer"。
+  · 本地 images/ 目录包含霜地主题图标、Apple Touch 图标和首屏角色立绘。
+  · 当前版本：v0.1.0-test.19（测试版，2026-12-22，尚不可用于生产环境）。每次更新递增测试序号；同日更新合并为一条并注明次数，同步页脚版本链接、changelog.html 与 CHANGELOG.md。
+-->
+<html lang="zh-CN" data-palette="shuangdi" data-appearance="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>萌芽の资料库 - by AMEMOES</title>
+  <meta name="description" content="萌芽の资料库（AMEMOES）：专注动画、游戏等内容的转载与分享。">
+  <meta name="author" content="AMEMOES">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e2f0cb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1814" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/favicon.ico?v=0.1.0-test.18" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png?v=0.1.0-test.18" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png?v=0.1.0-test.18" type="image/png" sizes="16x16">
+  <link rel="icon" href="images/favicon-48x48.png?v=0.1.0-test.18" type="image/png" sizes="48x48">
+  <link rel="icon" href="images/favicon-192x192.png?v=0.1.0-test.18" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=0.1.0-test.18" sizes="180x180">
+
+  <style>
+    /* ==========================================================================
+       1. 主题变量
+       颜色、字体、圆角与阴影集中在这里维护；深色模式只覆盖需要变化的变量。
+       主题配色来源：中国色 https://zhongguose.com/ 。
+       ========================================================================== */
+    :root {
+      color-scheme: light dark;
+
+      /* 字体：优先使用各平台清晰的中文界面字体，等宽字体仅用于域名等短文本。 */
+      --font-sans: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+      --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --font-number: Georgia, "Times New Roman", serif;
+
+      /* 尺寸节奏 */
+      --shell: 62rem;
+      --gap: clamp(0.85rem, 2vw, 1.15rem);
+      --radius-page: clamp(1.6rem, 4vw, 2.5rem);
+      --radius-card: clamp(1.2rem, 2.6vw, 1.65rem);
+
+      /* 浅色主题 */
+      --page: #e2f0cb;
+      --surface: #fbfff5;
+      --surface-soft: #d9eac5;
+      --surface-muted: #eef5e2;
+      --ink: #18362a;
+      --ink-soft: #486253;
+      --ink-faint: #50685b;
+      --line: rgba(24, 54, 42, 0.13);
+      --line-strong: rgba(24, 54, 42, 0.27);
+      --accent: #286c4d;
+      --accent-strong: #1d5841;
+      --accent-soft: #d4e9c0;
+      --accent-line: rgba(29, 88, 65, 0.35);
+      --focus-ring: #6d5b12;
+      --glow-warm: rgba(255, 226, 153, 0.30);
+      --glow-green: rgba(125, 176, 139, 0.16);
+      --shadow: 0 24px 60px rgba(20, 52, 39, 0.12);
+      --shadow-soft: 0 10px 28px rgba(20, 52, 39, 0.06);
+      --hero-a: #12362c;
+      --hero-b: #2b624c;
+      --hero-ink: #f7fdef;
+      --hero-soft: rgba(247, 253, 239, 0.86);
+      --gold: #e2f0cb;
+      --gold-strong: #3d5e35;
+      --gold-soft: #e2f0cb;
+      --gold-ink: #2c5030;
+      --warm: #f3f8e5;
+      --warm-line: rgba(66, 97, 58, 0.19);
+      --warm-glow: rgba(255, 255, 255, 0.55);
+      --cta-bg: #266247;
+      --cta-hover: #184a35;
+      --cta-ink: #f9fff3;
+      --chip-bg: rgba(24, 54, 42, 0.05);
+      --selection-bg: #cbe4b6;
+      --selection-ink: #113021;
+      --hero-c: #386d53;
+    }
+
+    /* 跟随系统深色模式：保留同一套视觉语言，同时保证文字与背景的对比度。 */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-mode]) {
+        --page: #0c1814;
+        --surface: #152620;
+        --surface-soft: #1b3028;
+        --surface-muted: #182b24;
+        --ink: #eef9ef;
+        --ink-soft: #b1ccbd;
+        --ink-faint: #94b0a1;
+        --line: rgba(234, 248, 238, 0.13);
+        --line-strong: rgba(234, 248, 238, 0.27);
+        --accent: #91d1af;
+        --accent-strong: #b9e9cf;
+        --accent-soft: #1e3a2d;
+        --accent-line: rgba(185, 233, 207, 0.35);
+        --focus-ring: #e2f0cb;
+        --glow-warm: rgba(225, 239, 203, 0.13);
+        --glow-green: rgba(80, 150, 117, 0.16);
+        --shadow: 0 26px 70px rgba(0, 0, 0, 0.34);
+        --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.17);
+        --hero-a: #0f251f;
+        --hero-b: #1e4d3d;
+        --hero-ink: #f5fdf2;
+        --hero-soft: rgba(245, 253, 242, 0.85);
+        --gold: #e2f0cb;
+        --gold-strong: #cde7be;
+        --gold-soft: #2a3a2c;
+        --gold-ink: #d8edcd;
+        --warm: #1d2a22;
+        --warm-line: rgba(207, 231, 190, 0.18);
+        --warm-glow: rgba(226, 240, 203, 0.08);
+        --cta-bg: #b7e3c9;
+        --cta-hover: #d1efdc;
+        --cta-ink: #0b2a1d;
+        --chip-bg: rgba(235, 248, 239, 0.055);
+        --selection-bg: #2b5c47;
+        --selection-ink: #f3fbf3;
+        --hero-c: #2f6852;
+      }
+    }
+
+    /* ==========================================================================
+       2. 基础样式与页面骨架
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      background-color: var(--page);
+      background-image:
+        radial-gradient(circle at 8% 0%, var(--glow-warm), transparent 34rem),
+        radial-gradient(circle at 95% 12%, var(--glow-green), transparent 36rem);
+      background-repeat: no-repeat;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      color: var(--selection-ink);
+      background: var(--selection-bg);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    svg {
+      display: block;
+    }
+
+    /* 需要整体阅读、不应被换行拆开的短语。 */
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    /* 统一、清晰的键盘焦点样式；鼠标点击不会出现多余描边。 */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.65rem 1rem;
+      border-radius: 0.7rem;
+      color: var(--page);
+      background: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(calc(-100% - 1.5rem));
+      transition: transform 0.18s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .page-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap);
+      width: min(calc(100% - 2rem), var(--shell));
+      margin-inline: auto;
+      padding-block: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    /* ==========================================================================
+       3. 首屏（Hero）
+       左侧是标题与导语，右侧角色立绘用 CSS 背景显示，并以暖金色圆盘托底。
+       立绘为纯装饰，不进入辅助技术树；优先加载 WebP，旧浏览器回退到 PNG。
+       ========================================================================== */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(15rem, 25vw, 20rem);
+      align-items: center;
+      column-gap: clamp(1.25rem, 3vw, 2.5rem);
+      padding: clamp(1.45rem, 4.8vw, 3.5rem);
+      border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+      border-radius: var(--radius-page);
+      color: var(--hero-ink);
+      background:
+        radial-gradient(circle at 84% 12%, var(--glow-warm), transparent 19rem),
+        linear-gradient(135deg, var(--hero-a), var(--hero-b));
+      box-shadow: var(--shadow);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      max-width: 42rem;
+    }
+
+    .hero__art {
+      position: relative;
+      justify-self: end;
+      align-self: center;
+      width: 100%;
+      max-width: 20rem;
+      aspect-ratio: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ::before 负责暖金渐变圆盘与层次描边，::after 负责角色背景图，二者叠放顺序不可颠倒。 */
+    .hero__art::before,
+    .hero__art::after {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero__art::before {
+      background: radial-gradient(circle at 32% 24%, var(--halo-1) 0%, var(--halo-2) 44%, var(--halo-3) 77%, var(--halo-4) 100%);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--hero-ink) 62%, transparent),
+        0 0 0 12px color-mix(in srgb, var(--hero-ink) 9%, transparent),
+        0 0 0 13px color-mix(in srgb, var(--gold) 42%, transparent),
+        0 24px 52px color-mix(in srgb, var(--hero-a) 55%, transparent);
+    }
+
+    .hero__art::after {
+      background-image: url("images/mascot.png");
+      background-image: image-set(
+        url("images/mascot.webp") type("image/webp"),
+        url("images/mascot.png") type("image/png")
+      );
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: contain;
+      filter: drop-shadow(0 16px 18px color-mix(in srgb, var(--hero-a) 45%, transparent));
+    }
+
+    .hero__title {
+      margin: 0;
+      color: var(--hero-ink);
+      font-size: clamp(2.45rem, 6.6vw, 4.75rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .hero__title span,
+    .hero__title small {
+      display: block;
+    }
+
+    .hero__title small {
+      margin-top: clamp(0.65rem, 1.6vw, 1rem);
+      color: var(--gold);
+      font-size: clamp(0.77rem, 1.5vw, 0.92rem);
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.19em;
+    }
+
+    /* ==========================================================================
+       4. 欢迎语、通用卡片与章节标题
+       欢迎语独立为双栏声明卡片：左侧是问候标题，右侧是站点说明与维护者。
+       主题高亮渐变与高亮竖线延续当前配色，窄屏时自动改为上下排列。
+       ========================================================================== */
+    main {
+      display: grid;
+      gap: var(--gap);
+    }
+
+    main:focus {
+      outline: none;
+    }
+
+    .welcome {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 3.25rem);
+      padding: clamp(1.5rem, 3.5vw, 2.35rem) clamp(1.5rem, 4vw, 3rem);
+      border: 1px solid var(--warm-line);
+      border-radius: var(--radius-card);
+      background:
+        radial-gradient(circle at 100% 0%, var(--warm-glow), transparent 20rem),
+        linear-gradient(125deg, var(--surface) 0%, var(--warm) 100%);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .welcome__intro {
+      position: relative;
+      padding-left: clamp(1rem, 2.2vw, 1.4rem);
+    }
+
+    /* 竖线从主题高亮色渐变到强调色，作为独立欢迎版块的视觉锚点。 */
+    .welcome__intro::before {
+      position: absolute;
+      top: 0.25rem;
+      bottom: 0.25rem;
+      left: 0;
+      width: 3px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--gold), var(--accent));
+      content: "";
+    }
+
+    .welcome__title {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.85rem, 3.7vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    /* “欢迎访问”收小作为引语，“萌芽の资料库！”放大并用深绿色强调。 */
+    .welcome__hello {
+      display: block;
+      margin-bottom: 0.18em;
+      color: var(--ink-soft);
+      font-size: 0.68em;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+    }
+
+    .welcome__brand {
+      display: block;
+      color: var(--accent-strong);
+      white-space: nowrap;
+    }
+
+    .welcome__body {
+      min-width: 0;
+      padding-left: clamp(1.25rem, 3.2vw, 2.75rem);
+      border-left: 1px solid var(--warm-line);
+    }
+
+    .welcome__text {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 1.65vw, 1.14rem);
+      line-height: 1.95;
+      letter-spacing: 0.005em;
+    }
+
+    /* 使命说明与维护者信息分两行，保持原文顺序并形成清晰停顿。 */
+    .welcome__mission,
+    .welcome__credit {
+      display: block;
+    }
+
+    .welcome__mission {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .welcome__credit {
+      margin-top: 0.35rem;
+    }
+
+    .welcome__credit strong {
+      color: var(--accent-strong);
+      font-weight: 700;
+      letter-spacing: 0.025em;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: 0.005em;
+      text-wrap: balance;
+    }
+
+    .card {
+      padding: clamp(1.25rem, 3vw, 2.1rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-intro {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .section-number {
+      display: inline-grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 2.15rem;
+      height: 2.15rem;
+      margin-top: 0.06rem;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      font-family: var(--font-number);
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       5. 01 · 域名入口
+       只给主域名添加链接，其余域名沿用原页面的纯文本展示方式。
+       ========================================================================== */
+    .domain-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .domain-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0;
+      padding: 0 0 0 calc(2.15rem + 0.85rem);
+      list-style: none;
+    }
+
+    .domain {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.35rem;
+      padding: 0.38rem 0.82rem;
+      border: 1px solid var(--line);
+      border-radius: 0.72rem;
+      color: var(--ink-soft);
+      background: var(--chip-bg);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.035em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .domain--primary {
+      border-color: transparent;
+      color: var(--cta-ink);
+      background: var(--cta-bg);
+      box-shadow: 0 8px 20px var(--accent-line);
+      font-weight: 700;
+      transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .domain--primary svg {
+      width: 0.95rem;
+      height: 0.95rem;
+    }
+
+    .domain--primary:hover {
+      background: var(--cta-hover);
+      box-shadow: 0 10px 24px var(--accent-line);
+      transform: translateY(-2px);
+    }
+
+    .domain--primary:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       6. 02—03 · 资料入口
+       两个整块可点击的链接卡片：图标、标题、域名和箭头都处于同一个 <a> 内。
+       ========================================================================== */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      min-width: 0;
+    }
+
+    .resource-link {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: auto;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1.05rem;
+      color: var(--ink);
+      background: var(--surface-muted);
+      text-decoration: none;
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .resource-link:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-2px);
+    }
+
+    .resource-link:active {
+      transform: translateY(0);
+    }
+
+    .resource-link__icon {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 2.9rem;
+      height: 2.9rem;
+      border: 1px solid var(--line);
+      border-radius: 0.85rem;
+      color: var(--accent-strong);
+      background: var(--surface);
+    }
+
+    .resource-link__icon svg {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+
+    .resource-link__text {
+      min-width: 0;
+    }
+
+    .resource-link__title {
+      display: block;
+      color: var(--ink);
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.55;
+      text-wrap: balance;
+    }
+
+    .resource-link__meta {
+      display: block;
+      margin-top: 0.1rem;
+      color: var(--ink-faint);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
+    }
+
+    .resource-link__arrow {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 2.15rem;
+      height: 2.15rem;
+      margin-left: auto;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink-soft);
+      background: var(--surface);
+      transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .resource-link__arrow svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .resource-link:hover .resource-link__arrow {
+      border-color: transparent;
+      color: var(--cta-ink);
+      background: var(--cta-bg);
+      transform: translate(2px, -2px);
+    }
+
+    /* ==========================================================================
+       7. 04 · 社群入口
+       主题强调色卡片与上方通用卡片形成分区，窄屏时自动改为上下布局。
+       ========================================================================== */
+    .community-card {
+      display: grid;
+      grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: clamp(1.2rem, 3vw, 2.5rem);
+      border-color: var(--warm-line);
+      background:
+        radial-gradient(circle at 100% 0%, var(--warm-glow), transparent 22rem),
+        var(--warm);
+    }
+
+    .channel-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .channel {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      padding: 0.8rem 0.9rem;
+      border: 1px solid var(--warm-line);
+      border-radius: 1rem;
+      color: var(--ink);
+      background: var(--surface);
+      text-decoration: none;
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .channel:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-2px);
+    }
+
+    .channel:active {
+      transform: translateY(0);
+    }
+
+    .channel__icon {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 2.7rem;
+      height: 2.7rem;
+      border-radius: 0.8rem;
+      color: var(--gold-ink);
+      background: var(--gold-soft);
+    }
+
+    .channel__icon svg {
+      width: 1.3rem;
+      height: 1.3rem;
+    }
+
+    .channel__label {
+      min-width: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .channel__arrow {
+      flex: 0 0 auto;
+      width: 1rem;
+      height: 1rem;
+      margin-left: auto;
+      color: var(--ink-faint);
+      transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .channel:hover .channel__arrow {
+      color: var(--accent-strong);
+      transform: translate(2px, -2px);
+    }
+
+    /* ==========================================================================
+       8. 访问提示、联系方式与更新信息
+       左侧为两条提示，右侧暖色块单独承载更新日期与寄语。
+       ========================================================================== */
+    .notes-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(19.5rem, 0.72fr);
+      gap: clamp(1.25rem, 3vw, 2.25rem);
+      padding: clamp(1.25rem, 3vw, 2.1rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      background: var(--surface-soft);
+    }
+
+    .notes-card__tips {
+      display: grid;
+      align-content: center;
+      gap: 1.05rem;
+    }
+
+    .note {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      line-height: 1.85;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+    }
+
+    .note strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .note__icon {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 2.15rem;
+      height: 2.15rem;
+      margin-top: 0.04rem;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      color: var(--accent-strong);
+      background: var(--surface);
+    }
+
+    .note__icon svg {
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+
+    /* 用键帽样式强调 Ctrl + F5，同时保留普通文本的可复制性。 */
+    kbd {
+      display: inline-block;
+      min-width: 1.75rem;
+      padding: 0.06rem 0.38rem;
+      border: 1px solid var(--line-strong);
+      border-bottom-width: 2px;
+      border-radius: 0.38rem;
+      color: var(--ink);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.77em;
+      font-weight: 600;
+      line-height: 1.55;
+      text-align: center;
+      vertical-align: 0.06em;
+    }
+
+    .key-plus {
+      display: inline-block;
+      padding-inline: 0.18rem;
+      color: var(--ink-faint);
+    }
+
+    .text-link {
+      color: var(--accent-strong);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.075em;
+      text-decoration-color: var(--accent-line);
+      text-underline-offset: 0.22em;
+      transition:
+        color 0.2s ease,
+        text-decoration-color 0.2s ease;
+    }
+
+    .text-link:hover {
+      color: var(--accent);
+      text-decoration-color: currentColor;
+    }
+
+    .update-note {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1rem, 2.2vw, 1.4rem);
+      border: 1px solid var(--warm-line);
+      border-radius: 1.1rem;
+      color: var(--ink-soft);
+      background: var(--warm);
+      font-size: 0.92rem;
+      line-height: 1.9;
+    }
+
+    /* 小横线作为纯装饰，不进入辅助技术的朗读内容。 */
+    .update-note::before {
+      width: 2rem;
+      height: 3px;
+      margin-bottom: 0.8rem;
+      border-radius: 99px;
+      background: var(--gold);
+      content: "";
+    }
+
+    .update-note p {
+      margin: 0;
+    }
+
+    /* 日期与寄语各占一行，避免“马到成功”等短语被栏宽拆开。 */
+    .update-note__date,
+    .update-note__wish {
+      display: block;
+    }
+
+    .update-note__wish {
+      text-wrap: balance;
+    }
+
+    .update-note time {
+      color: var(--ink);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .update-note strong {
+      color: var(--gold-strong);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       9. 页脚
+       ========================================================================== */
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1.5rem;
+      padding: 0.75rem 0.35rem 0.1rem;
+      color: var(--ink-soft);
+      font-size: 0.83rem;
+      line-height: 1.7;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    .site-footer__icp {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .site-footer__icp a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--ink);
+      text-decoration: none;
+      transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .site-footer__icp a:hover {
+      border-color: var(--accent);
+      color: var(--accent-strong);
+    }
+
+    .site-footer__icp svg {
+      width: 0.8rem;
+      height: 0.8rem;
+      color: var(--ink-faint);
+    }
+
+    .site-footer__copy {
+      letter-spacing: 0.015em;
+    }
+
+    .site-footer__credit {
+      color: var(--ink-soft);
+      font-size: 0.78rem;
+      line-height: 1.7;
+    }
+
+    .site-footer__credit a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .site-footer__credit a:hover {
+      border-color: var(--accent);
+      color: var(--accent-strong);
+    }
+
+    .site-footer__credit cite {
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .site-footer__credit svg {
+      width: 0.78rem;
+      height: 0.78rem;
+      color: var(--ink-faint);
+    }
+
+    /* 版权与版本入口作为一组靠右排布，窄屏时会整体换行并居中。 */
+    .site-footer__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.55rem 0.85rem;
+    }
+
+    /* 页脚版本号：做成胶囊形超链接，指向版本历史页 changelog.html。 */
+    .site-footer__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.72rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      color: var(--ink-soft);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.6;
+      text-decoration: none;
+      transition:
+        color 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .site-footer__link svg {
+      width: 0.85rem;
+      height: 0.85rem;
+    }
+
+    .site-footer__link:hover {
+      border-color: var(--accent);
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+    }
+
+    /* ==========================================================================
+       10. 响应式与可访问性偏好
+       先收拢资料、社群和说明栏，再切换首屏布局并处理手机上的间距与字号。
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .resource-grid,
+      .community-card {
+        grid-template-columns: 1fr;
+      }
+
+      .community-card {
+        gap: 1.25rem;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .notes-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 欢迎语卡片在 740px 以下改为上下排列，避免说明文字在窄右栏中孤字换行。 */
+    @media (max-width: 740px) {
+      .welcome {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+      }
+
+      .welcome__body {
+        padding-top: 1.1rem;
+        padding-left: 0;
+        border-top: 1px solid var(--warm-line);
+        border-left: 0;
+      }
+    }
+
+    /* 窄屏时把角色头像放在顶部右侧，标题另起一行并占满整行。 */
+    @media (max-width: 680px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        column-gap: 1rem;
+      }
+
+      .hero__content {
+        display: contents;
+      }
+
+      .hero__art {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+        justify-self: end;
+        width: 5.75rem;
+        max-width: none;
+      }
+
+      .hero__title {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-top: 1.4rem;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .domain-list {
+        padding-left: 0;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        justify-content: center;
+        padding-inline: 0;
+        text-align: center;
+      }
+
+      .site-footer__meta {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .channel-list {
+        grid-template-columns: 1fr;
+      }
+
+      .resource-link {
+        gap: 0.6rem;
+        padding: 0.78rem 0.8rem;
+      }
+
+      .resource-link__icon {
+        width: 2.35rem;
+        height: 2.35rem;
+        border-radius: 0.75rem;
+      }
+
+      .resource-link__icon svg {
+        width: 1.15rem;
+        height: 1.15rem;
+      }
+
+      .resource-link__title {
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .resource-link__meta {
+        font-size: 0.66rem;
+      }
+
+      .resource-link__arrow {
+        width: 1.95rem;
+        height: 1.95rem;
+      }
+
+      .resource-link__arrow svg {
+        width: 0.9rem;
+        height: 0.9rem;
+      }
+
+      .note {
+        font-size: 0.9rem;
+        line-height: 1.82;
+      }
+
+      kbd {
+        min-width: 1.55rem;
+        padding-inline: 0.28rem;
+      }
+
+      .update-note {
+        font-size: 0.88rem;
+      }
+
+      .section-number {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      /* 编号变窄后，内文仍需保持与标题文字左对齐。 */
+      .section-intro {
+        gap: 0.75rem;
+      }
+
+      .hero__title small {
+        letter-spacing: 0.16em;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .page-shell {
+        width: calc(100% - 1.25rem);
+      }
+
+      .card,
+      .notes-card {
+        padding: 1.1rem;
+      }
+
+      .welcome {
+        padding: 1.25rem;
+      }
+
+      h2 {
+        font-size: 1rem;
+      }
+
+      .note {
+        font-size: 0.88rem;
+      }
+
+      .domain-list {
+        gap: 0.45rem;
+      }
+
+      .domain {
+        font-size: 0.72rem;
+      }
+    }
+
+    /* 极窄手机上略收字号，让欢迎语的说明行保持完整。 */
+    @media (max-width: 360px) {
+      .welcome__text {
+        font-size: 0.96rem;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .hero {
+        padding-inline: 1.1rem;
+      }
+
+      .welcome {
+        padding-inline: 1.1rem;
+      }
+
+      .welcome__text {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* 尊重“减少动态效果”的系统设置，关闭位移动画与平滑滚动。 */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+
+      .domain--primary:hover,
+      .resource-link:hover,
+      .resource-link:hover .resource-link__arrow,
+      .channel:hover,
+      .channel:hover .channel__arrow {
+        transform: none;
+      }
+    }
+  </style>
+  <!-- 仅切换明暗外观的样式与控制器：在首屏绘制前应用已保存的浅色 / 深色偏好。 -->
+  <link rel="stylesheet" href="appearance.css">
+  <script src="appearance.js"></script>
+</head>
+
+<body>
+  <!-- 键盘用户按 Tab 后可直接跳过首屏，跳到正文。 -->
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div class="page-shell">
+    <!-- 首屏：左侧是站点标题，右侧角色立绘是 CSS 背景装饰，不参与辅助技术朗读。 -->
+    <header class="hero" aria-labelledby="page-title">
+      <div class="hero__content">
+        <h1 class="hero__title" id="page-title">
+          <span>萌芽の资料库</span>
+          <small>by AMEMOES</small>
+        </h1>
+      </div>
+
+      <div class="hero__art" aria-hidden="true"></div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- 欢迎语：由首屏提炼为独立声明卡片，完整保留原文并区分问候、使命与维护者三个层次。 -->
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome__intro">
+          <h2 class="welcome__title" id="welcome-title">
+            <span class="welcome__hello">欢迎访问</span><span class="welcome__brand">萌芽の资料库！</span>
+          </h2>
+        </div>
+
+        <div class="welcome__body">
+          <p class="welcome__text">
+            <strong class="welcome__mission">本站专注动画游戏等内容的转载和分享，</strong>
+            <span class="welcome__credit">由管理员 <strong>AMEMOES</strong> 维护并更新。</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 01 / 域名入口：主域名保留链接；其余三个域名按原文只作展示。 -->
+      <section class="card domain-card" aria-labelledby="domain-title">
+        <div class="section-intro">
+          <span class="section-number" aria-hidden="true">01</span>
+          <h2 id="domain-title">本站可通过以下域名地址访问。</h2>
+        </div>
+
+        <ul class="domain-list" aria-label="本站可供访问的域名">
+          <li>
+            <a class="domain domain--primary" href="http://amemoes.com.cn/" target="_blank" rel="noopener noreferrer">
+              <span>AMEMOES.COM.CN</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </li>
+          <li><span class="domain">AMEMOES.COM</span></li>
+          <li><span class="domain">AMEMOES.CN</span></li>
+          <li><span class="domain">AMEMOES.MOE</span></li>
+        </ul>
+      </section>
+
+      <!-- 02—03 / 资料入口：把每张卡片做成完整的点击区域，移动端更好点按。 -->
+      <div class="resource-grid">
+        <section class="card resource-card" aria-labelledby="index-title">
+          <div class="section-intro">
+            <span class="section-number" aria-hidden="true">02</span>
+            <h2 id="index-title">本站搬运内容索引文档。</h2>
+          </div>
+
+          <a class="resource-link" href="https://kdocs.cn/l/cgSZOsLx9Jxd" target="_blank" rel="noopener noreferrer">
+            <span class="resource-link__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M7 3.75h7l4 4v12.5H7V3.75Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M14 3.75v4h4M9.75 12h5.5M9.75 15.25h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="resource-link__text">
+              <span class="resource-link__title">萌芽（AMEMOES）项目总表</span>
+              <span class="resource-link__meta">kdocs.cn</span>
+            </span>
+            <span class="resource-link__arrow" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" focusable="false">
+                <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </section>
+
+        <section class="card resource-card" aria-labelledby="related-title">
+          <div class="section-intro">
+            <span class="section-number" aria-hidden="true">03</span>
+            <h2 id="related-title">本站其它功能性站点。</h2>
+          </div>
+
+          <a class="resource-link" href="https://kdocs.cn/l/cadl0Uh2cCl1" target="_blank" rel="noopener noreferrer">
+            <span class="resource-link__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <rect x="3.75" y="3.75" width="6.5" height="6.5" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
+                <rect x="13.75" y="3.75" width="6.5" height="6.5" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
+                <rect x="3.75" y="13.75" width="6.5" height="6.5" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M17 14.25v5.5M14.25 17h5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="resource-link__text">
+              <span class="resource-link__title">萌芽（AMEMOES）相关站点</span>
+              <span class="resource-link__meta">kdocs.cn</span>
+            </span>
+            <span class="resource-link__arrow" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" focusable="false">
+                <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </section>
+      </div>
+
+      <!-- 04 / 社群入口：QQ 群组与 Telegram 公告栏。 -->
+      <section class="card community-card" aria-labelledby="community-title">
+        <div class="section-intro">
+          <span class="section-number" aria-hidden="true">04</span>
+          <h2 id="community-title">欢迎加入<span class="nowrap">本站群组</span>聊天灌水！</h2>
+        </div>
+
+        <div class="channel-list">
+          <a class="channel" href="https://qm.qq.com/q/ggdiwYFR5u" target="_blank" rel="noopener noreferrer">
+            <span class="channel__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M4.25 5.25h15.5A1.75 1.75 0 0 1 21.5 7v8.5a1.75 1.75 0 0 1-1.75 1.75h-5.95l-4.55 3.1v-3.1H4.25a1.75 1.75 0 0 1-1.75-1.75V7a1.75 1.75 0 0 1 1.75-1.75Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <circle cx="8" cy="11.25" r="1" fill="currentColor"/>
+                <circle cx="12" cy="11.25" r="1" fill="currentColor"/>
+                <circle cx="16" cy="11.25" r="1" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="channel__label">QQ群组</span>
+            <svg class="channel__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <a class="channel" href="https://t.me/AME_MOE_MOES" target="_blank" rel="noopener noreferrer">
+            <span class="channel__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="m21 3-7.2 18-3.9-8.1L3 8.6 21 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M21 3 9.9 12.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="channel__label">TG公告栏</span>
+            <svg class="channel__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- 访问提示、联系方式与更新日期：邮箱已补为 mailto 链接，日期使用语义化的 time 标签。 -->
+      <section class="notes-card" aria-label="站点提示、联系方式与更新日期">
+        <div class="notes-card__tips">
+          <p class="note">
+            <span class="note__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M20.25 12a8.25 8.25 0 1 1-2.42-5.83L20.25 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20.25 3.75V8.5h-4.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>本站网页为<strong>静态页面</strong>，再次访问时请使用 <span class="nowrap"><kbd>Ctrl</kbd><span class="key-plus">+</span><kbd>F5</kbd></span> 刷新以获取最新内容。</span>
+          </p>
+
+          <p class="note">
+            <span class="note__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <rect x="3.25" y="5.25" width="17.5" height="13.5" rx="2.25" stroke="currentColor" stroke-width="1.7"/>
+                <path d="m4.25 7.25 7.75 5.75 7.75-5.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span><strong>如对站点内容有任何疑问，请联系站点管理员：</strong><a class="text-link" href="mailto:amemoes@outlook.com">amemoes@outlook.com</a><span class="nowrap">（任何盈利推广邮件均不回复。）</span></span>
+          </p>
+        </div>
+
+        <div class="update-note">
+          <p>
+            <span class="update-note__date">本页面于<time datetime="2026-03-10">2026年3月10日</time>更新，</span>
+            <strong class="update-note__wish"><span class="nowrap">马到成功！</span>愿伟大的祖国更加繁荣昌盛！</strong>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 页脚：备案信息、版权声明与当前版本入口；备案链接使用 HTTPS。 -->
+    <footer class="site-footer">
+      <p class="site-footer__icp">
+        <strong>ICP备案号：</strong><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2020032180号<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </p>
+      <div class="site-footer__meta">
+        <p class="site-footer__copy">Copyright © by AMEMOES All Rights Reserved.</p>
+        <p class="site-footer__credit">主题配色源自 <a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer" title="中国色 · 传统颜色（zhongguose.com）"><cite>中国色</cite><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <a class="site-footer__link" href="changelog.html" title="查看历史版本记录（当前为测试版）" aria-label="查看 v0.1.0-test.19 版本历史记录（测试版）">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+            <path d="M3.5 10a6.5 6.5 0 1 0 1.91-4.6L3.5 7.25M3.5 3.5v3.75h3.75M10 6.5v3.8l2.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          v0.1.0-test.19
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 右下角主题与外观悬浮窗：三套主题配色 + 跟随系统 / 浅色 / 深色；脚本就绪前保持隐藏。 -->
+  <div class="appearance-dock" data-appearance-dock hidden>
+    <section class="appearance-panel" id="appearance-panel" data-appearance-panel role="dialog" aria-modal="false" aria-labelledby="appearance-panel-title" aria-describedby="appearance-panel-lead" hidden>
+      <div class="appearance-panel__head">
+        <div>
+          <p class="appearance-panel__eyebrow">COLOR &amp; APPEARANCE</p>
+          <h2 class="appearance-panel__title" id="appearance-panel-title">主题与外观</h2>
+        </div>
+        <button type="button" class="appearance-panel__close" data-appearance-close aria-label="关闭主题与外观设置">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+            <path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="appearance-panel__lead" id="appearance-panel-lead">选择主题配色与页面外观，设置会自动保存。</p>
+
+      <fieldset class="appearance-group">
+        <legend class="appearance-group__legend">主题配色</legend>
+        <div class="appearance-swatches">
+          <label class="appearance-swatch" title="霜地 #E2F0CB（默认）" style="--swatch-gradient: linear-gradient(135deg, #e2f0cb 0%, #9fd3b3 48%, #286c4d 100%);">
+            <input type="radio" name="theme-palette" value="shuangdi">
+            <span class="appearance-swatch__chip" aria-hidden="true"></span>
+            <span class="appearance-swatch__label"><span>霜地</span><span class="appearance-swatch__default">默认</span></span>
+          </label>
+          <label class="appearance-swatch" title="霞绯 #FF6B6B" style="--swatch-gradient: linear-gradient(135deg, #ff6b6b 0%, #ff8d7a 50%, #ffd0a4 100%);">
+            <input type="radio" name="theme-palette" value="xiafei">
+            <span class="appearance-swatch__chip" aria-hidden="true"></span>
+            <span class="appearance-swatch__label"><span>霞绯</span></span>
+          </label>
+          <label class="appearance-swatch" title="梨花白 #F8F5F0" style="--swatch-gradient: linear-gradient(135deg, #f8f5f0 0%, #e9dce6 50%, #bba4c5 100%);">
+            <input type="radio" name="theme-palette" value="lihua">
+            <span class="appearance-swatch__chip" aria-hidden="true"></span>
+            <span class="appearance-swatch__label"><span>梨花白</span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="appearance-group">
+        <legend class="appearance-group__legend">外观模式</legend>
+        <div class="appearance-modes">
+          <label class="appearance-mode">
+            <input type="radio" name="appearance-mode" value="system">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <rect x="3.25" y="4.25" width="17.5" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M8.25 20h7.5M12 16.25V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span>跟随系统</span>
+          </label>
+          <label class="appearance-mode">
+            <input type="radio" name="appearance-mode" value="light">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M12 2.7v2.15M12 19.15v2.15M2.7 12h2.15M19.15 12h2.15M5.42 5.42l1.52 1.52M17.06 17.06l1.52 1.52M18.58 5.42l-1.52 1.52M6.94 17.06l-1.52 1.52" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span>浅色</span>
+          </label>
+          <label class="appearance-mode">
+            <input type="radio" name="appearance-mode" value="dark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M20.05 15.03a8.6 8.6 0 0 1-11.08-11.08.8.8 0 0 0-1.02-1 10.15 10.15 0 1 0 13.1 13.1.8.8 0 0 0-1-1.02Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+            <span>深色</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <p class="appearance-panel__status" data-appearance-status aria-live="polite">当前：霜地（默认） · 跟随系统（浅色）</p>
+      <p class="appearance-panel__credit">主题配色源自 <a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer"><cite>中国色</cite> · zhongguose.com</a></p>
+    </section>
+
+    <button type="button" class="appearance-fab" data-appearance-toggle aria-controls="appearance-panel" aria-expanded="false" aria-label="打开主题与外观设置">
+      <span class="appearance-fab__swatch" aria-hidden="true"></span>
+      <span>主题</span>
+    </button>
+  </div>
+</body>
+</html>
