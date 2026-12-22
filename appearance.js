@@ -152,7 +152,17 @@
       const update = () => refresh(persist);
       if (typeof document.startViewTransition === 'function' && !reduceMotion.matches) {
         try {
-          document.startViewTransition(update);
+          const transition = document.startViewTransition(update);
+          // 过渡被新的切换打断或页面跳转时，浏览器会拒绝旧过渡的 Promise；
+          // 这里吸收预期的拒绝，避免控制台出现未处理的 Promise 噪点。
+          if (transition) {
+            if (transition.ready && typeof transition.ready.catch === 'function') {
+              transition.ready.catch(() => {});
+            }
+            if (transition.finished && typeof transition.finished.catch === 'function') {
+              transition.finished.catch(() => {});
+            }
+          }
           return;
         } catch (error) {
           // 极少数环境会拒绝启动过渡，退回即时切换。

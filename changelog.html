@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   萌芽の资料库 · 版本历史页
-  · 当前版本：v0.1.0-test.20（测试版，2026-12-22）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。
+  · 当前版本：v1.0.0（正式版，2026-12-22）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。
   · 正式版始终在「正式版本」区展开；测试版按日归并后统一收进折叠归档并注明“当日 N 次更新”。发布时同步本页、CHANGELOG.md 与首页页脚。
   · 三套主题配色、渐变与外观切换、深色模式和图标路径均与首页保持一致，所有资源均为本地文件。
 -->
@@ -15,12 +15,12 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#e2f0cb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1814" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="images/favicon.ico?v=0.1.0-test.18" sizes="any">
-  <link rel="icon" href="images/favicon-32x32.png?v=0.1.0-test.18" type="image/png" sizes="32x32">
-  <link rel="icon" href="images/favicon-16x16.png?v=0.1.0-test.18" type="image/png" sizes="16x16">
-  <link rel="icon" href="images/favicon-48x48.png?v=0.1.0-test.18" type="image/png" sizes="48x48">
-  <link rel="icon" href="images/favicon-192x192.png?v=0.1.0-test.18" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=0.1.0-test.18" sizes="180x180">
+  <link rel="icon" href="images/favicon.ico?v=1.0.0" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png?v=1.0.0" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png?v=1.0.0" type="image/png" sizes="16x16">
+  <link rel="icon" href="images/favicon-48x48.png?v=1.0.0" type="image/png" sizes="48x48">
+  <link rel="icon" href="images/favicon-192x192.png?v=1.0.0" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=1.0.0" sizes="180x180">
 
   <style>
     /* ==========================================================================
@@ -378,7 +378,7 @@
       font-size: clamp(0.9rem, 1.75vw, 1.08rem);
     }
 
-    /* 当前版本后紧跟阶段徽标，明确提示当前只是测试版而非正式版。 */
+    /* 当前版本后紧跟阶段徽标，用于明确显示正式版 / 测试版状态。 */
     .summary__release {
       display: flex;
       flex-wrap: wrap;
@@ -435,53 +435,7 @@
     }
 
     /* ==========================================================================
-       5.1 正式版本区：空状态也直接呈现，不使用 details；未来正式版沿用同一区域展开。
-       ========================================================================== */
-    .official-empty {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: clamp(1.15rem, 2.6vw, 1.55rem);
-      border: 1px dashed var(--line-strong);
-      border-radius: var(--radius-card);
-      background: var(--surface);
-    }
-
-    .official-empty__icon {
-      display: grid;
-      flex: 0 0 auto;
-      place-items: center;
-      width: 2.85rem;
-      height: 2.85rem;
-      border: 1px solid var(--line);
-      border-radius: 0.85rem;
-      color: var(--ink-faint);
-      background: var(--surface-muted);
-    }
-
-    .official-empty__icon svg {
-      width: 1.35rem;
-      height: 1.35rem;
-    }
-
-    .official-empty__title {
-      margin: 0;
-      color: var(--ink);
-      font-size: clamp(1.02rem, 2vw, 1.16rem);
-      font-weight: 700;
-      line-height: 1.55;
-    }
-
-    .official-empty__text {
-      margin: 0.25rem 0 0;
-      color: var(--ink-soft);
-      font-size: 0.9rem;
-      line-height: 1.85;
-      text-wrap: pretty;
-    }
-
-    /* ==========================================================================
-       5.2 测试版本归档：原生 details/summary 实现折叠，不依赖脚本。
+       5.1 测试版本归档：原生 details/summary 实现折叠，不依赖脚本。
        ========================================================================== */
     .test-archive {
       border: 1px solid var(--line);
@@ -660,7 +614,7 @@
       padding-left: 2.4rem;
     }
 
-    /* 普通节点使用主题强调色，最新版本（列表第一项）使用主题高亮色强调。 */
+    /* 归档节点使用主题强调色，列表第一项（最新测试版）使用主题高亮色强调。 */
     .release-list > li::before {
       position: absolute;
       z-index: 1;
@@ -689,6 +643,7 @@
       box-shadow: var(--shadow-soft);
     }
 
+    /* 当前正式版使用轻微的主题高亮渐变，始终显示在正式版本区。 */
     .release--current {
       border-color: var(--warm-line);
       background: linear-gradient(135deg, var(--surface) 62%, var(--warm) 100%);
@@ -1073,17 +1028,6 @@
         margin: 0;
       }
 
-      .official-empty {
-        gap: 0.8rem;
-        padding: 1rem;
-      }
-
-      .official-empty__icon {
-        width: 2.45rem;
-        height: 2.45rem;
-        border-radius: 0.75rem;
-      }
-
       .test-archive__summary {
         gap: 0.65rem 0.75rem;
         padding: 1rem;
@@ -1167,7 +1111,7 @@
       }
     }
   </style>
-  <!-- 仅切换明暗外观的样式与控制器：在首屏绘制前应用已保存的浅色 / 深色偏好。 -->
+  <!-- 主题配色、渐变与外观控制器：在首屏绘制前应用已保存的主题和明暗偏好。 -->
   <link rel="stylesheet" href="appearance.css">
   <script src="appearance.js"></script>
 </head>
@@ -1195,13 +1139,13 @@
     </header>
 
     <main id="main-content" tabindex="-1">
-      <!-- 版本概况：版本号或记录变化时同步这三项数据；记录总数按自然日计。 -->
+      <!-- 版本概况：版本号或记录变化时同步这三项数据；记录总数按版本条目计。 -->
       <dl class="summary" aria-label="版本概况">
         <div class="summary__item">
           <dt>当前版本</dt>
           <dd class="summary__release">
-            <span class="summary__version">v0.1.0-test.20</span>
-            <span class="summary__stage">测试版</span>
+            <span class="summary__version">v1.0.0</span>
+            <span class="summary__stage">正式版</span>
           </dd>
         </div>
         <div class="summary__item">
@@ -1210,7 +1154,7 @@
         </div>
         <div class="summary__item">
           <dt>记录总数</dt>
-          <dd>2 条记录</dd>
+          <dd>3 条记录</dd>
         </div>
       </dl>
 
@@ -1221,18 +1165,24 @@
           <p>生产可用 · 始终展开</p>
         </div>
 
-        <div class="official-empty">
-          <span class="official-empty__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" focusable="false">
-              <path d="M12 3.25 19 6v5.3c0 4.3-2.77 7.55-7 9.45-4.23-1.9-7-5.15-7-9.45V6l7-2.75Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="m8.75 11.75 2.2 2.2 4.3-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <div>
-            <h3 class="official-empty__title">暂无正式版本</h3>
-            <p class="official-empty__text">当前站点仍处于测试阶段，尚未达到生产发布标准。正式版本发布后，将在此处始终完整展开显示。</p>
+        <article class="release release--current release--stable" aria-labelledby="release-v1-0-0">
+          <div class="release__meta">
+            <span class="release__version">v1.0.0</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-22">2026年12月22日</time>
           </div>
-        </div>
+          <h3 class="release__title" id="release-v1-0-0">首个正式版：主题化、响应式的萌芽の资料库</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v0.1.0-test.20</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.0</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">正式版</span><p>结束初始测试周期，发布首个生产可用版本 <strong>v1.0.0</strong>：整合 <code>v0.1.0-test.0</code> 至 <code>v0.1.0-test.20</code> 期间纳入站点的全部功能与内容，详细过程保留在下方测试归档。</p></li>
+            <li><span class="change-tag">体验</span><p>三套主题配色（霜地 <code>#E2F0CB</code> 默认、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code>）、浅色 / 深色 / 跟随系统、首屏渐变纹样与视图过渡、响应式布局、优化后的本地图标与页面文案构成完整的站点体验。</p></li>
+            <li><span class="change-tag">质量</span><p>完成 320–1440px 共 121 个宽度的溢出检查、主题持久化与跨页同步检查、键盘可访问性检查、文字对比度审计及本地资源与控制台错误检查；正式版补齐 View Transitions 中断时的 Promise 处理，并清理过期注释与无用样式。</p></li>
+            <li><span class="change-tag">发布</span><p>首页页脚、版本概况与编号说明切换为正式版；配置本地 GitHub 同步工具与 GitHub Actions 自动部署，后续正式版更新可推送至 <code>main</code> 并自动发布。</p></li>
+          </ul>
+        </article>
       </section>
 
       <!-- 测试版本区：所有测试版合并进一个默认收起的 details；展开后仍按自然日汇总。 -->
@@ -1266,12 +1216,12 @@
 
           <div class="test-archive__body">
             <ol class="release-list" aria-label="按日期倒序排列的测试版本记录">
-              <!-- 2026-12-22 / 当日 20 次更新合并为一条（当前测试版） -->
+              <!-- 2026-12-22 / 当日 20 次更新合并为一条（最终测试版，已归档） -->
               <li>
-                <article class="release release--current" aria-labelledby="release-2026-12-22">
+                <article class="release" aria-labelledby="release-2026-12-22">
                   <div class="release__meta">
                     <span class="release__version">v0.1.0-test.20</span>
-                    <span class="release__badge">当前测试版</span>
+                    <span class="release__badge">最终测试版</span>
                     <span class="release__badge release__badge--count">当日 20 次更新</span>
                     <time datetime="2026-12-22">2026年12月22日</time>
                   </div>
@@ -1330,8 +1280,8 @@
 
       <!-- 版本号规范、旧编号对照与按日归并展示规则。 -->
       <aside class="version-note" aria-label="版本号说明">
-        <p><strong>版本号规则：</strong>正式版从 <code>v1.0.0</code> 起，采用不带预发布后缀的 <code>vMAJOR.MINOR.PATCH</code>，并在「正式版本」区始终展开显示。当前处于测试阶段，测试版统一使用 <code>v0.1.0-test.N</code>，仅用于开发、测试与验收，不可用于生产环境。</p>
-        <p><strong>编号说明：</strong>旧 <code>v1.0.0</code>–<code>v1.2.3</code> 从未正式发布，已全部作废并重编为 <code>v0.1.0-test.1</code>–<code>v0.1.0-test.6</code>；重排版本为 <code>v0.1.0-test.7</code>，主题系统更新 <code>v0.1.0-test.8</code> 已回退，原版配色恢复为 <code>v0.1.0-test.9</code>，仅恢复外观切换为 <code>v0.1.0-test.10</code>，新增渐变主题配色为 <code>v0.1.0-test.11</code>，霜地改为默认主题为 <code>v0.1.0-test.12</code>，主题联动框线按钮为 <code>v0.1.0-test.13</code>，渐变透明边框为 <code>v0.1.0-test.14</code> 并已回退，群组标题文案更新为 <code>v0.1.0-test.15</code>，回滚渐变透明边框并恢复主题色纯色描边为 <code>v0.1.0-test.16</code>，首屏纹样与柔光为 <code>v0.1.0-test.17</code>，霜地主题图标重设计为 <code>v0.1.0-test.18</code>，中国色主题配色来源署名为 <code>v0.1.0-test.19</code>，README 重写为 <code>v0.1.0-test.20</code>。原回溯基线改为 <code>v0.1.0-test.0</code>。测试版本合并归档，正式版发布后始终完整展开。</p>
+        <p><strong>版本号规则：</strong>当前版本为正式版 <code>v1.0.0</code>，采用不带预发布后缀的 <code>vMAJOR.MINOR.PATCH</code> 语义化版本：修复递增 PATCH、向后兼容的新功能递增 MINOR、重大变更递增 MAJOR。正式版在「正式版本」区始终完整展开；初始测试周期已结束，<code>v0.1.0-test.0</code>–<code>v0.1.0-test.20</code> 仅作为历史归档，不用于生产环境。</p>
+        <p><strong>编号说明：</strong>旧 <code>v1.0.0</code>–<code>v1.2.3</code> 曾作废并重编为 <code>v0.1.0-test.1</code>–<code>v0.1.0-test.6</code>；经完整测试后，<code>v1.0.0</code> 于 2026-12-22 作为首个正式版重新启用。历史重排版本为 <code>v0.1.0-test.7</code>，主题系统更新 <code>v0.1.0-test.8</code> 已回退，原版配色恢复为 <code>v0.1.0-test.9</code>，仅恢复外观切换为 <code>v0.1.0-test.10</code>，新增渐变主题配色为 <code>v0.1.0-test.11</code>，霜地改为默认主题为 <code>v0.1.0-test.12</code>，主题联动框线按钮为 <code>v0.1.0-test.13</code>，渐变透明边框为 <code>v0.1.0-test.14</code> 并已回退，群组标题文案更新为 <code>v0.1.0-test.15</code>，回滚渐变透明边框并恢复主题色纯色描边为 <code>v0.1.0-test.16</code>，首屏纹样与柔光为 <code>v0.1.0-test.17</code>，霜地主题图标重设计为 <code>v0.1.0-test.18</code>，中国色主题配色来源署名为 <code>v0.1.0-test.19</code>，README 重写为 <code>v0.1.0-test.20</code>。原回溯基线改为 <code>v0.1.0-test.0</code>。</p>
       </aside>
     </main>
 

@@ -1,0 +1,21 @@
+# Windows / macOS system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local editor and tool files
+.vscode/
+.idea/
+*.swp
+*~
+
+# Local temporary / backup files
+*.bak
+*.orig
+*.tmp
+*.log
+_site/
+
+# Local secrets (never commit credentials)
+.env
+.env.*

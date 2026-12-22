@@ -12,6 +12,12 @@
   <a href="CHANGELOG.md">更新日志</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/AMEMOES/AMEMOES/actions/workflows/pages.yml"><img src="https://github.com/AMEMOES/AMEMOES/actions/workflows/pages.yml/badge.svg?branch=main" alt="Deploy static site to GitHub Pages"></a>
+</p>
+
+> 当前版本：**v1.0.0 正式版**（2026-12-22）。首个正式版已通过响应式、可访问性与主题一致性检查，可用于生产环境。
+
 ## 项目简介
 
 这里是 **萌芽の资料库（AMEMOES）** 的站点源代码。它是一个轻量、纯静态的个人导航页：把站长喜欢的动画、游戏等内容整理成若干张入口卡片，同时展示搬运内容索引、相关站点和群组入口。
@@ -22,6 +28,7 @@
 
 - 主域名：[AMEMOES.COM.CN](http://amemoes.com.cn/)
 - 其他域名：`AMEMOES.COM`、`AMEMOES.CN`、`AMEMOES.MOE`
+- GitHub Pages（自动部署）：<https://amemoes.github.io/AMEMOES/>
 - 搬运内容索引：[萌芽（AMEMOES）项目总表](https://kdocs.cn/l/cgSZOsLx9Jxd)
 - 配套站点：[萌芽（AMEMOES）相关站点](https://kdocs.cn/l/cadl0Uh2cCl1)
 - 群组：[QQ群组](https://qm.qq.com/q/ggdiwYFR5u) / [TG公告栏](https://t.me/AME_MOE_MOES)
@@ -61,6 +68,12 @@
 ├── appearance.js           主题 / 外观状态、持久化、同步与 View Transitions
 ├── CHANGELOG.md            版本记录维护底稿
 ├── README.md               本文件
+├── .gitignore              排除本地备份、编辑器与临时文件
+├── sync-github.cmd         Windows 同步入口（双击即可运行）
+├── scripts/
+│   └── sync-to-github.ps1  暂存、提交、变基并推送的同步脚本
+├── .github/workflows/
+│   └── pages.yml           推送到 main 后自动部署 GitHub Pages
 └── images/
     ├── apple-touch-icon.png  180 × 180 Apple Touch 图标（全幅不透明）
     ├── favicon.ico           多尺寸 ICO：16 / 32 / 48 / 64 / 128 / 256px
@@ -91,10 +104,50 @@ python -m http.server 8000
 
 这是一个纯静态站点，**没有构建步骤，也没有环境变量或后端服务**。将项目根目录的全部文件按原目录结构放到静态托管根目录，确保 `index.html` 与 `images/` 位于同一级即可。
 
-- GitHub Pages：可在仓库 `Settings → Pages` 中选择从 `main` 分支根目录部署。
 - 其他平台：Cloudflare Pages、Vercel、Netlify 或自建静态服务器均可，直接指定仓库根目录即可。
 - 站点内路径全部是相对路径；迁移时请保留 `images/` 目录及其中文件名。
 - 更新图标后，可调整两页 `<link rel="icon">` 的 `?v=` 参数以刷新浏览器缓存。
+
+### GitHub Pages 自动部署
+
+仓库已配置 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：每次推送或合并到 `main` 后，GitHub Actions 会自动发布站点；也可以在仓库 Actions 页面手动运行 `workflow_dispatch`。
+
+部署流程仅复制运行站点所需的 `index.html`、`changelog.html`、`appearance.css`、`appearance.js` 与 `images/` 到临时目录 `_site`，再上传 Pages artifact 并由官方 `actions/deploy-pages` 发布。工作流使用最小权限（`contents: read`、`pages: write`、`id-token: write`），同一时刻只允许一个 Pages 部署并且不会取消正在进行的发布。
+
+## 后续更新并同步到 GitHub
+
+当前工作目录已关联 `origin = https://github.com/AMEMOES/AMEMOES.git`，本地 `main` 跟踪 `origin/main`，并已通过 GitHub CLI 配置 Git 凭据。修改源码后，在项目根目录运行：
+
+```powershell
+.\sync-github.cmd -Message "更新首页文案"
+```
+
+也可以直接双击 `sync-github.cmd`，或使用 `-DryRun` 预览：
+
+```powershell
+.\sync-github.cmd -DryRun
+```
+
+`sync-github.cmd` 会自动选择已安装的 PowerShell（优先 `pwsh`，否则使用 Windows 自带的 `powershell`），并调用 `scripts/sync-to-github.ps1`。如果不想经过批处理入口，也可以直接运行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-to-github.ps1 -Message "更新首页文案"
+```
+
+脚本流程：
+
+1. 检查当前目录是否为 Git 仓库、当前分支是否为 `main`，并检查 GitHub CLI 登录状态；
+2. 若工作区有改动，执行 `git add -A` 与 `git commit -m "<提交说明>"`；
+3. 执行 `git pull --rebase --autostash origin main` 合并远端新提交；
+4. 执行 `git push -u origin main`，并校验本地 HEAD 与远端 `main` 的提交哈希一致；
+5. 推送成功后由 GitHub Actions 自动部署 GitHub Pages，可在 [Actions](https://github.com/AMEMOES/AMEMOES/actions/workflows/pages.yml) 查看部署进度。
+
+- `-Message` 省略时会生成「更新网站源代码 + 日期时间」的默认提交说明。
+- `-DryRun` 仅显示待提交变更和拟用说明，不暂存、不提交、不推送。
+- 提交时请让说明保持简短明确，例如 `更新首页文案`、`调整主题配色`、`更新图标`。
+- GitHub CLI 登录保存在 Windows 凭据存储中，不写入仓库；`gh auth status` 可确认状态。若登录失效，重新执行 `gh auth login --hostname github.com --git-protocol https --web`，必要时再执行 `gh auth setup-git`。
+- 在新电脑上从零开始：先安装 Git for Windows 与 GitHub CLI，`git clone` 后执行一次 `gh auth login --hostname github.com --git-protocol https --web` 与 `gh auth setup-git`，即可使用同一脚本。
+- 如果推送或 rebase 因冲突中止，请先按 Git 提示解决冲突并完成提交，再重新运行脚本；脚本不会强制推送或覆盖远端历史。
 
 ## 主题与主题变量
 
@@ -112,10 +165,10 @@ python -m http.server 8000
 
 ## 版本记录
 
-当前版本：**`v0.1.0-test.20`**（2026-12-22，测试版）。
+当前版本：**`v1.0.0`**（2026-12-22，正式版）。
 
-- 版本规则：测试阶段统一为 `v0.1.0-test.N`，正式版发布后采用 `v1.0.0` 起的 `vMAJOR.MINOR.PATCH`。
-- 同日多次更新在版本页合并为一条，并保留当日更新次数与版本轨迹；历史测试记录默认收进折叠归档。
+- 版本规则：正式版采用 `vMAJOR.MINOR.PATCH` 语义化版本；修复递增 PATCH，向后兼容的新功能递增 MINOR，重大变更递增 MAJOR。
+- 初始测试周期（`v0.1.0-test.0`–`v0.1.0-test.20`）已结束，测试记录默认收进版本页的折叠归档；正式版始终直接展开显示。
 - 完整记录见 [CHANGELOG.md](CHANGELOG.md) 与可交互版本页 [changelog.html](changelog.html)。
 
 ## 版权与致谢
