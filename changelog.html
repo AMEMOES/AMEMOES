@@ -1168,7 +1168,7 @@
         </div>
         <div class="summary__item">
           <dt>记录总数</dt>
-          <dd>4 条记录</dd>
+          <dd>3 条记录</dd>
         </div>
       </dl>
 
@@ -1185,41 +1185,24 @@
             <span class="release__badge">正式上线版</span>
             <time datetime="2026-12-24">2026年12月24日</time>
           </div>
-          <h3 class="release__title" id="release-v1-0-13">正式上线：v1.0.1–v1.0.13 累计更新合并</h3>
+          <h3 class="release__title" id="release-v1-0-13">正式上线：v1.0.0–v1.0.13 正式版日志合并</h3>
           <p class="release__versions">
             <span class="release__versions-label">累计合并</span>
-            <code>v1.0.1</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.13</code>
-            <span>共 13 次正式版累计更新</span>
+            <code>v1.0.0</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.13</code>
+            <span>共 14 个正式版 · 全部日志累计合并</span>
           </p>
           <ul class="release__changes">
+            <li><span class="change-tag">正式版基线</span><p>首个正式版 <strong>v1.0.0</strong>（2026-12-22）结束初始测试周期，整合 <code>v0.1.0-test.0</code>–<code>v0.1.0-test.20</code> 的功能与内容：三套主题配色（霜地 <code>#E2F0CB</code> 默认、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code>）、浅色 / 深色 / 跟随系统、渐变首屏与视图过渡、响应式布局、优化后的本地图标与角色立绘、语义化结构与无障碍；配套 README、本地同步工具与 GitHub Actions 自动部署。测试过程仍保留在下方归档。</p></li>
             <li><span class="change-tag">首屏</span><p>将欢迎卡片并入首屏，去掉重复的站点名标题；把域名入口移入首屏底部，与欢迎语、标题、说明共用同一张主题渐变卡片。随后收紧首屏内边距、字号、立绘与间距，桌面保持左文右图，680px 以下依次呈现问候与头像、标题、说明、域名入口，320px 下四个域名按钮仍整齐排成两行。</p></li>
             <li><span class="change-tag">内容入口</span><p>搬运内容索引与其他功能站点合并为一张卡片，标题精简为「搬运内容索引」「其他功能站点」；移除首页分区数字序号，统一域名入口的 HTTPS 外链、对齐与交互样式；其余资料、社群、提示与友链模块的间距、字号和内边距同步收紧。</p></li>
             <li><span class="change-tag">友情链接</span><p>新增首页底部友情链接模块与独立友链页 <code>links.html</code>，收录 <a href="https://www.bbimax.com/" target="_blank" rel="noopener noreferrer">BBiMax</a>（BB的设计源码分享站），提供“查看友链页”和交换友链的邮箱入口；友链卡片使用主题色与字母徽标。</p></li>
             <li><span class="change-tag">主题与文案</span><p>主题悬浮入口升级为随当前主题换色的调色盘按钮；首页更新寄语采用“本页内容于2026年12月24日更新”，统一顿号、版权句号与“其他”等用词规范，并同步 README 与样式说明。</p></li>
             <li><span class="change-tag">版本徽标</span><p>首页与友链页页脚版本胶囊、版本历史页「当前版本」在版本号后显示部署短哈希；GitHub Actions 在推送时用当次 <code>GITHUB_SHA</code> 前 7 位替换静态回退值 <code>c7888d9</code>，因此线上显示实际发布提交。</p></li>
-            <li><span class="change-tag">上线合并</span><p>将 <code>v1.0.1</code>–<code>v1.0.13</code> 的 13 次正式版累计更新合并为一个上线发布提交并同步 <code>v1.0.13</code> 标签，同时把原先 13 条累计更新日志合并为这一条正式上线记录。GitHub Pages 工作流将构建上传与部署拆分为两个作业，Pages 产物按 <code>run_attempt</code> 命名并在上传后等待索引。</p></li>
+            <li><span class="change-tag">上线合并</span><p>将 <code>v1.0.1</code>–<code>v1.0.13</code> 的 13 次正式版累计更新合并为一个上线发布提交并同步 <code>v1.0.13</code> 标签；同时按新规则把 <code>v1.0.0</code>–<code>v1.0.13</code> 全部过往正式版日志合并为这一条正式上线记录，不再保留过往正式版独立卡片。GitHub Pages 工作流将构建上传与部署拆分为两个作业，Pages 产物按 <code>run_attempt</code> 命名并在上传后等待索引。</p></li>
             <li><span class="change-tag">验证</span><p>完成 121 个宽度无溢出与版式回归、三套主题浅深模式的切换与持久化、减弱动效、键盘焦点、六种主题组合的对比度审计，以及 GitHub Pages 线上三页与静态资源检查；首页更新寄语日期保持 2026-12-24。</p></li>
           </ul>
         </article>
 
-        <article class="release release--stable" aria-labelledby="release-v1-0-0">
-          <div class="release__meta">
-            <span class="release__version">v1.0.0</span>
-            <span class="release__badge">正式版</span>
-            <time datetime="2026-12-22">2026年12月22日</time>
-          </div>
-          <h3 class="release__title" id="release-v1-0-0">首个正式版：主题化、响应式的萌芽の资料库</h3>
-          <p class="release__versions">
-            <span class="release__versions-label">版本轨迹</span>
-            <code>v0.1.0-test.20</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.0</code>
-          </p>
-          <ul class="release__changes">
-            <li><span class="change-tag">正式版</span><p>结束初始测试周期，发布首个生产可用版本 <strong>v1.0.0</strong>：整合 <code>v0.1.0-test.0</code> 至 <code>v0.1.0-test.20</code> 期间纳入站点的全部功能与内容，详细过程保留在下方测试归档。</p></li>
-            <li><span class="change-tag">体验</span><p>三套主题配色（霜地 <code>#E2F0CB</code> 默认、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code>）、浅色 / 深色 / 跟随系统、首屏渐变纹样与视图过渡、响应式布局、优化后的本地图标与页面文案构成完整的站点体验。</p></li>
-            <li><span class="change-tag">质量</span><p>完成 320–1440px 共 121 个宽度的溢出检查、主题持久化与跨页同步检查、键盘可访问性检查、文字对比度审计及本地资源与控制台错误检查；正式版补齐 View Transitions 中断时的 Promise 处理，并清理过期注释与无用样式。</p></li>
-            <li><span class="change-tag">发布</span><p>首页页脚、版本概况与编号说明切换为正式版；配置本地 GitHub 同步工具与 GitHub Actions 自动部署，后续正式版更新可推送至 <code>main</code> 并自动发布。</p></li>
-          </ul>
-        </article>
       </section>
 
       <!-- 测试版本区：所有测试版合并进一个默认收起的 details；展开后仍按自然日汇总。 -->
@@ -1318,7 +1301,7 @@
       <!-- 版本号规范、旧编号对照与按日归并展示规则。 -->
       <aside class="version-note" aria-label="版本号说明">
         <p><strong>版本号规则：</strong>当前版本为正式版 <code>v1.0.13</code>，采用不带预发布后缀的 <code>vMAJOR.MINOR.PATCH</code> 语义化版本：修复递增 PATCH、向后兼容的新功能递增 MINOR、重大变更递增 MAJOR。正式版在「正式版本」区始终完整展开；初始测试周期已结束，<code>v0.1.0-test.0</code>–<code>v0.1.0-test.20</code> 仅作为历史归档，不用于生产环境。</p>
-        <p><strong>日志合并：</strong>2026-12-25 将上线前连续发布的 <code>v1.0.1</code>–<code>v1.0.12</code> 累计更新日志与 <code>v1.0.13</code> 上线记录合并为一条 <strong>v1.0.13 正式上线版</strong>记录，因此「正式版本」区仅保留 <code>v1.0.13</code> 与 <code>v1.0.0</code> 两条；当前版本历史共 4 条记录（2 条正式版、2 条测试归档）。合并前的逐条明细保留在 Git 历史中，此后的正式版仍按版本号独立记录。</p>
+        <p><strong>正式版合并日志：</strong>每次发布新正式版时，须把本次版本的全部更新内容与此前所有正式版的日志内容合并为一条当前正式版的累计记录，按主题分类完整展示；过往正式版不再单列卡片，测试版归档继续独立保留。本次 <code>v1.0.13</code> 合并日志已包含 <code>v1.0.0</code>–<code>v1.0.13</code> 全部正式版内容，版本历史共 3 条记录（1 条当前正式版合并日志、2 条测试归档）。合并前逐条历史原文保留在 Git 历史中。</p>
         <p><strong>编号说明：</strong>旧 <code>v1.0.0</code>–<code>v1.2.3</code> 曾作废并重编为 <code>v0.1.0-test.1</code>–<code>v0.1.0-test.6</code>；经完整测试后，<code>v1.0.0</code> 于 2026-12-22 作为首个正式版重新启用。历史重排版本为 <code>v0.1.0-test.7</code>，主题系统更新 <code>v0.1.0-test.8</code> 已回退，原版配色恢复为 <code>v0.1.0-test.9</code>，仅恢复外观切换为 <code>v0.1.0-test.10</code>，新增渐变主题配色为 <code>v0.1.0-test.11</code>，霜地改为默认主题为 <code>v0.1.0-test.12</code>，主题联动框线按钮为 <code>v0.1.0-test.13</code>，渐变透明边框为 <code>v0.1.0-test.14</code> 并已回退，群组标题文案更新为 <code>v0.1.0-test.15</code>，回滚渐变透明边框并恢复主题色纯色描边为 <code>v0.1.0-test.16</code>，首屏纹样与柔光为 <code>v0.1.0-test.17</code>，霜地主题图标重设计为 <code>v0.1.0-test.18</code>，中国色主题配色来源署名为 <code>v0.1.0-test.19</code>，README 重写为 <code>v0.1.0-test.20</code>。原回溯基线改为 <code>v0.1.0-test.0</code>。</p>
       </aside>
     </main>
