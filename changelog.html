@@ -448,7 +448,7 @@
     }
 
     /* ==========================================================================
-       5.1 测试版本归档：原生 details/summary 实现折叠，不依赖脚本。
+       5.1 版本归档：过往正式版与测试版本共用一个可折叠容器，不依赖脚本。
        ========================================================================== */
     .test-archive {
       border: 1px solid var(--line);
@@ -509,14 +509,6 @@
       flex: 1 1 11rem;
       gap: 0.12rem;
       min-width: 0;
-    }
-
-    .test-archive__eyebrow {
-      color: var(--ink-faint);
-      font-size: 0.72rem;
-      font-weight: 700;
-      line-height: 1.5;
-      letter-spacing: 0.09em;
     }
 
     .test-archive__title {
@@ -1185,7 +1177,7 @@
             <span class="release__badge">正式版</span>
             <time datetime="2026-12-24">2026年12月24日</time>
           </div>
-          <h3 class="release__title" id="release-v1-0-13">显示部署短哈希与正式版日志归档</h3>
+          <h3 class="release__title" id="release-v1-0-13">显示部署短哈希与版本归档规则</h3>
           <p class="release__versions">
             <span class="release__versions-label">版本轨迹</span>
             <code>v1.0.12</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.13</code>
@@ -1195,18 +1187,18 @@
             <li><span class="change-tag">自动更新</span><p>GitHub Actions 的站点准备步骤用当次部署提交的 <code>GITHUB_SHA</code> 前 7 位替换三页中的 <code>data-commit-hash</code> 回退值，因此线上版本徽标显示实际发布提交。</p></li>
             <li><span class="change-tag">发布流程</span><p>GitHub Pages 工作流把构建上传与部署拆分为 <code>build</code> / <code>deploy</code> 两个作业；Pages artifact 名称带 <code>run_attempt</code>，上传后等待索引再部署，避免瞬时查不到产物或重跑时重名。</p></li>
             <li><span class="change-tag">发布合并</span><p>确定 <strong>v1.0.13</strong> 为正式版，将 <code>v1.0.1</code>–<code>v1.0.13</code> 共 13 次正式版累计更新合并为一个发布提交并同步 <code>v1.0.13</code> 标签。</p></li>
-            <li><span class="change-tag">日志归档</span><p>发布新正式版后，当前「正式版本」区只显示本次正式版的更新；以前发布过的正式版日志统一合并到下方「正式版归档」中，不再单列卡片。<code>v1.0.0</code>–<code>v1.0.12</code> 已合并归档，逐条历史原文保留在 Git 历史中。</p></li>
+            <li><span class="change-tag">日志归档</span><p>发布新正式版后，当前「正式版本」区只显示本次正式版的更新；以前发布过的正式版日志会与测试版本一起合并到下方「版本归档」中，不再单列卡片。<code>v1.0.0</code>–<code>v1.0.12</code> 已合并归档，逐条历史原文保留在 Git 历史中。</p></li>
             <li><span class="change-tag">验证</span><p>完成 121 个宽度无溢出与版式回归、三套主题浅深模式的切换与持久化、减弱动效、键盘焦点、六种主题组合的对比度审计，以及 GitHub Pages 线上三页与静态资源检查；首页更新寄语日期保持 2026-12-24。</p></li>
           </ul>
         </article>
 
       </section>
 
-      <!-- 正式版归档：每次发布新正式版后，将以前正式版的日志累计合并到此处，默认收起。 -->
-      <section class="history" aria-labelledby="formal-archive-title">
+      <!-- 版本归档：过往正式版与测试版本合并收纳于此，默认收起；展开后按记录查看。 -->
+      <section class="history" aria-labelledby="archive-title">
         <div class="history__heading">
-          <h2 id="formal-archive-title">正式版归档</h2>
-          <p>过往正式版 · 合并归档</p>
+          <h2 id="archive-title">版本归档</h2>
+          <p>过往正式版与测试版 · 合并归档</p>
         </div>
 
         <details class="test-archive official-archive">
@@ -1218,9 +1210,8 @@
               </svg>
             </span>
             <span class="test-archive__text">
-              <span class="test-archive__eyebrow">正式版历史归档</span>
               <span class="test-archive__title"><code>v1.0.0–v1.0.12</code><span class="test-archive__badge">合并归档</span></span>
-              <span class="test-archive__meta">13 个过往正式版 · 合并为 1 条归档</span>
+              <span class="test-archive__meta">13 个过往正式版 · 2 条测试记录</span>
             </span>
             <span class="test-archive__toggle" aria-hidden="true">
               <span class="test-archive__toggle-closed">展开查看</span>
@@ -1232,7 +1223,7 @@
           </summary>
 
           <div class="test-archive__body">
-            <ol class="release-list" aria-label="合并归档的过往正式版日志">
+            <ol class="release-list" aria-label="按日期倒序排列的版本归档记录">
               <li>
                 <article class="release release--baseline" aria-labelledby="release-official-archive">
                   <div class="release__meta">
@@ -1257,42 +1248,6 @@
                   </ul>
                 </article>
               </li>
-            </ol>
-          </div>
-        </details>
-      </section>
-
-      <!-- 测试版本区：所有测试版合并进一个默认收起的 details；展开后仍按自然日汇总。 -->
-      <section class="history" aria-labelledby="test-title">
-        <div class="history__heading">
-          <h2 id="test-title">测试版本</h2>
-          <p>已合并归档 · 不用于生产环境</p>
-        </div>
-
-        <details class="test-archive">
-          <summary class="test-archive__summary">
-            <span class="test-archive__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <path d="M9.25 3.75h5.5M10.25 3.75v5L5 17.75A1.9 1.9 0 0 0 6.7 20.5h10.6a1.9 1.9 0 0 0 1.7-2.75l-5.25-9V3.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M8.2 15.25h7.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="test-archive__text">
-              <span class="test-archive__eyebrow">测试版本归档</span>
-              <span class="test-archive__title"><code>v0.1.0-test.20</code><span class="test-archive__badge">测试版</span></span>
-              <span class="test-archive__meta">2 条测试记录 · 累计 20 次更新 · 最新 <span class="nowrap">2026-12-22</span></span>
-            </span>
-            <span class="test-archive__toggle" aria-hidden="true">
-              <span class="test-archive__toggle-closed">展开查看</span>
-              <span class="test-archive__toggle-open">收起</span>
-              <svg class="test-archive__chevron" viewBox="0 0 20 20" fill="none" focusable="false">
-                <path d="m5.5 7.75 4.5 4.5 4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </summary>
-
-          <div class="test-archive__body">
-            <ol class="release-list" aria-label="按日期倒序排列的测试版本记录">
               <!-- 2026-12-22 / 当日 20 次更新合并为一条（最终测试版，已归档） -->
               <li>
                 <article class="release" aria-labelledby="release-2026-12-22">
@@ -1358,7 +1313,7 @@
       <!-- 版本说明：只保留版本号规则与日志归档约定。 -->
       <aside class="version-note" aria-label="版本说明">
         <p><strong>版本规则：</strong>当前为 <code>v1.0.13</code> 正式版，版本号按 <code>vMAJOR.MINOR.PATCH</code> 语义化递增：修复递增 PATCH，向后兼容的新功能递增 MINOR，重大变更递增 MAJOR。</p>
-        <p><strong>日志归档：</strong>当前「正式版本」区只显示本版更新；以后发布新正式版时，以前正式版的日志合并进「正式版归档」显示，不再单列。测试版仅作历史归档，不用于生产环境。</p>
+        <p><strong>日志归档：</strong>当前「正式版本」区只显示本版更新；以后发布新正式版时，以前正式版的日志会与测试版本一起并入「版本归档」，不再单列。测试版本不用于生产环境。</p>
       </aside>
     </main>
 
