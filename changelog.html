@@ -1195,7 +1195,7 @@
             <li><span class="change-tag">自动更新</span><p>GitHub Actions 的站点准备步骤用当次部署提交的 <code>GITHUB_SHA</code> 前 7 位替换三页中的 <code>data-commit-hash</code> 回退值，因此线上版本徽标显示实际发布提交。</p></li>
             <li><span class="change-tag">发布流程</span><p>GitHub Pages 工作流把构建上传与部署拆分为 <code>build</code> / <code>deploy</code> 两个作业；Pages artifact 名称带 <code>run_attempt</code>，上传后等待索引再部署，避免瞬时查不到产物或重跑时重名。</p></li>
             <li><span class="change-tag">发布合并</span><p>确定 <strong>v1.0.13</strong> 为正式版，将 <code>v1.0.1</code>–<code>v1.0.13</code> 共 13 次正式版累计更新合并为一个发布提交并同步 <code>v1.0.13</code> 标签。</p></li>
-            <li><span class="change-tag">日志归档</span><p>正式版统一称为「正式版」。发布新正式版后，当前「正式版本」区只显示本次正式版的更新；以前发布过的正式版日志统一合并到下方「正式版归档」中，不再单列卡片。<code>v1.0.0</code>–<code>v1.0.12</code> 已合并归档，逐条历史原文保留在 Git 历史中。</p></li>
+            <li><span class="change-tag">日志归档</span><p>发布新正式版后，当前「正式版本」区只显示本次正式版的更新；以前发布过的正式版日志统一合并到下方「正式版归档」中，不再单列卡片。<code>v1.0.0</code>–<code>v1.0.12</code> 已合并归档，逐条历史原文保留在 Git 历史中。</p></li>
             <li><span class="change-tag">验证</span><p>完成 121 个宽度无溢出与版式回归、三套主题浅深模式的切换与持久化、减弱动效、键盘焦点、六种主题组合的对比度审计，以及 GitHub Pages 线上三页与静态资源检查；首页更新寄语日期保持 2026-12-24。</p></li>
           </ul>
         </article>
@@ -1355,12 +1355,10 @@
         </details>
       </section>
 
-      <!-- 版本号规范、旧编号对照与按日归并展示规则。 -->
-      <aside class="version-note" aria-label="版本号说明">
-        <p><strong>版本号规则：</strong>当前版本为正式版 <code>v1.0.13</code>，采用不带预发布后缀的 <code>vMAJOR.MINOR.PATCH</code> 语义化版本：修复递增 PATCH、向后兼容的新功能递增 MINOR、重大变更递增 MAJOR。正式版在「正式版本」区始终完整展开；初始测试周期已结束，<code>v0.1.0-test.0</code>–<code>v0.1.0-test.20</code> 仅作为历史归档，不用于生产环境。</p>
-        <p><strong>正式版称谓：</strong>正式版本一律称为「正式版」，不使用其他别称；版本徽标、版本历史标题、README 与 GitHub Release 保持统一称谓。</p>
-        <p><strong>正式版日志归档（永久规则）：</strong>每次发布新正式版时，当前「正式版本」区只显示本次正式版的更新日志；以前发布过的正式版日志须合并进「正式版归档」统一归档，按主题累计保留全部过往正式版内容，不再单列版本卡片。测试版归档独立保留，合并前逐条历史原文保留在 Git 历史中。当前 <code>v1.0.13</code> 正式版归档为 <code>v1.0.0</code>–<code>v1.0.12</code>（13 个过往正式版），版本历史共 4 条记录（1 条当前正式版日志、1 条正式版合并归档、2 条测试归档）。</p>
-        <p><strong>编号说明：</strong>旧 <code>v1.0.0</code>–<code>v1.2.3</code> 曾作废并重编为 <code>v0.1.0-test.1</code>–<code>v0.1.0-test.6</code>；经完整测试后，<code>v1.0.0</code> 于 2026-12-22 作为首个正式版重新启用。历史重排版本为 <code>v0.1.0-test.7</code>，主题系统更新 <code>v0.1.0-test.8</code> 已回退，原版配色恢复为 <code>v0.1.0-test.9</code>，仅恢复外观切换为 <code>v0.1.0-test.10</code>，新增渐变主题配色为 <code>v0.1.0-test.11</code>，霜地改为默认主题为 <code>v0.1.0-test.12</code>，主题联动框线按钮为 <code>v0.1.0-test.13</code>，渐变透明边框为 <code>v0.1.0-test.14</code> 并已回退，群组标题文案更新为 <code>v0.1.0-test.15</code>，回滚渐变透明边框并恢复主题色纯色描边为 <code>v0.1.0-test.16</code>，首屏纹样与柔光为 <code>v0.1.0-test.17</code>，霜地主题图标重设计为 <code>v0.1.0-test.18</code>，中国色主题配色来源署名为 <code>v0.1.0-test.19</code>，README 重写为 <code>v0.1.0-test.20</code>。原回溯基线改为 <code>v0.1.0-test.0</code>。</p>
+      <!-- 版本说明：只保留版本号规则与日志归档约定。 -->
+      <aside class="version-note" aria-label="版本说明">
+        <p><strong>版本规则：</strong>当前为 <code>v1.0.13</code> 正式版，版本号按 <code>vMAJOR.MINOR.PATCH</code> 语义化递增：修复递增 PATCH，向后兼容的新功能递增 MINOR，重大变更递增 MAJOR。</p>
+        <p><strong>日志归档：</strong>当前「正式版本」区只显示本版更新；以后发布新正式版时，以前正式版的日志合并进「正式版归档」显示，不再单列。测试版仅作历史归档，不用于生产环境。</p>
       </aside>
     </main>
 
