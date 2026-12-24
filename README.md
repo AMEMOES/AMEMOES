@@ -7,7 +7,8 @@
 <p align="center">专注动画、游戏等内容的转载与分享<br>纯静态 HTML / CSS / JavaScript 站点，无需构建，随主题而变。</p>
 
 <p align="center">
-  <a href="http://amemoes.com.cn/">在线访问</a> ·
+  <a href="https://amemoes.com.cn/">在线访问</a> ·
+  <a href="links.html">友情链接</a> ·
   <a href="changelog.html">版本记录</a> ·
   <a href="CHANGELOG.md">更新日志</a>
 </p>
@@ -16,7 +17,7 @@
   <a href="https://github.com/AMEMOES/AMEMOES/actions/workflows/pages.yml"><img src="https://github.com/AMEMOES/AMEMOES/actions/workflows/pages.yml/badge.svg?branch=main" alt="Deploy static site to GitHub Pages"></a>
 </p>
 
-> 当前版本：**v1.0.0 正式版**（2026-12-22）。首个正式版已通过响应式、可访问性与主题一致性检查，可用于生产环境。
+> 当前版本：**v1.0.13 正式上线版**（2026-12-24，累计更新）。已将 v1.0.1–v1.0.13 的全部正式版累计更新合并为本次上线发布，并通过响应式、可访问性与主题一致性检查，可用于生产环境。
 
 ## 项目简介
 
@@ -26,8 +27,8 @@
 
 ## 在线访问
 
-- 主域名：[AMEMOES.COM.CN](http://amemoes.com.cn/)
-- 其他域名：`AMEMOES.COM`、`AMEMOES.CN`、`AMEMOES.MOE`
+- 主域名：[AMEMOES.COM.CN](https://amemoes.com.cn/)
+- 其他域名：[AMEMOES.COM](https://amemoes.com/)、[AMEMOES.CN](https://amemoes.cn/)、[AMEMOES.MOE](https://amemoes.moe/)
 - GitHub Pages（自动部署）：<https://amemoes.github.io/AMEMOES/>
 - 搬运内容索引：[萌芽（AMEMOES）项目总表](https://kdocs.cn/l/cgSZOsLx9Jxd)
 - 配套站点：[萌芽（AMEMOES）相关站点](https://kdocs.cn/l/cadl0Uh2cCl1)
@@ -36,9 +37,10 @@
 
 ## 页面与功能
 
-- **导航首页 `index.html`**：渐变首屏与角色头像、欢迎语、访问域名、内容索引、相关站点、群组入口、站点说明与页脚信息。
+- **导航首页 `index.html`**：渐变首屏合并欢迎语、站点标题、署名、维护说明与四个域名入口，右侧为角色头像；其下以紧凑卡片依次呈现「搬运内容索引」与「其他功能站点」合并入口、群组入口、站点说明、友情链接与页脚信息。
+- **友情链接 `links.html`**：独立友链页，列出已收录站点及其外链、简介与域名，并提供交换友链的邮箱联系方式；首页底部同步展示当前友链与友链页入口。
 - **版本历史 `changelog.html`**：版本概况、正式版本区、测试版本归档、按日归并的更新记录与版本号规则说明。测试版本归档默认折叠并支持键盘展开。
-- **主题与外观**：右下角「主题」悬浮窗提供主题配色与外观模式选择，也会显示当前状态。
+- **主题与外观**：右下角调色盘悬浮按钮用于打开主题与外观面板，提供主题配色与外观模式选择并显示当前状态；盘面与颜料点随当前主题和明暗模式变化。
 - **持久化与同步**：主题与外观分别写入 `localStorage`，刷新或打开同源的另一页时保持一致，多个标签页之间也会同步更新。
 - **细节体验**：跳过导航链接、键盘焦点样式、语义化标题层级、外部链接新窗口打开与 `noopener noreferrer`。
 
@@ -63,6 +65,7 @@
 ```text
 .
 ├── index.html              首页（内联基础样式与主题变量）
+├── links.html              友情链接页（与首页共享主题与外观设置）
 ├── changelog.html          版本历史页（与首页共享主题与外观设置）
 ├── appearance.css          三套主题配色、渐变、纹样、外观悬浮窗与过渡样式
 ├── appearance.js           主题 / 外观状态、持久化、同步与 View Transitions
@@ -102,17 +105,17 @@ python -m http.server 8000
 
 ## 部署
 
-这是一个纯静态站点，**没有构建步骤，也没有环境变量或后端服务**。将项目根目录的全部文件按原目录结构放到静态托管根目录，确保 `index.html` 与 `images/` 位于同一级即可。
+这是一个纯静态站点，**没有构建步骤，也没有环境变量或后端服务**。公开部署时只发布运行时文件：`index.html`、`links.html`、`changelog.html`、`appearance.css`、`appearance.js` 与 `images/`，并保持它们在同一级目录。不要把 `.git/`、`.github/`、`scripts/`、`.gitignore`、README、版本底稿或本地同步脚本放进可公开访问的网站根目录。
 
-- 其他平台：Cloudflare Pages、Vercel、Netlify 或自建静态服务器均可，直接指定仓库根目录即可。
+- 其他平台：Cloudflare Pages、Vercel、Netlify 或自建静态服务器均可；若平台需要指定目录，请仅发布上述运行时文件。
 - 站点内路径全部是相对路径；迁移时请保留 `images/` 目录及其中文件名。
-- 更新图标后，可调整两页 `<link rel="icon">` 的 `?v=` 参数以刷新浏览器缓存。
+- 更新图标后，可调整各页 `<link rel="icon">` 的 `?v=` 参数以刷新浏览器缓存。
 
 ### GitHub Pages 自动部署
 
 仓库已配置 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：每次推送或合并到 `main` 后，GitHub Actions 会自动发布站点；也可以在仓库 Actions 页面手动运行 `workflow_dispatch`。
 
-部署流程仅复制运行站点所需的 `index.html`、`changelog.html`、`appearance.css`、`appearance.js` 与 `images/` 到临时目录 `_site`，再上传 Pages artifact 并由官方 `actions/deploy-pages` 发布。工作流使用最小权限（`contents: read`、`pages: write`、`id-token: write`），同一时刻只允许一个 Pages 部署并且不会取消正在进行的发布。
+部署流程仅复制运行站点所需的 `index.html`、`links.html`、`changelog.html`、`appearance.css`、`appearance.js` 与 `images/` 到临时目录 `_site`，再把 Pages artifact 交由官方 `actions/deploy-pages` 发布。准备阶段会把三页中 `data-commit-hash` 的静态回退短哈希替换为当次 `GITHUB_SHA` 的前 7 位，因此部署后的版本徽标对应实际发布提交。构建上传与部署拆分为 `build`、`deploy` 两个作业，产物名称带上 `run_attempt` 并等待索引后再部署，避免刚上传时查询不到产物或重跑时产物重名。工作流使用最小权限（`contents: read`、`pages: write`、`id-token: write`），同一时刻只允许一个 Pages 部署并且不会取消正在进行的发布。
 
 ## 后续更新并同步到 GitHub
 
@@ -152,7 +155,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-to-github.ps1
 ## 主题与主题变量
 
 - 页面的基础主题变量位于 `index.html` 与 `changelog.html` 的 `<style>` 区块中；三套主题的完整浅深配色与衍生色规则位于 `appearance.css`。
-- 主题用 `data-palette="shuangdi | xiafei | lihua"` 区分，外观用 `data-mode="light | dark"` 区分；`appearance.js` 会在页面渲染前同步状态，避免首屏闪烁。
+- 主题用 `data-palette="shuangdi | xiafei | lihua"` 区分，外观偏好用 `data-appearance="system | light | dark"` 区分，实际生效的明暗则由 `data-mode="light | dark"` 标记；`appearance.js` 会在页面渲染前同步状态，避免首屏闪烁。
 - 偏好的存储键为 `mengya.theme.palette` 与 `mengya.appearance`。旧版默认主题编号 `mengya` 会自动解析为当前默认主题「霜地」。
 - 主题变量同时控制文字、卡片、按钮、边框、阴影、头像光环与首屏渐变；新增主题时建议沿用这一变量结构并检查浅深两套对比度。
 
@@ -165,15 +168,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-to-github.ps1
 
 ## 版本记录
 
-当前版本：**`v1.0.0`**（2026-12-22，正式版）。
+当前版本：**`v1.0.13`**（2026-12-24，正式上线版，累计更新）。
 
 - 版本规则：正式版采用 `vMAJOR.MINOR.PATCH` 语义化版本；修复递增 PATCH，向后兼容的新功能递增 MINOR，重大变更递增 MAJOR。
 - 初始测试周期（`v0.1.0-test.0`–`v0.1.0-test.20`）已结束，测试记录默认收进版本页的折叠归档；正式版始终直接展开显示。
+- 更新日期约定：首页更新寄语统一写为“本页内容于YYYY年M月D日更新”。每当首页主要文本更新时，必须同时把可见日期和 `<time datetime>` 改为更新当天；只改样式、脚本、版本记录或注释时，不改寄语日期。
 - 完整记录见 [CHANGELOG.md](CHANGELOG.md) 与可交互版本页 [changelog.html](changelog.html)。
 
 ## 版权与致谢
 
-- Copyright © by AMEMOES All Rights Reserved.
+- Copyright © by AMEMOES. All Rights Reserved.
 - 主题配色源自 [中国色 · zhongguose.com](https://zhongguose.com/)，感谢其提供的色名与配色来源。
 - 角色立绘、站点图标等素材版权归原权利人所有，未经许可请勿另行商用或二次分发。
 - 本仓库未声明开源许可证，除 GitHub 平台默认功能外，未经 AMEMOES 许可请勿复制、再分发或用于商业用途。

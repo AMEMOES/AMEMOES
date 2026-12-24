@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   萌芽の资料库 · 版本历史页
-  · 当前版本：v1.0.0（正式版，2026-12-22）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。
+  · 当前版本：v1.0.13（正式版，2026-12-24）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。版本徽标附短提交哈希，部署时由工作流写入当次提交的真实值。
   · 正式版始终在「正式版本」区展开；测试版按日归并后统一收进折叠归档并注明“当日 N 次更新”。发布时同步本页、CHANGELOG.md 与首页页脚。
   · 三套主题配色、渐变与外观切换、深色模式和图标路径均与首页保持一致，所有资源均为本地文件。
 -->
@@ -15,12 +15,12 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#e2f0cb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1814" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="images/favicon.ico?v=1.0.0" sizes="any">
-  <link rel="icon" href="images/favicon-32x32.png?v=1.0.0" type="image/png" sizes="32x32">
-  <link rel="icon" href="images/favicon-16x16.png?v=1.0.0" type="image/png" sizes="16x16">
-  <link rel="icon" href="images/favicon-48x48.png?v=1.0.0" type="image/png" sizes="48x48">
-  <link rel="icon" href="images/favicon-192x192.png?v=1.0.0" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=1.0.0" sizes="180x180">
+  <link rel="icon" href="images/favicon.ico?v=1.0.13" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png?v=1.0.13" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png?v=1.0.13" type="image/png" sizes="16x16">
+  <link rel="icon" href="images/favicon-48x48.png?v=1.0.13" type="image/png" sizes="48x48">
+  <link rel="icon" href="images/favicon-192x192.png?v=1.0.13" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=1.0.13" sizes="180x180">
 
   <style>
     /* ==========================================================================
@@ -376,6 +376,19 @@
       color: var(--accent-strong) !important;
       font-family: var(--font-mono);
       font-size: clamp(0.9rem, 1.75vw, 1.08rem);
+    }
+
+    .summary__hash {
+      color: var(--ink-faint) !important;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .summary__hash::before {
+      margin-right: 0.25rem;
+      content: "·";
     }
 
     /* 当前版本后紧跟阶段徽标，用于明确显示正式版 / 测试版状态。 */
@@ -1144,17 +1157,18 @@
         <div class="summary__item">
           <dt>当前版本</dt>
           <dd class="summary__release">
-            <span class="summary__version">v1.0.0</span>
+            <span class="summary__version">v1.0.13</span>
+            <span class="summary__hash" data-commit-hash title="GitHub 提交短哈希">c7888d9</span>
             <span class="summary__stage">正式版</span>
           </dd>
         </div>
         <div class="summary__item">
           <dt>最近更新</dt>
-          <dd><time datetime="2026-12-22">2026-12-22</time></dd>
+          <dd><time datetime="2026-12-24">2026-12-24</time></dd>
         </div>
         <div class="summary__item">
           <dt>记录总数</dt>
-          <dd>3 条记录</dd>
+          <dd>16 条记录</dd>
         </div>
       </dl>
 
@@ -1165,7 +1179,253 @@
           <p>生产可用 · 始终展开</p>
         </div>
 
-        <article class="release release--current release--stable" aria-labelledby="release-v1-0-0">
+        <article class="release release--current release--stable" aria-labelledby="release-v1-0-13">
+          <div class="release__meta">
+            <span class="release__version">v1.0.13</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-13">正式上线：合并累计更新并显示部署短哈希</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.12</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.13</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">版本徽标</span><p>首页与友链页页脚的版本胶囊在版本号后加入等宽短哈希 <code>c7888d9</code>，以小号次级文字与分隔点区分；点击仍进入版本历史页。</p></li>
+            <li><span class="change-tag">版本概况</span><p>版本历史页的「当前版本」汇总同样在版本号后显示短哈希，并保留正式版徽标与原有版式层级。</p></li>
+            <li><span class="change-tag">自动更新</span><p>GitHub Actions 的站点准备步骤会用当次部署提交的 <code>GITHUB_SHA</code> 前 7 位替换三页中的 <code>data-commit-hash</code> 回退值；本地静态回退值保留为 <code>c7888d9</code>，推送到 GitHub Pages 后显示实际部署提交。</p></li>
+            <li><span class="change-tag">上线合并</span><p>确定 <strong>v1.0.13</strong> 为本次正式上线版，将 <code>v1.0.1</code>–<code>v1.0.13</code> 共 13 次正式版累计更新合并为一个发布提交并同步版本标签；GitHub Pages 工作流将构建上传与部署拆分为两个作业，Pages 产物按 <code>run_attempt</code> 命名并在上传后等待索引，避免瞬时查不到产物或重跑时产物重名。</p></li>
+            <li><span class="change-tag">验证</span><p>检查三页版本显示、哈希替换流程、121 个宽度下的页脚换行与布局、三套主题浅深模式的对比度及控制台；更新寄语日期保持 2026-12-24。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-12">
+          <div class="release__meta">
+            <span class="release__version">v1.0.12</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-12">合并资料入口并收紧其余模块</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.11</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.12</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">合并</span><p>把原先左右并排的两张 <code>.resource-card</code> 合并为一张 <code>.card.resource-panel</code>：内部保留两组独立可点击链接，桌面以一条细分隔线区分左右两栏，760px 及以下改为上下排列并改用横向分隔线；两处链接地址与图标保持不变。</p></li>
+            <li><span class="change-tag">标题</span><p>“本站搬运内容索引文档。”精简为“搬运内容索引”，“本站其他功能性站点。”精简为“其他功能站点”；去掉句号与重复的主语，以两个六字名词短语形成并列层级，并保留各自的标题 id 与区块关联。</p></li>
+            <li><span class="change-tag">紧凑</span><p>首屏保持原样，收紧正文的全局间距、通用卡片内边距、资料链接、群组按钮、提示区和首页友链卡片的留白与局部字号；分组标题、正文与链接的主次仍保持清晰。</p></li>
+            <li><span class="change-tag">结果</span><p>整页高度在 1440px 约由 1419px 降至 1246px、768px 约由 1738px 降至 1360px、390px 约由 1830px 降至 1624px、320px 约由 1993px 降至 1777px；首屏高度仍为 432 / 362 / 421 / 417px。</p></li>
+            <li><span class="change-tag">验证</span><p>复测 121 个宽度、合并卡片的标题与可访问名称、链接点击区域、三套主题浅深模式、对比度、键盘焦点与控制台；首页更新寄语日期保持 2026-12-24。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-11">
+          <div class="release__meta">
+            <span class="release__version">v1.0.11</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-11">收紧首屏间距与字号，保持层级相衬</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.10</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.11</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">紧凑</span><p>收紧首屏底色卡片的上下内边距、问候小标与标题的间距、说明区的上边距和内边距、域名栏的分隔间距；标题最大字号由 <code>4.75rem</code> 调为 <code>4.2rem</code>，立绘与立绘圆盘由 <code>20rem</code> 调整为 <code>17rem</code>，保留原有层级与留白节奏。</p></li>
+            <li><span class="change-tag">移动端</span><p>680px 以下同步减小首屏块级内边距、头像宽度、标题上边距、说明与域名栏间距，320px 下四个域名仍为两行且不溢出；按钮触控高度与文字可读字号保持可用。</p></li>
+            <li><span class="change-tag">对比度</span><p>紧凑化改变背景位置后，复查发现浅色半透明域名按钮在部分主题下对比度不足。现将辅助域名按钮的衬底改由首屏深色变量 <code>--hero-a</code> 派生，悬停时进一步加深，并重新通过三页六种主题的整页对比度审计。</p></li>
+            <li><span class="change-tag">结果</span><p>首屏高度在 1440px 约由 523px 降至 432px、768px 约由 426px 降至 362px、390px 约由 476px 降至 421px、320px 约由 467px 降至 417px，整体保留左文右图、底部域名栏的组合关系。</p></li>
+            <li><span class="change-tag">验证</span><p>复测 121 个宽度、桌面与手机截图、三套主题浅深模式、文字对比度、键盘焦点与控制台；未修改文字与链接，首页更新寄语日期保持 2026-12-24。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-10">
+          <div class="release__meta">
+            <span class="release__version">v1.0.10</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-10">将域名入口并入首屏</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.9</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.10</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">整合</span><p>移除独立的域名 <code>.domain-card</code>，把“本站可通过以下域名地址访问。”标题和四个域名链接移入 <code>.hero</code> 底部，作为带名称的 <code>nav.hero__domains</code>，与欢迎语、标题、说明共用同一张主题渐变首屏卡片。</p></li>
+            <li><span class="change-tag">配色</span><p>域名按钮改用首屏自身的 <code>--hero-ink</code>、<code>--hero-soft</code>、<code>--hero-a</code> 与 <code>--gold</code>：其余域名采用浅色半透明按钮，主域名使用主题高亮色强调；移除 <code>appearance.css</code> 中原先面向浅色卡片的渐变覆盖。</p></li>
+            <li><span class="change-tag">布局</span><p>桌面端域名组位于首屏底部并右对齐，说明文字左侧对齐；860px 以下改为左对齐，680px 以下依次为问候与头像、主标题、站点说明、域名入口四行；350px 以下收紧按钮内边距，四个域名在 320px 时仍整齐排成两行。</p></li>
+            <li><span class="change-tag">验证</span><p>完成 121 个宽度、三套主题浅深模式、键盘焦点与 320 / 390px 截图检查；首屏正文与域名文案未变，更新寄语日期保持 2026-12-24。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-9">
+          <div class="release__meta">
+            <span class="release__version">v1.0.9</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-9">新增友情链接页及首页友链模块</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.8</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.9</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">新页面</span><p>新增独立的 <code>links.html</code> 友情链接页：沿用站点三套主题、画板悬浮按钮、返回首页入口与页脚；页面列出已收录站点，并提供交换友链的邮箱联系入口。</p></li>
+            <li><span class="change-tag">友链</span><p>收录 <a href="https://www.bbimax.com/" target="_blank" rel="noopener noreferrer">BBiMax</a>（<code>https://www.bbimax.com/</code>，站点副标题为“BB的设计源码分享站”），使用字母徽标与主题色友链卡片，外链在新窗口打开并使用 <code>noopener noreferrer</code>。</p></li>
+            <li><span class="change-tag">首页</span><p>在首页正文底部、页脚之前加入友情链接模块，展示 BBiMax 卡片与“查看友链页”入口；可在友链页查看完整列表与联系方式。</p></li>
+            <li><span class="change-tag">同步</span><p>将 <code>links.html</code> 加入 GitHub Pages 自动部署的运行时文件清单，并在 README 的入口、结构、部署说明中补充友链页；三页图标版本参数同步更新。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-8">
+          <div class="release__meta">
+            <span class="release__version">v1.0.8</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-8">合并首屏与欢迎语并优化首屏排版</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.7</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.8</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">整合</span><p>将原先独立的欢迎卡片并入首屏，保留“欢迎访问”、站点标题、署名、站点使命与维护者信息，去掉重复的站点名标题；首屏左侧由问候小标、主标题、署名、分隔线与站点说明形成一条阅读顺序。</p></li>
+            <li><span class="change-tag">排版</span><p>桌面端保持左文右立绘；680px 以下依次排为“问候标与头像 / 主标题 / 站点说明”三行，窄屏微调说明字号，避免“分享，”等标点孤行。说明文字使用主题的 <code>--hero-ink</code>、<code>--hero-soft</code> 与 <code>--gold</code> 变量。</p></li>
+            <li><span class="change-tag">清理</span><p>删除旧 <code>.welcome</code> 卡片的 HTML 与样式，移除 <code>appearance.css</code> 中对应的过渡、渐变标题与强制高对比度规则，并同步 README 的首页说明。</p></li>
+            <li><span class="change-tag">验证</span><p>完成桌面端与 390px / 320px 首页截图检查、六种主题组合的对比度审计及 121 个宽度回归；首页更新寄语日期保持 2026-12-24。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-7">
+          <div class="release__meta">
+            <span class="release__version">v1.0.7</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-7">补全域名入口外链并统一 HTTPS</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.6</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.7</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">链接</span><p>为 <code>AMEMOES.COM</code>、<code>AMEMOES.CN</code>、<code>AMEMOES.MOE</code> 三个域名按钮补上外链，沿用主域名的箭头图标、新窗口打开与 <code>noopener noreferrer</code>；四个域名链接统一使用 HTTPS。</p></li>
+            <li><span class="change-tag">交互</span><p>所有域名按钮统一增加悬停描边、上浮反馈与 <code>:focus-visible</code> 键盘焦点轮廓；主域名保留实色强调样式，其余三个使用轻量按钮样式。</p></li>
+            <li><span class="change-tag">验证</span><p><code>amemoes.com.cn</code>、<code>amemoes.com</code>、<code>amemoes.cn</code> 的 HTTPS 地址当前均返回正常；<code>amemoes.moe</code> 暂无 A / AAAA 解析记录，链接已按域名补全，需待域名恢复解析后生效。</p></li>
+            <li><span class="change-tag">范围</span><p>仅调整域名入口的链接与交互样式，首页主要文本未变，更新寄语日期保持 2026-12-24；同步更新 README 中的在线访问链接。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-6">
+          <div class="release__meta">
+            <span class="release__version">v1.0.6</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-6">修正域名入口列表的左侧缩进</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.5</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.6</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">版式</span><p>取消分区序号后，<code>.domain-list</code> 仍保留了为旧徽章预留的 <code>2.15rem + 0.85rem</code> 左内边距，导致域名按钮整体向右偏移。现将内边距归零，使域名入口与标题及其他分区内容左对齐。</p></li>
+            <li><span class="change-tag">清理</span><p>移除视口不超过 620px 时针对旧内边距的补充规则，保留窄屏换行、字号与间距等响应式设置。</p></li>
+            <li><span class="change-tag">验证</span><p>重新检查 320–1440px 范围内的页面布局与 121 个宽度，域名列表不再额外缩进；此次仅修复版式，首页主要文本未变，寄语日期保持 2026-12-24。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-5">
+          <div class="release__meta">
+            <span class="release__version">v1.0.5</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-5">移除首页分区数字序号</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.4</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.5</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">版式</span><p>移除首页四个分区的圆形数字序号徽章（<code>01</code>–<code>04</code>）：域名入口 01、资料入口 02 与 03、社群入口 04；各分区直接以标题层级组织内容，卡片、留白、文字与响应式布局保持原有风格。</p></li>
+            <li><span class="change-tag">清理</span><p>删除已无引用的 <code>.section-number</code> 样式、相关响应式规则与 <code>--font-number</code> 字体变量，并同步清理代码注释中的序号描述。</p></li>
+            <li><span class="change-tag">验证</span><p>完成 121 个宽度的页面溢出与布局回归、主题与外观交互检查；首页主要文本未变，更新寄语日期保持 2026-12-24。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-4">
+          <div class="release__meta">
+            <span class="release__version">v1.0.4</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-4">调色盘样式的主题悬浮按钮</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.3</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.4</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">外观</span><p>将首页与版本页右下角的主题切换入口由“渐变圆点 + 主题文字”的胶囊按钮改为调色盘造型：用带拇指缺口的盘面轮廓和四枚颜料点替换旧图标与常驻文字，保留动态 <code>aria-label</code>、<code>title</code> 提示、键盘焦点与点击区域。</p></li>
+            <li><span class="change-tag">主题</span><p>按钮底色、边框、盘面渐变与颜料点全部引用当前主题变量（<code>--surface</code>、<code>--warm</code>、<code>--accent</code>、<code>--gold</code>、<code>--halo-4</code> 等），在霜地、霞绯、梨花白及浅色 / 深色模式下随主题自动换色。</p></li>
+            <li><span class="change-tag">细节</span><p>按钮改为 <code>3.2rem</code> 圆角触控目标，悬停时轻微上浮并转动盘面，展开态保持主题色高亮边框；<code>prefers-reduced-motion</code> 下不执行位移动画，原有焦点轮廓继续生效。</p></li>
+            <li><span class="change-tag">验证</span><p>完成三套配色 × 浅色 / 深色的按钮特写检查、键盘展开收起、移动端位置与 121 个宽度的页面溢出回归。此次为视觉组件调整，首页主要文本未变，寄语日期保持 2026-12-24。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-3">
+          <div class="release__meta">
+            <span class="release__version">v1.0.3</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-3">采用最终文案并同步更新寄语日期</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.2</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.3</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">文案</span><p>首页更新寄语采纳最终表述“本页内容于<time datetime="2026-12-24">2026年12月24日</time>更新”，替换上一版的“当前页面文本于…”表述。</p></li>
+            <li><span class="change-tag">日期</span><p>首页主要文本已更新，按维护约定将寄语的可见日期与 <code>&lt;time datetime&gt;</code> 同步为当天 2026-12-24；此后每次修改首页主要文本都应同步更新该日期。</p></li>
+            <li><span class="change-tag">规则</span><p>在首页维护注释、README 与版本规则中写明上述约定，并同步版本号、图标缓存参数、页脚入口与本页版本记录。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-2">
+          <div class="release__meta">
+            <span class="release__version">v1.0.2</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-2">更正首页文案并统一文本规范</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.1</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.2</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">更正</span><p>将首页更新寄语更正为“当前页面文本于<time datetime="2026-03-10">2026年3月10日</time>更新”，保留原有的 <code>&lt;time&gt;</code> 日期语义标签与版式样式，并移除上一版误增的重复词。</p></li>
+            <li><span class="change-tag">标点</span><p>为首页欢迎语中的“动画、游戏”补上顿号；为三处英文版权声明在 <code>AMEMOES</code> 后补上句号，统一为“Copyright © by AMEMOES. All Rights Reserved.”。</p></li>
+            <li><span class="change-tag">用词</span><p>将首页“本站其它功能性站点”统一为推荐写法“本站其他功能性站点”。</p></li>
+            <li><span class="change-tag">文档</span><p>更新 README 的静态托管说明，明确只公开运行时文件，并补全 <code>data-appearance</code> 状态属性说明；同步版本号及相关记录。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-1">
+          <div class="release__meta">
+            <span class="release__version">v1.0.1</span>
+            <span class="release__badge">正式版</span>
+            <time datetime="2026-12-24">2026年12月24日</time>
+          </div>
+          <h3 class="release__title" id="release-v1-0-1">优化首页更新寄语的日期文案</h3>
+          <p class="release__versions">
+            <span class="release__versions-label">版本轨迹</span>
+            <code>v1.0.0</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.1</code>
+          </p>
+          <ul class="release__changes">
+            <li><span class="change-tag">文案</span><p>调整首页更新寄语中的日期表述，保留原有的 <code>&lt;time&gt;</code> 日期语义标签与版式样式。该版本误增重复词，已在 <code>v1.0.2</code> 中更正为“当前页面文本于<time datetime="2026-03-10">2026年3月10日</time>更新”。</p></li>
+            <li><span class="change-tag">版本</span><p>此次调整归入正式版累计更新，版本号由 <code>v1.0.0</code> 递增至 <code>v1.0.1</code>，同步更新首页维护注释、页脚版本入口、图标缓存参数、README、版本记录底稿与本页。</p></li>
+            <li><span class="change-tag">范围</span><p>仅调整指定文案及配套版本记录，主题配色、交互逻辑、页面布局与图片资源均保持不变。</p></li>
+          </ul>
+        </article>
+
+        <article class="release release--stable" aria-labelledby="release-v1-0-0">
           <div class="release__meta">
             <span class="release__version">v1.0.0</span>
             <span class="release__badge">正式版</span>
@@ -1280,7 +1540,7 @@
 
       <!-- 版本号规范、旧编号对照与按日归并展示规则。 -->
       <aside class="version-note" aria-label="版本号说明">
-        <p><strong>版本号规则：</strong>当前版本为正式版 <code>v1.0.0</code>，采用不带预发布后缀的 <code>vMAJOR.MINOR.PATCH</code> 语义化版本：修复递增 PATCH、向后兼容的新功能递增 MINOR、重大变更递增 MAJOR。正式版在「正式版本」区始终完整展开；初始测试周期已结束，<code>v0.1.0-test.0</code>–<code>v0.1.0-test.20</code> 仅作为历史归档，不用于生产环境。</p>
+        <p><strong>版本号规则：</strong>当前版本为正式版 <code>v1.0.13</code>，采用不带预发布后缀的 <code>vMAJOR.MINOR.PATCH</code> 语义化版本：修复递增 PATCH、向后兼容的新功能递增 MINOR、重大变更递增 MAJOR。正式版在「正式版本」区始终完整展开；初始测试周期已结束，<code>v0.1.0-test.0</code>–<code>v0.1.0-test.20</code> 仅作为历史归档，不用于生产环境。</p>
         <p><strong>编号说明：</strong>旧 <code>v1.0.0</code>–<code>v1.2.3</code> 曾作废并重编为 <code>v0.1.0-test.1</code>–<code>v0.1.0-test.6</code>；经完整测试后，<code>v1.0.0</code> 于 2026-12-22 作为首个正式版重新启用。历史重排版本为 <code>v0.1.0-test.7</code>，主题系统更新 <code>v0.1.0-test.8</code> 已回退，原版配色恢复为 <code>v0.1.0-test.9</code>，仅恢复外观切换为 <code>v0.1.0-test.10</code>，新增渐变主题配色为 <code>v0.1.0-test.11</code>，霜地改为默认主题为 <code>v0.1.0-test.12</code>，主题联动框线按钮为 <code>v0.1.0-test.13</code>，渐变透明边框为 <code>v0.1.0-test.14</code> 并已回退，群组标题文案更新为 <code>v0.1.0-test.15</code>，回滚渐变透明边框并恢复主题色纯色描边为 <code>v0.1.0-test.16</code>，首屏纹样与柔光为 <code>v0.1.0-test.17</code>，霜地主题图标重设计为 <code>v0.1.0-test.18</code>，中国色主题配色来源署名为 <code>v0.1.0-test.19</code>，README 重写为 <code>v0.1.0-test.20</code>。原回溯基线改为 <code>v0.1.0-test.0</code>。</p>
       </aside>
     </main>
@@ -1291,7 +1551,7 @@
         <strong>ICP备案号：</strong><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2020032180号<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </p>
       <div class="site-footer__meta">
-        <p class="site-footer__copy">Copyright © by AMEMOES All Rights Reserved.</p>
+        <p class="site-footer__copy">Copyright © by AMEMOES. All Rights Reserved.</p>
         <p class="site-footer__credit">主题配色源自 <a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer" title="中国色 · 传统颜色（zhongguose.com）"><cite>中国色</cite><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
         <a class="site-footer__link" href="index.html" aria-label="返回萌芽の资料库首页">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M11.5 4.5 6 10l5.5 5.5M6.25 10h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1373,8 +1633,19 @@
     </section>
 
     <button type="button" class="appearance-fab" data-appearance-toggle aria-controls="appearance-panel" aria-expanded="false" aria-label="打开主题与外观设置">
-      <span class="appearance-fab__swatch" aria-hidden="true"></span>
-      <span>主题</span>
+      <svg class="appearance-fab__palette" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="appearance-palette-fill" x1="4" y1="4" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0" class="appearance-fab__palette-start"/>
+            <stop offset="1" class="appearance-fab__palette-end"/>
+          </linearGradient>
+        </defs>
+        <path class="appearance-fab__palette-body" d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.31-.36-.5-.81-.5-1.3 0-1.06.86-1.92 1.92-1.92h2.72c2.76 0 5-2.24 5-5C23 6.24 17.73 2 12 2Z"/>
+        <circle class="appearance-fab__paint appearance-fab__paint--accent" cx="6.5" cy="9.5" r="1.7"/>
+        <circle class="appearance-fab__paint appearance-fab__paint--gold" cx="9.5" cy="5.5" r="1.7"/>
+        <circle class="appearance-fab__paint appearance-fab__paint--halo" cx="14.5" cy="5.5" r="1.7"/>
+        <circle class="appearance-fab__paint appearance-fab__paint--warm" cx="17.5" cy="9.5" r="1.7"/>
+      </svg>
     </button>
   </div>
 </body>

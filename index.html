@@ -5,7 +5,8 @@
   · 常用维护位置：正文在 <main>，默认霜地配色在 :root，三套主题配色、渐变与悬浮窗样式在 appearance.css、交互在 appearance.js，响应式规则在样式表末尾。
   · 所有新窗口外链均使用 target="_blank" 与 rel="noopener noreferrer"。
   · 本地 images/ 目录包含霜地主题图标、Apple Touch 图标和首屏角色立绘。
-  · 当前版本：v1.0.0（正式版，2026-12-22，可用于生产环境）。后续更新遵循语义化版本 vMAJOR.MINOR.PATCH，并同步页脚版本链接、changelog.html、CHANGELOG.md 与 README.md。
+  · 更新寄语：首页主要文本更新时，将“本页内容于…更新”的日期同步为更新当天，并同步修改 time 的 datetime。
+  · 当前版本：v1.0.13（正式版，2026-12-24，正式版累计更新）。后续更新遵循语义化版本 vMAJOR.MINOR.PATCH，并同步页脚版本链接、changelog.html、CHANGELOG.md 与 README.md。页脚版本徽标后的短哈希指向 GitHub 提交；本地静态回退值为 c7888d9，GitHub Pages 部署时由工作流写入当次提交的短哈希。
 -->
 <html lang="zh-CN" data-palette="shuangdi" data-appearance="system">
 <head>
@@ -17,12 +18,12 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#e2f0cb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c1814" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="images/favicon.ico?v=1.0.0" sizes="any">
-  <link rel="icon" href="images/favicon-32x32.png?v=1.0.0" type="image/png" sizes="32x32">
-  <link rel="icon" href="images/favicon-16x16.png?v=1.0.0" type="image/png" sizes="16x16">
-  <link rel="icon" href="images/favicon-48x48.png?v=1.0.0" type="image/png" sizes="48x48">
-  <link rel="icon" href="images/favicon-192x192.png?v=1.0.0" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=1.0.0" sizes="180x180">
+  <link rel="icon" href="images/favicon.ico?v=1.0.13" sizes="any">
+  <link rel="icon" href="images/favicon-32x32.png?v=1.0.13" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/favicon-16x16.png?v=1.0.13" type="image/png" sizes="16x16">
+  <link rel="icon" href="images/favicon-48x48.png?v=1.0.13" type="image/png" sizes="48x48">
+  <link rel="icon" href="images/favicon-192x192.png?v=1.0.13" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=1.0.13" sizes="180x180">
 
   <style>
     /* ==========================================================================
@@ -36,11 +37,9 @@
       /* 字体：优先使用各平台清晰的中文界面字体，等宽字体仅用于域名等短文本。 */
       --font-sans: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
       --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      --font-number: Georgia, "Times New Roman", serif;
-
       /* 尺寸节奏 */
       --shell: 62rem;
-      --gap: clamp(0.85rem, 2vw, 1.15rem);
+      --gap: clamp(0.7rem, 1.6vw, 0.9rem);
       --radius-page: clamp(1.6rem, 4vw, 2.5rem);
       --radius-card: clamp(1.2rem, 2.6vw, 1.65rem);
 
@@ -217,10 +216,10 @@
       isolation: isolate;
       overflow: hidden;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) clamp(15rem, 25vw, 20rem);
+      grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 20vw, 17rem);
       align-items: center;
-      column-gap: clamp(1.25rem, 3vw, 2.5rem);
-      padding: clamp(1.45rem, 4.8vw, 3.5rem);
+      column-gap: clamp(1.1rem, 2.6vw, 2.1rem);
+      padding: clamp(1.2rem, 3.1vw, 2.6rem);
       border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
       border-radius: var(--radius-page);
       color: var(--hero-ink);
@@ -233,16 +232,20 @@
     .hero__content {
       position: relative;
       z-index: 1;
+      grid-column: 1;
+      grid-row: 1;
       min-width: 0;
       max-width: 42rem;
     }
 
     .hero__art {
       position: relative;
+      grid-column: 2;
+      grid-row: 1;
       justify-self: end;
       align-self: center;
       width: 100%;
-      max-width: 20rem;
+      max-width: 17rem;
       aspect-ratio: 1;
       pointer-events: none;
       user-select: none;
@@ -281,7 +284,7 @@
     .hero__title {
       margin: 0;
       color: var(--hero-ink);
-      font-size: clamp(2.45rem, 6.6vw, 4.75rem);
+      font-size: clamp(2.3rem, 5.6vw, 4.2rem);
       font-weight: 800;
       line-height: 1.14;
       letter-spacing: -0.025em;
@@ -294,18 +297,64 @@
     }
 
     .hero__title small {
-      margin-top: clamp(0.65rem, 1.6vw, 1rem);
+      margin-top: clamp(0.5rem, 1.2vw, 0.8rem);
       color: var(--gold);
-      font-size: clamp(0.77rem, 1.5vw, 0.92rem);
+      font-size: clamp(0.75rem, 1.35vw, 0.86rem);
       font-weight: 700;
       line-height: 1.4;
-      letter-spacing: 0.19em;
+      letter-spacing: 0.17em;
+    }
+
+    /* 欢迎语并入首屏左栏：问候、主标题、站点说明和页面内容形成同一阅读顺序。 */
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 clamp(0.65rem, 1.5vw, 0.95rem);
+      color: var(--gold);
+      font-size: clamp(0.72rem, 1.3vw, 0.82rem);
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0.16em;
+    }
+
+    .hero__eyebrow::before {
+      width: 1.9rem;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      content: "";
+    }
+
+    .hero__mission {
+      max-width: 34rem;
+      margin: clamp(0.75rem, 1.8vw, 1.15rem) 0 0;
+      padding-top: clamp(0.65rem, 1.45vw, 0.85rem);
+      border-top: 1px solid color-mix(in srgb, var(--gold) 32%, transparent);
+      color: var(--hero-soft);
+      font-size: clamp(0.93rem, 1.35vw, 1.04rem);
+      line-height: 1.8;
+      text-wrap: pretty;
+    }
+
+    .hero__mission-lead {
+      display: block;
+      color: var(--hero-ink);
+      font-weight: 700;
+    }
+
+    .hero__credit {
+      display: block;
+    }
+
+    .hero__credit strong {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.025em;
     }
 
     /* ==========================================================================
-       4. 欢迎语、通用卡片与章节标题
-       欢迎语独立为双栏声明卡片：左侧是问候标题，右侧是站点说明与维护者。
-       主题高亮渐变与高亮竖线延续当前配色，窄屏时自动改为上下排列。
+       4. 通用卡片与章节标题
        ========================================================================== */
     main {
       display: grid;
@@ -314,99 +363,6 @@
 
     main:focus {
       outline: none;
-    }
-
-    .welcome {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      align-items: center;
-      gap: clamp(1.5rem, 4vw, 3.25rem);
-      padding: clamp(1.5rem, 3.5vw, 2.35rem) clamp(1.5rem, 4vw, 3rem);
-      border: 1px solid var(--warm-line);
-      border-radius: var(--radius-card);
-      background:
-        radial-gradient(circle at 100% 0%, var(--warm-glow), transparent 20rem),
-        linear-gradient(125deg, var(--surface) 0%, var(--warm) 100%);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .welcome__intro {
-      position: relative;
-      padding-left: clamp(1rem, 2.2vw, 1.4rem);
-    }
-
-    /* 竖线从主题高亮色渐变到强调色，作为独立欢迎版块的视觉锚点。 */
-    .welcome__intro::before {
-      position: absolute;
-      top: 0.25rem;
-      bottom: 0.25rem;
-      left: 0;
-      width: 3px;
-      border-radius: 99px;
-      background: linear-gradient(180deg, var(--gold), var(--accent));
-      content: "";
-    }
-
-    .welcome__title {
-      margin: 0;
-      color: var(--ink);
-      font-size: clamp(1.85rem, 3.7vw, 2.8rem);
-      font-weight: 800;
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-
-    /* “欢迎访问”收小作为引语，“萌芽の资料库！”放大并用深绿色强调。 */
-    .welcome__hello {
-      display: block;
-      margin-bottom: 0.18em;
-      color: var(--ink-soft);
-      font-size: 0.68em;
-      font-weight: 600;
-      line-height: 1.4;
-      letter-spacing: 0.04em;
-    }
-
-    .welcome__brand {
-      display: block;
-      color: var(--accent-strong);
-      white-space: nowrap;
-    }
-
-    .welcome__body {
-      min-width: 0;
-      padding-left: clamp(1.25rem, 3.2vw, 2.75rem);
-      border-left: 1px solid var(--warm-line);
-    }
-
-    .welcome__text {
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: clamp(1rem, 1.65vw, 1.14rem);
-      line-height: 1.95;
-      letter-spacing: 0.005em;
-    }
-
-    /* 使命说明与维护者信息分两行，保持原文顺序并形成清晰停顿。 */
-    .welcome__mission,
-    .welcome__credit {
-      display: block;
-    }
-
-    .welcome__mission {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .welcome__credit {
-      margin-top: 0.35rem;
-    }
-
-    .welcome__credit strong {
-      color: var(--accent-strong);
-      font-weight: 700;
-      letter-spacing: 0.025em;
     }
 
     h2 {
@@ -420,7 +376,7 @@
     }
 
     .card {
-      padding: clamp(1.25rem, 3vw, 2.1rem);
+      padding: clamp(1rem, 2.2vw, 1.55rem);
       border: 1px solid var(--line);
       border-radius: var(--radius-card);
       background: var(--surface);
@@ -430,45 +386,47 @@
     .section-intro {
       display: flex;
       align-items: flex-start;
-      gap: 0.85rem;
-    }
-
-    .section-number {
-      display: inline-grid;
-      flex: 0 0 auto;
-      place-items: center;
-      width: 2.15rem;
-      height: 2.15rem;
-      margin-top: 0.06rem;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      color: var(--accent-strong);
-      background: var(--accent-soft);
-      font-family: var(--font-number);
-      font-size: 0.72rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-      letter-spacing: 0.04em;
     }
 
     /* ==========================================================================
-       5. 01 · 域名入口
-       只给主域名添加链接，其余域名沿用原页面的纯文本展示方式。
+       5. 首屏域名入口
+       与首屏共用渐变底板：说明文字和轻量按钮使用 Hero 色，主域名以主题高亮色强调。
        ========================================================================== */
-    .domain-card {
+    .hero__domains {
+      position: relative;
+      z-index: 1;
+      grid-column: 1 / -1;
+      grid-row: 2;
       display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.85rem;
+      margin-top: clamp(0.9rem, 2vw, 1.3rem);
+      padding-top: clamp(0.7rem, 1.5vw, 0.95rem);
+      border-top: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+    }
+
+    .hero__domains-title {
+      flex: 0 0 auto;
+      margin: 0;
+      color: var(--hero-soft);
+      font-size: clamp(0.83rem, 1.25vw, 0.94rem);
+      font-weight: 600;
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      text-wrap: pretty;
     }
 
     .domain-list {
       display: flex;
+      flex: 1 1 auto;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-end;
       gap: 0.55rem;
+      min-width: 0;
       margin: 0;
-      padding: 0 0 0 calc(2.15rem + 0.85rem);
+      padding: 0;
       list-style: none;
     }
 
@@ -478,10 +436,10 @@
       gap: 0.45rem;
       min-height: 2.35rem;
       padding: 0.38rem 0.82rem;
-      border: 1px solid var(--line);
+      border: 1px solid color-mix(in srgb, var(--hero-ink) 28%, transparent);
       border-radius: 0.72rem;
-      color: var(--ink-soft);
-      background: var(--chip-bg);
+      color: var(--hero-ink);
+      background: color-mix(in srgb, var(--hero-a) 55%, transparent);
       font-family: var(--font-mono);
       font-size: 0.76rem;
       font-weight: 600;
@@ -489,29 +447,56 @@
       letter-spacing: 0.035em;
       text-decoration: none;
       white-space: nowrap;
-    }
-
-    .domain--primary {
-      border-color: transparent;
-      color: var(--cta-ink);
-      background: var(--cta-bg);
-      box-shadow: 0 8px 20px var(--accent-line);
-      font-weight: 700;
+      cursor: pointer;
       transition:
+        color 0.2s ease,
         background-color 0.2s ease,
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
     }
 
-    .domain--primary svg {
+    .domain svg {
+      flex: none;
       width: 0.95rem;
       height: 0.95rem;
     }
 
-    .domain--primary:hover {
-      background: var(--cta-hover);
-      box-shadow: 0 10px 24px var(--accent-line);
+    .domain:hover {
+      border-color: var(--gold);
+      color: var(--hero-ink);
+      background: color-mix(in srgb, var(--hero-a) 75%, transparent);
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--hero-a) 35%, transparent);
       transform: translateY(-2px);
+    }
+
+    .domain:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .domain:active {
+      transform: translateY(0);
+    }
+
+    .domain--primary {
+      border-color: transparent;
+      color: var(--hero-a);
+      background: var(--gold);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--hero-a) 40%, transparent);
+      font-weight: 700;
+    }
+
+    .domain--primary:hover {
+      border-color: transparent;
+      color: var(--hero-a);
+      background: var(--hero-ink);
+      box-shadow: 0 10px 26px color-mix(in srgb, var(--hero-a) 44%, transparent);
+      transform: translateY(-2px);
+    }
+
+    .domain--primary:focus-visible {
+      outline-color: var(--hero-ink);
     }
 
     .domain--primary:active {
@@ -519,30 +504,41 @@
     }
 
     /* ==========================================================================
-       6. 02—03 · 资料入口
-       两个整块可点击的链接卡片：图标、标题、域名和箭头都处于同一个 <a> 内。
+       6. 资料入口
+       索引文档与功能站点合并在同一张卡片的左右两栏，链接仍是完整的点击区域。
        ========================================================================== */
     .resource-grid {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--gap);
+      gap: 0 clamp(1.2rem, 3vw, 2rem);
     }
 
-    .resource-card {
+    .resource-grid::before {
+      position: absolute;
+      top: 0.1rem;
+      bottom: 0.1rem;
+      left: 50%;
+      width: 1px;
+      background: var(--line);
+      content: "";
+    }
+
+    .resource-group {
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 0.6rem;
       min-width: 0;
     }
 
     .resource-link {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.72rem;
       margin-top: auto;
-      padding: 0.9rem 1rem;
+      padding: 0.68rem 0.78rem;
       border: 1px solid var(--line);
-      border-radius: 1.05rem;
+      border-radius: 0.9rem;
       color: var(--ink);
       background: var(--surface-muted);
       text-decoration: none;
@@ -566,17 +562,17 @@
       display: grid;
       flex: 0 0 auto;
       place-items: center;
-      width: 2.9rem;
-      height: 2.9rem;
+      width: 2.45rem;
+      height: 2.45rem;
       border: 1px solid var(--line);
-      border-radius: 0.85rem;
+      border-radius: 0.72rem;
       color: var(--accent-strong);
       background: var(--surface);
     }
 
     .resource-link__icon svg {
-      width: 1.35rem;
-      height: 1.35rem;
+      width: 1.18rem;
+      height: 1.18rem;
     }
 
     .resource-link__text {
@@ -586,19 +582,18 @@
     .resource-link__title {
       display: block;
       color: var(--ink);
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
-      line-height: 1.55;
+      line-height: 1.45;
       text-wrap: balance;
     }
 
     .resource-link__meta {
       display: block;
-      margin-top: 0.1rem;
       color: var(--ink-faint);
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      line-height: 1.4;
+      font-size: 0.68rem;
+      line-height: 1.35;
       letter-spacing: 0.05em;
     }
 
@@ -606,8 +601,8 @@
       display: grid;
       flex: 0 0 auto;
       place-items: center;
-      width: 2.15rem;
-      height: 2.15rem;
+      width: 1.9rem;
+      height: 1.9rem;
       margin-left: auto;
       border: 1px solid var(--line);
       border-radius: 50%;
@@ -621,8 +616,8 @@
     }
 
     .resource-link__arrow svg {
-      width: 1rem;
-      height: 1rem;
+      width: 0.9rem;
+      height: 0.9rem;
     }
 
     .resource-link:hover .resource-link__arrow {
@@ -633,14 +628,14 @@
     }
 
     /* ==========================================================================
-       7. 04 · 社群入口
+       7. 社群入口
        主题强调色卡片与上方通用卡片形成分区，窄屏时自动改为上下布局。
        ========================================================================== */
     .community-card {
       display: grid;
       grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 1.15fr);
       align-items: center;
-      gap: clamp(1.2rem, 3vw, 2.5rem);
+      gap: clamp(0.9rem, 2.2vw, 1.5rem);
       border-color: var(--warm-line);
       background:
         radial-gradient(circle at 100% 0%, var(--warm-glow), transparent 22rem),
@@ -650,17 +645,17 @@
     .channel-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
+      gap: 0.6rem;
     }
 
     .channel {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       min-width: 0;
-      padding: 0.8rem 0.9rem;
+      padding: 0.62rem 0.78rem;
       border: 1px solid var(--warm-line);
-      border-radius: 1rem;
+      border-radius: 0.88rem;
       color: var(--ink);
       background: var(--surface);
       text-decoration: none;
@@ -684,21 +679,21 @@
       display: grid;
       flex: 0 0 auto;
       place-items: center;
-      width: 2.7rem;
-      height: 2.7rem;
-      border-radius: 0.8rem;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 0.72rem;
       color: var(--gold-ink);
       background: var(--gold-soft);
     }
 
     .channel__icon svg {
-      width: 1.3rem;
-      height: 1.3rem;
+      width: 1.15rem;
+      height: 1.15rem;
     }
 
     .channel__label {
       min-width: 0;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       line-height: 1.45;
     }
@@ -726,8 +721,8 @@
     .notes-card {
       display: grid;
       grid-template-columns: minmax(0, 1.28fr) minmax(19.5rem, 0.72fr);
-      gap: clamp(1.25rem, 3vw, 2.25rem);
-      padding: clamp(1.25rem, 3vw, 2.1rem);
+      gap: clamp(1rem, 2.2vw, 1.55rem);
+      padding: clamp(1rem, 2.2vw, 1.55rem);
       border: 1px solid var(--line);
       border-radius: var(--radius-card);
       background: var(--surface-soft);
@@ -736,17 +731,17 @@
     .notes-card__tips {
       display: grid;
       align-content: center;
-      gap: 1.05rem;
+      gap: 0.75rem;
     }
 
     .note {
       display: flex;
       align-items: flex-start;
-      gap: 0.8rem;
+      gap: 0.65rem;
       margin: 0;
       color: var(--ink-soft);
-      font-size: 0.94rem;
-      line-height: 1.85;
+      font-size: 0.91rem;
+      line-height: 1.75;
       overflow-wrap: break-word;
       text-wrap: pretty;
     }
@@ -760,18 +755,18 @@
       display: grid;
       flex: 0 0 auto;
       place-items: center;
-      width: 2.15rem;
-      height: 2.15rem;
+      width: 1.95rem;
+      height: 1.95rem;
       margin-top: 0.04rem;
       border: 1px solid var(--line);
-      border-radius: 0.7rem;
+      border-radius: 0.62rem;
       color: var(--accent-strong);
       background: var(--surface);
     }
 
     .note__icon svg {
-      width: 1.05rem;
-      height: 1.05rem;
+      width: 0.95rem;
+      height: 0.95rem;
     }
 
     /* 用键帽样式强调 Ctrl + F5，同时保留普通文本的可复制性。 */
@@ -819,20 +814,20 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(1rem, 2.2vw, 1.4rem);
+      padding: clamp(0.8rem, 1.7vw, 1.05rem);
       border: 1px solid var(--warm-line);
-      border-radius: 1.1rem;
+      border-radius: 0.95rem;
       color: var(--ink-soft);
       background: var(--warm);
-      font-size: 0.92rem;
-      line-height: 1.9;
+      font-size: 0.88rem;
+      line-height: 1.78;
     }
 
     /* 小横线作为纯装饰，不进入辅助技术的朗读内容。 */
     .update-note::before {
-      width: 2rem;
-      height: 3px;
-      margin-bottom: 0.8rem;
+      width: 1.65rem;
+      height: 2px;
+      margin-bottom: 0.5rem;
       border-radius: 99px;
       background: var(--gold);
       content: "";
@@ -864,15 +859,124 @@
     }
 
     /* ==========================================================================
-       9. 页脚
+       9. 友情链接
+       位于正文底部的独立卡片：左侧为标题、说明与友链页入口，右侧为好友站点。
+       ========================================================================== */
+    .friend-links {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: clamp(0.9rem, 2.2vw, 1.4rem);
+      border-color: var(--warm-line);
+    }
+
+    .friend-links__intro {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.28rem;
+      min-width: 0;
+    }
+
+    .friend-links__eyebrow {
+      margin: 0;
+      color: var(--accent-strong);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: 0.15em;
+    }
+
+    .friend-links__title {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.3rem, 2.25vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: 0.005em;
+    }
+
+    .friend-links__lead {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      line-height: 1.72;
+      text-wrap: pretty;
+    }
+
+    .friend-links__more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      margin-top: 0.05rem;
+      padding-bottom: 0.04rem;
+      border-bottom: 1px solid var(--accent-line);
+      color: var(--accent-strong);
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.55;
+      text-decoration: none;
+      transition:
+        color 0.2s ease,
+        border-color 0.2s ease;
+    }
+
+    .friend-links__more svg {
+      width: 0.78rem;
+      height: 0.78rem;
+      transition: transform 0.2s ease;
+    }
+
+    .friend-links__more:hover {
+      border-color: currentColor;
+      color: var(--accent);
+    }
+
+    .friend-links__more:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .friend-links__list {
+      min-width: 0;
+    }
+
+    /* 首页友链卡片在桌面宽度下略收尺寸，友链页仍保留完整展示尺寸。 */
+    @media (min-width: 481px) {
+      .friend-links .friend-link {
+        gap: 0.8rem;
+        padding: 1rem 1.1rem;
+        border-radius: 1rem;
+      }
+
+      .friend-links .friend-link__mark {
+        width: 3.4rem;
+        height: 3.4rem;
+        border-radius: 0.95rem;
+        font-size: 1.1rem;
+      }
+
+      .friend-links .friend-link__arrow {
+        width: 2.05rem;
+        height: 2.05rem;
+      }
+
+      .friend-links .friend-link__arrow svg {
+        width: 0.9rem;
+        height: 0.9rem;
+      }
+    }
+
+    /* ==========================================================================
+       10. 页脚
        ========================================================================== */
     .site-footer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem 1.5rem;
-      padding: 0.75rem 0.35rem 0.1rem;
+      gap: 0.5rem 1.5rem;
+      padding: 0.55rem 0.35rem 0.05rem;
       color: var(--ink-soft);
       font-size: 0.83rem;
       line-height: 1.7;
@@ -954,7 +1058,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
-      gap: 0.55rem 0.85rem;
+      gap: 0.45rem 0.8rem;
     }
 
     /* 页脚版本号：做成胶囊形超链接，指向版本历史页 changelog.html。 */
@@ -983,6 +1087,18 @@
       height: 0.85rem;
     }
 
+    .site-footer__hash {
+      color: var(--ink-faint);
+      font-size: 0.69rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .site-footer__hash::before {
+      margin-right: 0.28rem;
+      content: "·";
+    }
+
     .site-footer__link:hover {
       border-color: var(--accent);
       color: var(--accent-strong);
@@ -990,47 +1106,58 @@
     }
 
     /* ==========================================================================
-       10. 响应式与可访问性偏好
+       11. 响应式与可访问性偏好
        先收拢资料、社群和说明栏，再切换首屏布局并处理手机上的间距与字号。
        ========================================================================== */
     @media (max-width: 860px) {
-      .resource-grid,
-      .community-card {
+      .community-card,
+      .friend-links {
         grid-template-columns: 1fr;
       }
 
       .community-card {
-        gap: 1.25rem;
+        gap: 0.8rem;
+      }
+
+      .friend-links {
+        gap: 0.8rem;
+      }
+
+      .hero__domains .domain-list {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .resource-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .resource-grid::before {
+        display: none;
+      }
+
+      .resource-group + .resource-group {
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--line);
       }
     }
 
     @media (max-width: 840px) {
       .notes-card {
         grid-template-columns: 1fr;
+        gap: 0.8rem;
       }
     }
 
-    /* 欢迎语卡片在 740px 以下改为上下排列，避免说明文字在窄右栏中孤字换行。 */
-    @media (max-width: 740px) {
-      .welcome {
-        grid-template-columns: 1fr;
-        gap: 1.1rem;
-      }
-
-      .welcome__body {
-        padding-top: 1.1rem;
-        padding-left: 0;
-        border-top: 1px solid var(--warm-line);
-        border-left: 0;
-      }
-    }
-
-    /* 窄屏时把角色头像放在顶部右侧，标题另起一行并占满整行。 */
+    /* 窄屏时首屏分四行：问候语与头像、主标题、站点说明、域名入口。 */
     @media (max-width: 680px) {
       .hero {
         grid-template-columns: minmax(0, 1fr) auto;
         align-items: start;
-        column-gap: 1rem;
+        column-gap: 0.9rem;
+        padding-block: 1.05rem;
       }
 
       .hero__content {
@@ -1042,22 +1169,44 @@
         grid-row: 1;
         align-self: center;
         justify-self: end;
-        width: 5.75rem;
+        width: 5.2rem;
         max-width: none;
+      }
+
+      .hero__eyebrow {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+        margin: 0;
       }
 
       .hero__title {
         grid-column: 1 / -1;
         grid-row: 2;
-        margin-top: 1.4rem;
+        margin-top: 1rem;
+      }
+
+      .hero__mission {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        margin-top: 0.9rem;
+      }
+
+      .hero__domains {
+        grid-column: 1 / -1;
+        grid-row: 4;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+        margin-top: 0.9rem;
+      }
+
+      .hero__domains .domain-list {
+        width: 100%;
       }
     }
 
     @media (max-width: 620px) {
-      .domain-list {
-        padding-left: 0;
-      }
-
       .site-footer {
         flex-direction: column;
         justify-content: center;
@@ -1076,24 +1225,24 @@
       }
 
       .resource-link {
-        gap: 0.6rem;
-        padding: 0.78rem 0.8rem;
+        gap: 0.58rem;
+        padding: 0.62rem 0.7rem;
       }
 
       .resource-link__icon {
-        width: 2.35rem;
-        height: 2.35rem;
-        border-radius: 0.75rem;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 0.68rem;
       }
 
       .resource-link__icon svg {
-        width: 1.15rem;
-        height: 1.15rem;
+        width: 1.08rem;
+        height: 1.08rem;
       }
 
       .resource-link__title {
-        font-size: 0.95rem;
-        line-height: 1.5;
+        font-size: 0.94rem;
+        line-height: 1.45;
       }
 
       .resource-link__meta {
@@ -1101,37 +1250,23 @@
       }
 
       .resource-link__arrow {
-        width: 1.95rem;
-        height: 1.95rem;
+        width: 1.75rem;
+        height: 1.75rem;
       }
 
       .resource-link__arrow svg {
-        width: 0.9rem;
-        height: 0.9rem;
+        width: 0.85rem;
+        height: 0.85rem;
       }
 
       .note {
-        font-size: 0.9rem;
-        line-height: 1.82;
+        font-size: 0.88rem;
+        line-height: 1.7;
       }
 
       kbd {
         min-width: 1.55rem;
         padding-inline: 0.28rem;
-      }
-
-      .update-note {
-        font-size: 0.88rem;
-      }
-
-      .section-number {
-        width: 2rem;
-        height: 2rem;
-      }
-
-      /* 编号变窄后，内文仍需保持与标题文字左对齐。 */
-      .section-intro {
-        gap: 0.75rem;
       }
 
       .hero__title small {
@@ -1146,11 +1281,7 @@
 
       .card,
       .notes-card {
-        padding: 1.1rem;
-      }
-
-      .welcome {
-        padding: 1.25rem;
+        padding: 0.9rem;
       }
 
       h2 {
@@ -1170,10 +1301,10 @@
       }
     }
 
-    /* 极窄手机上略收字号，让欢迎语的说明行保持完整。 */
+    /* 极窄手机上略收说明字号，避免单行出现孤字。 */
     @media (max-width: 360px) {
-      .welcome__text {
-        font-size: 0.96rem;
+      .hero__mission {
+        font-size: 0.92rem;
       }
     }
 
@@ -1182,12 +1313,19 @@
         padding-inline: 1.1rem;
       }
 
-      .welcome {
-        padding-inline: 1.1rem;
+      .hero__mission {
+        font-size: 0.85rem;
+        line-height: 1.85;
       }
 
-      .welcome__text {
-        font-size: 0.9rem;
+      .domain {
+        gap: 0.32rem;
+        padding: 0.36rem 0.55rem;
+        letter-spacing: 0.015em;
+      }
+
+      .domain-list {
+        gap: 0.4rem;
       }
     }
 
@@ -1203,11 +1341,14 @@
         transition-duration: 0.01ms !important;
       }
 
-      .domain--primary:hover,
+      .domain:hover,
       .resource-link:hover,
       .resource-link:hover .resource-link__arrow,
       .channel:hover,
-      .channel:hover .channel__arrow {
+      .channel:hover .channel__arrow,
+      .friend-link:hover,
+      .friend-link:hover .friend-link__arrow,
+      .friend-links__more:hover svg {
         transform: none;
       }
     }
@@ -1222,116 +1363,114 @@
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
   <div class="page-shell">
-    <!-- 首屏：左侧是站点标题，右侧角色立绘是 CSS 背景装饰，不参与辅助技术朗读。 -->
+    <!-- 首屏：左侧合并欢迎语、站点标题、说明与域名入口，右侧角色立绘是 CSS 背景装饰，不参与辅助技术朗读。 -->
     <header class="hero" aria-labelledby="page-title">
       <div class="hero__content">
+        <p class="hero__eyebrow">欢迎访问</p>
         <h1 class="hero__title" id="page-title">
           <span>萌芽の资料库</span>
           <small>by AMEMOES</small>
         </h1>
+        <p class="hero__mission">
+          <strong class="hero__mission-lead">本站专注动画、游戏等内容的转载和分享，</strong>
+          <span class="hero__credit">由管理员 <strong>AMEMOES</strong> 维护并更新。</span>
+        </p>
       </div>
 
       <div class="hero__art" aria-hidden="true"></div>
-    </header>
 
-    <main id="main-content" tabindex="-1">
-      <!-- 欢迎语：由首屏提炼为独立声明卡片，完整保留原文并区分问候、使命与维护者三个层次。 -->
-      <section class="welcome" aria-labelledby="welcome-title">
-        <div class="welcome__intro">
-          <h2 class="welcome__title" id="welcome-title">
-            <span class="welcome__hello">欢迎访问</span><span class="welcome__brand">萌芽の资料库！</span>
-          </h2>
-        </div>
-
-        <div class="welcome__body">
-          <p class="welcome__text">
-            <strong class="welcome__mission">本站专注动画游戏等内容的转载和分享，</strong>
-            <span class="welcome__credit">由管理员 <strong>AMEMOES</strong> 维护并更新。</span>
-          </p>
-        </div>
-      </section>
-
-      <!-- 01 / 域名入口：主域名保留链接；其余三个域名按原文只作展示。 -->
-      <section class="card domain-card" aria-labelledby="domain-title">
-        <div class="section-intro">
-          <span class="section-number" aria-hidden="true">01</span>
-          <h2 id="domain-title">本站可通过以下域名地址访问。</h2>
-        </div>
-
+      <nav class="hero__domains" aria-labelledby="domain-title">
+        <h2 class="hero__domains-title" id="domain-title">本站可通过以下域名地址访问。</h2>
         <ul class="domain-list" aria-label="本站可供访问的域名">
           <li>
-            <a class="domain domain--primary" href="http://amemoes.com.cn/" target="_blank" rel="noopener noreferrer">
+            <a class="domain domain--primary" href="https://amemoes.com.cn/" target="_blank" rel="noopener noreferrer">
               <span>AMEMOES.COM.CN</span>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
                 <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
           </li>
-          <li><span class="domain">AMEMOES.COM</span></li>
-          <li><span class="domain">AMEMOES.CN</span></li>
-          <li><span class="domain">AMEMOES.MOE</span></li>
+          <li>
+            <a class="domain" href="https://amemoes.com/" target="_blank" rel="noopener noreferrer">
+              <span>AMEMOES.COM</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="domain" href="https://amemoes.cn/" target="_blank" rel="noopener noreferrer">
+              <span>AMEMOES.CN</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="domain" href="https://amemoes.moe/" target="_blank" rel="noopener noreferrer">
+              <span>AMEMOES.MOE</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </li>
         </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- 资料入口：把搬运内容索引与其他功能站点合并为一张卡片，两组链接仍各自独立。 -->
+      <section class="card resource-panel" aria-label="搬运内容索引与其他功能站点">
+        <div class="resource-grid">
+          <section class="resource-group" aria-labelledby="index-title">
+            <h2 id="index-title">搬运内容索引</h2>
+            <a class="resource-link" href="https://kdocs.cn/l/cgSZOsLx9Jxd" target="_blank" rel="noopener noreferrer">
+              <span class="resource-link__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M7 3.75h7l4 4v12.5H7V3.75Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M14 3.75v4h4M9.75 12h5.5M9.75 15.25h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="resource-link__text">
+                <span class="resource-link__title">萌芽（AMEMOES）项目总表</span>
+                <span class="resource-link__meta">kdocs.cn</span>
+              </span>
+              <span class="resource-link__arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" focusable="false">
+                  <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          </section>
+
+          <section class="resource-group" aria-labelledby="related-title">
+            <h2 id="related-title">其他功能站点</h2>
+            <a class="resource-link" href="https://kdocs.cn/l/cadl0Uh2cCl1" target="_blank" rel="noopener noreferrer">
+              <span class="resource-link__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <rect x="3.75" y="3.75" width="6.5" height="6.5" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
+                  <rect x="13.75" y="3.75" width="6.5" height="6.5" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
+                  <rect x="3.75" y="13.75" width="6.5" height="6.5" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M17 14.25v5.5M14.25 17h5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="resource-link__text">
+                <span class="resource-link__title">萌芽（AMEMOES）相关站点</span>
+                <span class="resource-link__meta">kdocs.cn</span>
+              </span>
+              <span class="resource-link__arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" focusable="false">
+                  <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          </section>
+        </div>
       </section>
 
-      <!-- 02—03 / 资料入口：把每张卡片做成完整的点击区域，移动端更好点按。 -->
-      <div class="resource-grid">
-        <section class="card resource-card" aria-labelledby="index-title">
-          <div class="section-intro">
-            <span class="section-number" aria-hidden="true">02</span>
-            <h2 id="index-title">本站搬运内容索引文档。</h2>
-          </div>
-
-          <a class="resource-link" href="https://kdocs.cn/l/cgSZOsLx9Jxd" target="_blank" rel="noopener noreferrer">
-            <span class="resource-link__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <path d="M7 3.75h7l4 4v12.5H7V3.75Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-                <path d="M14 3.75v4h4M9.75 12h5.5M9.75 15.25h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-            <span class="resource-link__text">
-              <span class="resource-link__title">萌芽（AMEMOES）项目总表</span>
-              <span class="resource-link__meta">kdocs.cn</span>
-            </span>
-            <span class="resource-link__arrow" aria-hidden="true">
-              <svg viewBox="0 0 20 20" fill="none" focusable="false">
-                <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </a>
-        </section>
-
-        <section class="card resource-card" aria-labelledby="related-title">
-          <div class="section-intro">
-            <span class="section-number" aria-hidden="true">03</span>
-            <h2 id="related-title">本站其它功能性站点。</h2>
-          </div>
-
-          <a class="resource-link" href="https://kdocs.cn/l/cadl0Uh2cCl1" target="_blank" rel="noopener noreferrer">
-            <span class="resource-link__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <rect x="3.75" y="3.75" width="6.5" height="6.5" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
-                <rect x="13.75" y="3.75" width="6.5" height="6.5" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
-                <rect x="3.75" y="13.75" width="6.5" height="6.5" rx="1.4" stroke="currentColor" stroke-width="1.7"/>
-                <path d="M17 14.25v5.5M14.25 17h5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="resource-link__text">
-              <span class="resource-link__title">萌芽（AMEMOES）相关站点</span>
-              <span class="resource-link__meta">kdocs.cn</span>
-            </span>
-            <span class="resource-link__arrow" aria-hidden="true">
-              <svg viewBox="0 0 20 20" fill="none" focusable="false">
-                <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </a>
-        </section>
-      </div>
-
-      <!-- 04 / 社群入口：QQ 群组与 Telegram 公告栏。 -->
+      <!-- 社群入口：QQ 群组与 Telegram 公告栏。 -->
       <section class="card community-card" aria-labelledby="community-title">
         <div class="section-intro">
-          <span class="section-number" aria-hidden="true">04</span>
           <h2 id="community-title">欢迎加入<span class="nowrap">本站群组</span>聊天灌水！</h2>
         </div>
 
@@ -1392,9 +1531,40 @@
 
         <div class="update-note">
           <p>
-            <span class="update-note__date">本页面于<time datetime="2026-03-10">2026年3月10日</time>更新，</span>
+            <span class="update-note__date">本页内容于<time datetime="2026-12-24">2026年12月24日</time>更新，</span>
             <strong class="update-note__wish"><span class="nowrap">马到成功！</span>愿伟大的祖国更加繁荣昌盛！</strong>
           </p>
+        </div>
+      </section>
+
+      <!-- 友情链接：位于正文底部，提供好友站点外链与完整友链页入口。 -->
+      <section class="card friend-links" aria-labelledby="friend-links-title">
+        <div class="friend-links__intro">
+          <p class="friend-links__eyebrow">FRIEND LINKS</p>
+          <h2 class="friend-links__title" id="friend-links-title">友情链接</h2>
+          <p class="friend-links__lead">这里收录站长的朋友与同道站点，欢迎常去看看。</p>
+          <a class="friend-links__more" href="links.html">
+            查看友链页
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+              <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="friend-links__list">
+          <a class="friend-link" href="https://www.bbimax.com/" target="_blank" rel="noopener noreferrer">
+            <span class="friend-link__mark" aria-hidden="true">BB</span>
+            <span class="friend-link__content">
+              <span class="friend-link__name">BBiMax</span>
+              <span class="friend-link__desc">BB的设计源码分享站</span>
+              <span class="friend-link__url">www.bbimax.com</span>
+            </span>
+            <span class="friend-link__arrow" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" focusable="false">
+                <path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
         </div>
       </section>
     </main>
@@ -1405,13 +1575,14 @@
         <strong>ICP备案号：</strong><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2020032180号<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </p>
       <div class="site-footer__meta">
-        <p class="site-footer__copy">Copyright © by AMEMOES All Rights Reserved.</p>
+        <p class="site-footer__copy">Copyright © by AMEMOES. All Rights Reserved.</p>
         <p class="site-footer__credit">主题配色源自 <a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer" title="中国色 · 传统颜色（zhongguose.com）"><cite>中国色</cite><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <a class="site-footer__link" href="changelog.html" title="查看历史版本记录（当前为正式版）" aria-label="查看 v1.0.0 版本历史记录（正式版）">
+        <a class="site-footer__link" href="changelog.html" title="查看历史版本记录（当前为正式版）" aria-label="查看 v1.0.13 版本历史记录（正式版）">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
             <path d="M3.5 10a6.5 6.5 0 1 0 1.91-4.6L3.5 7.25M3.5 3.5v3.75h3.75M10 6.5v3.8l2.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          v1.0.0
+          v1.0.13
+          <span class="site-footer__hash" data-commit-hash aria-hidden="true" title="GitHub 提交短哈希">c7888d9</span>
         </a>
       </div>
     </footer>
@@ -1489,8 +1660,19 @@
     </section>
 
     <button type="button" class="appearance-fab" data-appearance-toggle aria-controls="appearance-panel" aria-expanded="false" aria-label="打开主题与外观设置">
-      <span class="appearance-fab__swatch" aria-hidden="true"></span>
-      <span>主题</span>
+      <svg class="appearance-fab__palette" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="appearance-palette-fill" x1="4" y1="4" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0" class="appearance-fab__palette-start"/>
+            <stop offset="1" class="appearance-fab__palette-end"/>
+          </linearGradient>
+        </defs>
+        <path class="appearance-fab__palette-body" d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.31-.36-.5-.81-.5-1.3 0-1.06.86-1.92 1.92-1.92h2.72c2.76 0 5-2.24 5-5C23 6.24 17.73 2 12 2Z"/>
+        <circle class="appearance-fab__paint appearance-fab__paint--accent" cx="6.5" cy="9.5" r="1.7"/>
+        <circle class="appearance-fab__paint appearance-fab__paint--gold" cx="9.5" cy="5.5" r="1.7"/>
+        <circle class="appearance-fab__paint appearance-fab__paint--halo" cx="14.5" cy="5.5" r="1.7"/>
+        <circle class="appearance-fab__paint appearance-fab__paint--warm" cx="17.5" cy="9.5" r="1.7"/>
+      </svg>
     </button>
   </div>
 </body>

@@ -344,15 +344,6 @@
   -webkit-text-fill-color: var(--gold);
 }
 
-/* 欢迎语主标题：强调色渐变到主题高亮色，让版块标题也参与主题渐变。 */
-.welcome__brand {
-  background: linear-gradient(100deg, var(--accent-strong) 0%, var(--accent-strong) 38%, var(--gold-strong) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
 /* 普通卡片、提示区和版本记录面板加入很轻的斜向渐变，保留清晰的文字对比度。 */
 .card:not(.community-card) {
   background: linear-gradient(145deg, var(--surface) 0%, var(--surface) 55%, var(--surface-soft) 130%);
@@ -370,29 +361,9 @@
   background: linear-gradient(135deg, var(--surface) 0%, var(--surface) 35%, var(--surface-muted) 130%);
 }
 
-/* 主按钮：两枚主色构成的流动渐变，悬停时平滑移动渐变位置。 */
-.domain--primary {
-  background: linear-gradient(135deg, var(--cta-bg) 0%, var(--cta-hover) 55%, var(--cta-bg) 100%);
-  background-size: 180% 180%;
-  background-position: 0% 50%;
-  box-shadow: 0 8px 20px var(--accent-line);
-  transition:
-    background-position 0.55s var(--ease-theme),
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.domain--primary:hover {
-  background: linear-gradient(135deg, var(--cta-bg) 0%, var(--cta-hover) 55%, var(--cta-bg) 100%);
-  background-size: 180% 180%;
-  background-position: 100% 50%;
-  box-shadow: 0 12px 28px var(--accent-line), var(--shadow-soft);
-}
-
 /* 外层容器的颜色与阴影过渡作为不支持 View Transitions 时的平滑降级。 */
 body,
 .hero,
-.welcome,
 .card,
 .notes-card,
 .summary,
@@ -437,8 +408,7 @@ body,
 
 /* 高对比度模式下去掉渐变文字，恢复系统可控的实体文字颜色。 */
 @media (forced-colors: active) {
-  .hero__title,
-  .welcome__brand {
+  .hero__title {
     background: none;
     color: CanvasText;
     -webkit-text-fill-color: CanvasText;
@@ -478,29 +448,27 @@ body,
   display: none;
 }
 
-/* 悬浮按钮：随当前主题着色的渐变圆点 + “主题”文字。 */
+/* 悬浮按钮：主题自适应的调色盘，盘面与颜料点均取自当前主题变量。 */
 .appearance-fab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.48rem;
-  min-height: 2.85rem;
-  padding: 0.58rem 0.95rem 0.58rem 0.8rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--ink);
-  background: linear-gradient(135deg, var(--surface) 0%, var(--surface) 60%, var(--warm) 100%);
-  background-size: 150% 150%;
-  background-position: 0% 50%;
-  box-shadow: var(--shadow-soft);
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0.42rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 1.15rem;
+  color: var(--accent-strong);
+  background:
+    radial-gradient(circle at 24% 16%, var(--gold-soft) 0%, transparent 58%),
+    linear-gradient(135deg, var(--surface) 0%, var(--warm) 100%);
+  box-shadow: 0 10px 26px var(--accent-line), var(--shadow-soft);
   font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.02em;
   cursor: pointer;
   transition:
     color 0.2s ease,
-    background-position 0.45s var(--ease-theme),
     border-color 0.2s ease,
     box-shadow 0.2s ease,
     transform 0.2s ease;
@@ -509,9 +477,10 @@ body,
 .appearance-fab:hover {
   border-color: var(--accent);
   color: var(--accent-strong);
-  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--warm) 100%);
-  background-position: 100% 50%;
-  box-shadow: var(--shadow);
+  background:
+    radial-gradient(circle at 24% 16%, var(--gold) 0%, transparent 62%),
+    linear-gradient(135deg, var(--accent-soft) 0%, var(--warm) 100%);
+  box-shadow: 0 14px 34px var(--accent-line), var(--shadow);
   transform: translateY(-2px);
 }
 
@@ -523,22 +492,60 @@ body,
 .appearance-fab[aria-expanded="true"] {
   border-color: var(--accent);
   color: var(--accent-strong);
-  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--warm) 100%);
-  background-position: 100% 50%;
+  background:
+    radial-gradient(circle at 24% 16%, var(--gold-soft) 0%, transparent 58%),
+    linear-gradient(135deg, var(--accent-soft) 0%, var(--warm) 100%);
+  box-shadow: 0 12px 30px var(--accent-line), var(--shadow-soft);
 }
 
-.appearance-fab__swatch {
-  flex: none;
-  width: 1.05rem;
-  height: 1.05rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 1px 4px var(--line-strong);
+.appearance-fab__palette {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px var(--line-strong));
   transition: transform 0.35s var(--ease-theme);
 }
 
-.appearance-fab:hover .appearance-fab__swatch {
-  transform: rotate(35deg) scale(1.08);
+.appearance-fab__palette-start {
+  stop-color: var(--surface);
+}
+
+.appearance-fab__palette-end {
+  stop-color: var(--accent-soft);
+}
+
+.appearance-fab__palette-body {
+  fill: url("#appearance-palette-fill");
+  stroke: var(--accent);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.appearance-fab__paint {
+  stroke: var(--surface);
+  stroke-width: 0.6;
+}
+
+.appearance-fab__paint--accent {
+  fill: var(--accent);
+}
+
+.appearance-fab__paint--gold {
+  fill: var(--gold);
+}
+
+.appearance-fab__paint--halo {
+  fill: var(--halo-4);
+}
+
+.appearance-fab__paint--warm {
+  fill: var(--gold-strong);
+}
+
+.appearance-fab:hover .appearance-fab__palette,
+.appearance-fab[aria-expanded="true"] .appearance-fab__palette {
+  transform: rotate(-7deg) scale(1.04);
 }
 
 /* 面板：显示在按钮上方，小屏纵向滚动而不超出视口。 */
@@ -854,6 +861,114 @@ body,
   font-weight: 700;
 }
 
+/* 友链卡片：首页底部模块与友链页共用，颜色全部取自当前主题。 */
+.friend-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  height: 100%;
+  padding: clamp(1rem, 2.4vw, 1.35rem);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.friend-link:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+
+.friend-link:active {
+  transform: translateY(0);
+}
+
+.friend-link__mark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 1.15rem;
+  color: var(--accent-strong);
+  background: linear-gradient(145deg, var(--accent-soft), var(--warm));
+  font-family: var(--font-mono);
+  font-size: 1.28rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+.friend-link__content {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.friend-link__name {
+  color: var(--ink);
+  font-size: clamp(1.18rem, 2.2vw, 1.4rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.friend-link__desc {
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.friend-link__url {
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.025em;
+  overflow-wrap: anywhere;
+}
+
+.friend-link__arrow {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-soft);
+  background: var(--surface);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.friend-link__arrow svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.friend-link:hover .friend-link__arrow {
+  border-color: transparent;
+  color: var(--cta-ink);
+  background: var(--cta-bg);
+  transform: translate(2px, -2px);
+}
+
 @media (max-width: 480px) {
   .appearance-dock {
     right: max(0.75rem, env(safe-area-inset-right));
@@ -864,6 +979,65 @@ body,
     width: calc(100vw - 1.5rem);
     max-height: calc(100dvh - 5.5rem);
     padding: 1rem;
+  }
+
+  .friend-link {
+    gap: 0.75rem;
+    padding: 0.9rem;
+  }
+
+  .friend-link__mark {
+    width: 3.35rem;
+    height: 3.35rem;
+    border-radius: 0.95rem;
+    font-size: 1.05rem;
+  }
+
+  .friend-link__name {
+    font-size: 1.1rem;
+  }
+
+  .friend-link__desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .friend-link__arrow {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .friend-link {
+    gap: 0.6rem;
+    padding: 0.8rem;
+  }
+
+  .friend-link__mark {
+    width: 2.95rem;
+    height: 2.95rem;
+    border-radius: 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .friend-link__name {
+    font-size: 1.03rem;
+  }
+
+  .friend-link__desc {
+    font-size: 0.82rem;
+    line-height: 1.65;
+  }
+
+  .friend-link__arrow {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+
+  .friend-link__arrow svg {
+    width: 0.85rem;
+    height: 0.85rem;
   }
 }
 
@@ -879,21 +1053,26 @@ body,
   }
 
   .appearance-fab,
-  .appearance-fab__swatch,
+  .appearance-fab__palette,
   .appearance-swatch,
   .appearance-mode,
-  .appearance-panel__close {
+  .appearance-panel__close,
+  .friend-link,
+  .friend-link__arrow {
     transition-duration: 0.01ms !important;
   }
 
-  .domain--primary {
+  .domain {
     transition-duration: 0.01ms !important;
   }
 
   .appearance-fab:hover,
-  .appearance-fab:hover .appearance-fab__swatch,
+  .appearance-fab:hover .appearance-fab__palette,
+  .appearance-fab[aria-expanded="true"] .appearance-fab__palette,
   .appearance-swatch:hover .appearance-swatch__chip,
-  .domain--primary:hover {
+  .domain:hover,
+  .friend-link:hover,
+  .friend-link:hover .friend-link__arrow {
     transform: none;
   }
 
