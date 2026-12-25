@@ -154,15 +154,15 @@ footer.site-footer
 ```
 
 - **首屏**：桌面 `grid-template-columns:minmax(0,1fr) clamp(13.5rem,20vw,17rem)`，列距 `clamp(1.1rem,2.6vw,2.1rem)`，内边距 `clamp(1.2rem,3.1vw,2.6rem)`，`border-radius:var(--radius-page)`；H1 `clamp(2.3rem,5.6vw,4.2rem)`。`.hero__content` 只在第1行第1列；`.hero__art` 第1行第2列圆形（最大17rem）；`.hero__domains` `grid-column:1/-1; grid-row:2`，上边框与上边距隔开。
-- **域名行**：标题 `h2.hero__domains-title` 当前文案「本站已启用这些域名，均可访问本站。」；右侧 `ul.domain-list` 四个按钮（`AMEMOES.COM.CN` 为主域名高亮，后接 `.COM`、`.CN`、`.MOE`）。域名行是左右布局，所以文案不能说“以下/下方”。每个按钮等宽内容自适应，1px 边框、圆角0.72rem、等宽字体0.76rem、带右上箭头。
+- **域名行**：标题 `h2.hero__domains-title` 当前文案「本站已启用这些域名，均可访问本站。」；右侧 `ul.domain-list` 四个按钮（`AMEMOES.COM.CN` 为主域名高亮，后接 `.COM`、`.CN`、`.MOE`）。域名行是左右布局，所以文案不能说“以下/下方”。桌面每个按钮按内容自适应，1px 边框、圆角0.72rem、等宽字体0.76rem、带右上箭头。**`≤680px` 域名列表固定为 `display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem`（≤400/≤350 仍沿用更小 gap），每个 `.domain` `width:100%; justify-content:center`，保证手机端始终是 2×2 等宽整齐排列，不再因自然宽度出现 3+1 孤行；`≤350` 的字体/内边距缩小继续保留。**
 - **资料入口（合并卡上半区）**：`.resource-grid` 两等栏、中间 1px 竖分隔线（`::before` 50%，不占额外列）；左右组分别是「搬运内容索引」「其他功能站点」，各一条 resource-link 整块可点。`≤760px` 改单列，隐藏竖线，第二组改顶部横线。
 - **合并卡（资料 + 群组）**：`main` 第一张 `section.card.resource-panel` 现在同时包含 `.resource-grid` 与 `.community-section`，**只保留一个外卡边框、圆角与阴影**，不要再拆回两张 `.card`。外卡在 `appearance.css` 的 `.card.resource-panel` 中覆写背景为：右下 `--warm-glow` 径向光 + 从 `--surface`（上）过渡到 `--warm`（下）的斜向渐变；普通 `.card` 的浅渐变规则仍然共享给另两页。
 - **群组入口（合并卡下半区）**：使用 `.community-section`（不再带 `.card` / `.community-card` 类），`display:grid` 左说明 `minmax(15rem,.85fr)` / 右 `.channel-list` `minmax(0,1.15fr)`，`gap:clamp(0.9rem,2.2vw,1.5rem)`。与上方资料区之间用 `border-top:1px solid var(--warm-line)` 分隔，并留 `margin-top/padding-top:clamp(0.9rem,2.2vw,1.35rem)`；不再有单独外框。频道列表两列，每项为图标+文字+箭头。`≤860px` 群组区改单列（`gap:0.8rem`），`≤520px` 频道列表单列。1440px 合并卡总高约259px（原两卡合计约281px）。
 - **提示卡**：`.notes-card` 现为单列整宽卡片（`display:block`），内部 `.notes-card__tips` 仍是两条「图标+文本」的 grid；`aria-label="站点提示与联系方式"`。**不要再把 update-note 放回这里**，原两栏栅格及 `≤840px` 单列规则已移除。
 - **更新信息**：`.update-note` 在首页页脚 `.site-footer__side` 的顶部、主题操作组正上方，与操作组等宽并靠右；日期保持 `<time datetime="2026-12-24">`。移动时只改位置，不改日期/寄语；「马到成功！」保留 inner `span.nowrap`，日期 `time` 保留 `white-space:nowrap`。1440px 实测：更新信息高约63.5px、操作组约29.6px、间距6.4px，右侧列总高约99.5px；页脚左列高约96.7px、与右列顶端相同，底部仅差约2.8px。
 - **首页友链入口**：首页已移除独立的 `.card.friend-links` 大卡片及其全部内联样式（原左介绍/右 BBiMax 的 `.friend-link`、「查看友链页」等），不要再恢复。首页只在左侧页脚保留「友情链接：BBiMax」纯文字链接；完整友链卡片只出现在 `links.html`。
-- **首页专属断点**：`≤860` 群组区单列并把域名列表靠左；`≤760` 资料两栏单列；`≤680` 首屏改四行（见下）；`≤520` 频道单列、resource-link与提示略缩；`≤400` page-shell/卡片内边距/h2/domain字号收紧；`≤360` hero说明0.92rem；`≤350` hero padding-inline1.1rem、说明0.85rem、域名按钮更紧。
-- **首页首屏≤680px顺序**：`.hero__content{display:contents}` 后成为四行：①问候语+右侧小头像（5.2rem），②主标题跨满，③说明，④域名导航（`flex-direction:column`，域名列表靠左并可换行）。不要恢复为左右双栏。
+- **首页专属断点**：`≤860` 群组区单列并把域名列表靠左；`≤760` 资料两栏单列；`≤680` 首屏改四行（见下）且域名列表固定 2×2 等宽网格；`≤520` 频道单列、resource-link与提示略缩；`≤400` page-shell/卡片内边距/h2/domain字号收紧；`≤360` hero说明0.92rem；`≤350` hero padding-inline1.1rem、说明0.85rem、域名按钮更紧。
+- **首页首屏≤680px顺序**：`.hero__content{display:contents}` 后成为四行：①问候语+右侧小头像（5.2rem），②主标题跨满，③说明，④域名导航（`flex-direction:column`，域名列表固定 2×2 等宽网格，`.domain` 内容居中）。不要恢复为左右双栏或按内容宽度自然换行。
 - **固定文案/数据**：顶部 `欢迎访问`；H1 `萌芽の资料库` + `by AMEMOES`；维护说明以「本站专注动画、游戏等内容的转载和分享，由管理员 AMEMOES 维护并更新。」为准；更新寄语日期与正文按 `README.md` 的日期约定同步（本轮基线为 2026-12-24，纯样式改动不改日期）。
 
 ### 5.2 友链页 `links.html`
@@ -207,9 +207,9 @@ footer.site-footer
   3. `v0.1.0-test.0`（2026-03-10，历史测试基线，回溯编号）
 - **记录总数始终按 `<article>` 计：4 条** = 1 条当前正式版 + 1 条正式版合并归档 + 2 条测试归档；不要拆回独立「正式版归档」或「测试版本」区块。更新新正式版时才按既定归档规则把上一版并入；纯样式/文案修正不改版本号、不改记录数。
 - **时间线**：`.release-list` 相对定位、gap 1rem；伪元素竖线位于卡片左侧；每项 `padding-left:2.4rem`，圆点约0.7rem、主题强调色（首项用金色强调）。`≤520px` 左侧缩至1.8rem、`≤400px` 1.55rem 并调整线和圆点；不要改回普通无时间线列表。
-- **日志卡片**：`.release` padding `clamp(1.2rem,2.8vw,1.9rem)`、`--line` 边框、`--radius-card`、`--shadow-soft`；`.release__meta` flex-wrap（版本胶囊、阶段徽标、日期）；`.release__title` `clamp(1.2rem,2.4vw,1.48rem)`；`.release__changes` 单列 grid，每条 `[.change-tag | p]`，标签最小宽3.2rem、`≤520px` 2.9rem；`.release--baseline` 用 `--surface-soft` 降低层级；`.release--current` 只用轻微主题渐变高亮。
+- **日志卡片**：`.release` padding `clamp(1.2rem,2.8vw,1.9rem)`、`--line` 边框、`--radius-card`、`--shadow-soft`；`.release__meta` flex-wrap（版本胶囊、阶段徽标、日期）；`.release__title` `clamp(1.2rem,2.4vw,1.48rem)`；`.release__changes` 单列 grid，每条 `[.change-tag | p]`，桌面标签最小宽3.2rem；**`≤520px` 每条改 `flex-direction:column`：`.change-tag` 独占一行、`min-width:0; margin-top:0`，正文占满卡片可用宽度，不再沿用2.9rem标签列挤压成窄竖栏**；`.release__changes a` 统一为主题强调色、粗体下划线链接（hover 变 `--accent`），覆盖归档里的 BBiMax / 中国色链接，不能回退为浏览器默认蓝色/紫色。`.release--baseline` 用 `--surface-soft` 降低层级；`.release--current` 只用轻微主题渐变高亮。
 - **版本说明 `.version-note`**：细边框、左3px金色强调、浅底；正文两段且仅两段：`版本规则`、`日志归档`。版本号 `code` 不换行。不要加回称谓说明、长解释、多余的 eyebrow。
-- **响应式**：`≤620px` 页脚规则同前；`≤560px` 首屏与 `.summary` 改版、归档 summary 内边距降到1rem、body为.75rem；`≤520px` 时间线紧凑；`≤400px` 页面内边距、release padding1.1rem、归档内边距等再收紧。
+- **响应式**：`≤620px` 页脚规则同前；`≤560px` 首屏与 `.summary` 改版、归档 summary 内边距降到1rem、body为.75rem；`≤520px` 时间线紧凑且日志条目改为标签在上、正文在下；`≤400px` 页面内边距、release padding1.1rem、归档内边距等再收紧。
 
 ## 6. 状态、数据与发布约定（影响布局/内容）
 
@@ -249,3 +249,4 @@ footer.site-footer
 | 2026-12-25 | 移除首页底部独立的「友情链接」大卡片（含 `.friend-links` 全部首页内联样式、`≤860` 单列规则与对应 reduced-motion 残留）；保留三页左侧页脚「友情链接：BBiMax」文字入口与独立 `links.html` 友链页，并同步 README/日志。 |
 | 2026-12-25 | 将首页资料入口与群组入口合并为同一张 `.card.resource-panel`：上半 `.resource-grid`、下半 `.community-section`，移除独立 `.card.community-card` 与全部旧选择器；用暖色分隔线分区，外卡改为 surface→warm 渐变；更新结构、断点、实测高度与检查说明。 |
 | 2026-12-25 | 修复切换梨花白时页脚右侧被撑宽：`.theme-picker__value` 由自然宽度改为固定 `inline-size:3.05em`（略宽于三字配色名），三页三种配色的按钮/操作组/首页右侧列与更新信息宽度在 7 档宽度下完全一致，回归 121 宽度并同步 README/日志。 |
+| 2026-12-25 | 移动端样式统一：≤680px 首页域名按钮改 2×2 等宽网格并居中内容，消除 3+1 孤行；≤520px 版本日志标签改为正文上方独立一行、正文全宽；归档内未套主题色的链接统一为主题强调色；回归三页 320–1440 宽度、浅深与三主题。 |

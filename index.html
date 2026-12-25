@@ -1106,6 +1106,18 @@
       .hero__domains .domain-list {
         width: 100%;
       }
+
+      /* 手机端固定为 2×2 等宽网格，避免自动换行出现 3+1 的孤行。 */
+      .domain-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+      }
+
+      .domain {
+        justify-content: center;
+        width: 100%;
+      }
     }
 
     @media (max-width: 620px) {
