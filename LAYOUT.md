@@ -2,7 +2,7 @@
 
 > **基准确认日期**：2026-12-25  
 > **站点版本**：v1.0.13 正式版（2026-12-24）  
-> **界面基线提交**：`e865b251b0a3fc7d31503f6048eed65d97ab6865`（本轮仅补文档，不改变界面）
+> **当前界面基线**：v1.0.13 · 2026-12-25（首页更新日期与寄语移至页脚主题操作组上方）
 
 本文件是三个运行时页面（`index.html`、`links.html`、`changelog.html`）的**布局与视觉单一基线**。上下文压缩、换人维护或隔一段时间再改时，先读本文件，再对照 `README.md` 的功能与主题说明；不要凭记忆重写样式。
 
@@ -76,7 +76,7 @@
 
 ### 3.2 页脚
 
-**DOM 顺序（三页一致）：**
+**DOM 顺序（三页共享同一套外观控件；首页多一个右侧更新信息列）：**
 
 ```text
 footer.site-footer
@@ -84,11 +84,13 @@ footer.site-footer
 │  ├─ p.site-footer__icp                ICP备案号（加粗、链接）
 │  ├─ p.site-footer__copy               Copyright © by AMEMOES. All Rights Reserved.
 │  └─ p.site-footer__credit            主题配色来源 + 三套颜色/色值
-└─ div.site-footer__actions            右列：外观操作组，整体靠右
-   ├─ div.appearance-dock[hidden]      仅包住开关；脚本就绪后显示
-   │  └─ button.appearance-mode-switch[data-appearance-toggle]
-   ├─ div.theme-picker[hidden]          主题配色下拉；脚本就绪后显示
-   └─ a.site-footer__link               首页/友链页：版本历史徽标；版本历史页：「返回首页」
+└─ div.site-footer__side（仅首页）       右列：更新信息 + 外观操作组，整体靠右
+   ├─ div.update-note                   更新日期与寄语；在操作组正上方，与操作组等宽
+   └─ div.site-footer__actions          （友链页 / 版本历史页的 footer 直接放这个操作组）
+      ├─ div.appearance-dock[hidden]    仅包住开关；脚本就绪后显示
+      │  └─ button.appearance-mode-switch[data-appearance-toggle]
+      ├─ div.theme-picker[hidden]        主题配色下拉；脚本就绪后显示
+      └─ a.site-footer__link             首页/友链页：版本历史徽标；版本历史页：「返回首页」
 ```
 
 **排版规则**
@@ -99,9 +101,11 @@ footer.site-footer
   `主题配色源自 中国色：霜地 #E2F0CB、霞绯 #FF6B6B、梨花白 #F8F5F0。`
   `中国色` 链接仍开新窗并带 `noopener noreferrer`。
 - `.site-footer__actions`：flex，**允许换行**（`flex-wrap:wrap`）、`align-items:center`、`justify-content:flex-end`、gap `0.45rem 0.75rem`、`margin-left:auto`。顺序固定为**浅深开关 → 主题配色下拉 → 历史记录/返回首页入口**；三者同组右对齐、垂直居中。
-- 1440px：左侧信息列与右侧操作组同一行、底部对齐；操作组内三个控件同一行。
-- 768px：右侧操作组整体换到左列信息下方并保持靠右，组内三个控件仍一行（当前宽度下）。
-- `≤620px`：`.site-footer` 改纵向单列、左对齐、左右内边距归零；`.site-footer > .site-footer__actions` `align-self:flex-end`。空间不足时操作组内部再 `flex-wrap`：当前在 390px 与 320px 下，开关 + 主题配色下拉在第一行，历史记录/返回首页入口换到下一行，**各行仍右对齐**。这是预期行为。
+- **首页右侧列 `.site-footer__side`**：`display:flex; flex-direction:column; align-items:stretch; gap:0.5rem; max-width:100%; margin-left:auto`。上方是 `.update-note`、下方是 `.site-footer__actions`；两者同宽、右边缘对齐，**更新信息必须在主题控件正上方**。`index.html` 用 `.site-footer__side > .site-footer__actions { margin-left:0; }` 抵消共享样式里用于另两页的 `margin-left:auto`。
+- **更新信息 `.update-note`**：原在 `.notes-card` 右侧，现为首页页脚右侧列顶部。为适配页脚缩小为 `font-size:0.82rem`、行高1.65、padding `0.62rem 0.82rem 0.68rem`、圆角0.85rem；保留 1.4rem × 2px 金色小横线、暖底、粗体日期与寄语。日期和寄语各占一行；宽度跟随右侧列（1440px 实测与操作组同为 372.7px，间距8px），不要再放回右侧大留白的两栏提示卡。
+- 1440px：左侧信息列与右侧更新信息列同一行、底部对齐；右侧列内部自上而下为更新信息、外观操作组（三个控件同行）。
+- 768px：右侧整列换到左列信息下方并保持靠右；列内仍是更新信息在上、三个控件在下（同行），更新信息宽度与操作组一致。
+- `≤620px`：`.site-footer` 改纵向单列、左对齐、左右内边距归零；`.site-footer > .site-footer__side` `align-self:flex-end`（友链页/版本历史页没有该层，直接对 `.site-footer__actions` 应用）。首页更新信息仍位于操作组上方、占满右侧列宽；空间不足时操作组内部再 `flex-wrap`：当前在 390px 与 320px 下，开关 + 主题配色下拉在第一行，历史记录/返回首页入口换到下一行，**各行仍右对齐**。这是预期行为。
 - 旧版悬浮定位、页面底部占位均已移除；不要再恢复。
 
 **历史记录入口样式**
@@ -144,18 +148,19 @@ footer.site-footer
 ├─ main#main-content                grid 单列，gap:var(--gap)
 │  ├─ section.card.resource-panel    .resource-grid 左右两等栏
 │  ├─ section.card.community-card    左说明 / 右 .channel-list 两列
-│  ├─ section.notes-card             左两条提示 / 右暖色 update-note
+│  ├─ section.notes-card             两条提示（整张单列卡片，不再放 update-note）
 │  └─ section.card.friend-links      左介绍 / 右 BBiMax 友链
-└─ footer.site-footer                见第 3.2 节
+└─ footer.site-footer                .site-footer__info + .site-footer__side（update-note 在上、actions 在下）
 ```
 
 - **首屏**：桌面 `grid-template-columns:minmax(0,1fr) clamp(13.5rem,20vw,17rem)`，列距 `clamp(1.1rem,2.6vw,2.1rem)`，内边距 `clamp(1.2rem,3.1vw,2.6rem)`，`border-radius:var(--radius-page)`；H1 `clamp(2.3rem,5.6vw,4.2rem)`。`.hero__content` 只在第1行第1列；`.hero__art` 第1行第2列圆形（最大17rem）；`.hero__domains` `grid-column:1/-1; grid-row:2`，上边框与上边距隔开。
 - **域名行**：标题 `h2.hero__domains-title` 当前文案「本站已启用这些域名，均可访问本站。」；右侧 `ul.domain-list` 四个按钮（`AMEMOES.COM.CN` 为主域名高亮，后接 `.COM`、`.CN`、`.MOE`）。域名行是左右布局，所以文案不能说“以下/下方”。每个按钮等宽内容自适应，1px 边框、圆角0.72rem、等宽字体0.76rem、带右上箭头。
 - **资料入口**：`.resource-grid` 两等栏、中间 1px 竖分隔线（`::before` 50%，不占额外列）；左右组分别是「搬运内容索引」「其他功能站点」，各一条 resource-link 整块可点。`≤760px` 改单列，隐藏竖线，第二组改顶部横线。
 - **群组卡**：`.community-card` 左说明（`minmax(15rem,.85fr)`）右频道列表（`minmax(0,1.15fr)`），`--warm` 暖底；频道列表两列，每项为图标+文字+箭头。`≤860px` 整个卡片单列，`≤520px` 频道列表单列。
-- **提示/更新**：`.notes-card` 左 `minmax(0,1.28fr)`、右 `minmax(19.5rem,.72fr)`；左两条提示（图标+文本），右暖色 `.update-note` 以日期和寄语各占一行的块。`≤840px` 单列。
+- **提示卡**：`.notes-card` 现为单列整宽卡片（`display:block`），内部 `.notes-card__tips` 仍是两条「图标+文本」的 grid；`aria-label="站点提示与联系方式"`。**不要再把 update-note 放回这里**，原两栏栅格及 `≤840px` 单列规则已移除。
+- **更新信息**：`.update-note` 在首页页脚 `.site-footer__side` 的顶部、主题操作组正上方，与操作组等宽并靠右；日期保持 `<time datetime="2026-12-24">`。移动时只改位置，不改日期/寄语；「马到成功！」保留 inner `span.nowrap`，日期 `time` 保留 `white-space:nowrap`。1440px 实测更新信息高约73.2px、操作组约29.6px、间距8px，右侧列总高约110.8px。
 - **首页友情链接**：`.friend-links` 左 `.85fr`、右 `1.15fr`，`≤860px` 单列；右为共享 `.friend-link`（首页在 `min-width:481px` 时略有紧凑尺寸）；文案保留「查看友链页」入口。
-- **首页专属断点**：`≤860` 社群/友链单列并把域名列表靠左；`≤840` notes单列；`≤760` 资料单列；`≤680` 首屏改四行（见下）；`≤520` 频道单列、resource-link与提示略缩；`≤400` page-shell/卡片内边距/h2/domain字号收紧；`≤360` hero说明0.92rem；`≤350` hero padding-inline1.1rem、说明0.85rem、域名按钮更紧。
+- **首页专属断点**：`≤860` 社群/友链单列并把域名列表靠左；`≤760` 资料单列；`≤680` 首屏改四行（见下）；`≤520` 频道单列、resource-link与提示略缩；`≤400` page-shell/卡片内边距/h2/domain字号收紧；`≤360` hero说明0.92rem；`≤350` hero padding-inline1.1rem、说明0.85rem、域名按钮更紧。
 - **首页首屏≤680px顺序**：`.hero__content{display:contents}` 后成为四行：①问候语+右侧小头像（5.2rem），②主标题跨满，③说明，④域名导航（`flex-direction:column`，域名列表靠左并可换行）。不要恢复为左右双栏。
 - **固定文案/数据**：顶部 `欢迎访问`；H1 `萌芽の资料库` + `by AMEMOES`；维护说明以「本站专注动画、游戏等内容的转载和分享，由管理员 AMEMOES 维护并更新。」为准；更新寄语日期与正文按 `README.md` 的日期约定同步（本轮基线为 2026-12-24，纯样式改动不改日期）。
 
@@ -220,13 +225,13 @@ footer.site-footer
 
 - [ ] 读本文件当前基线与最新 `git log -1`。
 - [ ] 先确认用到的 token/类已存在，优先改共享变量或在 `appearance.css` 现有选择器上扩展。
-- [ ] 若要改页脚，先保持 `info` 左列 / `actions` 右列、控件顺序、等高对齐；三页一起改。
+- [ ] 若要改页脚，保持 `.site-footer__info` 左列；首页右列为 `.site-footer__side`（更新信息在上、操作组在下、同宽右对齐），另两页右列直接是操作组；三页共享控件一起改。
 - [ ] 若要改主题/外观控件，保持默认跟随系统、可访问性、三页一致、菜单开合/Esc/外部点击/方向键/持久化。
 
 改完后：
 
 - [ ] 1440 / 768 / 390 / 320px（及 320–1440 全宽度回归）：无横向溢出；首屏/卡片/页脚不压字。
-- [ ] 页脚：版权与来源仍各占一行左对齐；窄屏操作组换行后各行仍右对齐；历史/返回按钮紧邻主题下拉。
+- [ ] 页脚：版权与来源仍各占一行左对齐；首页更新信息在主题操作组正上方、与其等宽右对齐且间距协调；窄屏操作组换行后各行仍右对齐；历史/返回按钮紧邻主题下拉。
 - [ ] 主题菜单：打开位置正确、选项高亮、字色可读、keyboard可操作；开关浅/深两态滑块、图标正确；默认 system 与持久化未破坏。
 - [ ] 暗/浅 × 三主题：文字对比度保持；hover/focus/reduced motion 正常。
 - [ ] 结构：`details.test-archive` 仍只有一个且默认折叠，summary无小字，记录数正确。
@@ -237,3 +242,4 @@ footer.site-footer
 | 日期 | 说明 |
 | --- | --- |
 | 2026-12-25 | 首次建立本基线：记录三页结构、共享组件、完整响应式规则与页脚主题控件约束；界面基线为 `e865b25`（v1.0.13）。 |
+| 2026-12-25 | 将首页更新日期与寄语从 `.notes-card` 右侧移到页脚 `.site-footer__side` 顶部、主题操作组正上方；更新信息收紧并与操作组等宽右对齐，提示卡改整宽单列；同步布局基线。 |
