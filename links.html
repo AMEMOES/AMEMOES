@@ -780,28 +780,22 @@
     </footer>
   </div>
 
-  <!-- 右下角主题配色小窗口与浅色 / 深色切换开关：脚本就绪前保持隐藏。 -->
+  <!-- 右下角主题配色与浅色 / 深色切换开关：三个圆形色样直接作为配色按钮，脚本就绪前保持隐藏。 -->
   <div class="appearance-dock" data-appearance-dock hidden>
-    <section class="theme-window" aria-labelledby="theme-window-title">
-      <h2 class="theme-window__title" id="theme-window-title">主题配色</h2>
-      <div class="theme-choices" role="radiogroup" aria-labelledby="theme-window-title">
-        <label class="theme-choice" style="--swatch-gradient: linear-gradient(135deg, #e2f0cb 0%, #9fd3b3 48%, #286c4d 100%);">
-          <input type="radio" name="theme-palette" value="shuangdi">
-          <span class="theme-choice__swatch" aria-hidden="true"></span>
-          <span class="theme-choice__text"><span class="theme-choice__name">霜地</span></span>
-        </label>
-        <label class="theme-choice" style="--swatch-gradient: linear-gradient(135deg, #ff6b6b 0%, #ff8d7a 50%, #ffd0a4 100%);">
-          <input type="radio" name="theme-palette" value="xiafei">
-          <span class="theme-choice__swatch" aria-hidden="true"></span>
-          <span class="theme-choice__text"><span class="theme-choice__name">霞绯</span></span>
-        </label>
-        <label class="theme-choice" style="--swatch-gradient: linear-gradient(135deg, #f8f5f0 0%, #e9dce6 50%, #bba4c5 100%);">
-          <input type="radio" name="theme-palette" value="lihua">
-          <span class="theme-choice__swatch" aria-hidden="true"></span>
-          <span class="theme-choice__text"><span class="theme-choice__name">梨花白</span></span>
-        </label>
-      </div>
-    </section>
+    <div class="theme-choices" role="radiogroup" aria-label="主题配色">
+      <label class="theme-choice" style="--swatch-gradient: radial-gradient(circle at 31% 27%, #f8ffef 0%, #cfe8d5 32%, #7ab498 63%, #286c4d 100%);">
+        <input type="radio" name="theme-palette" value="shuangdi" aria-label="霜地">
+        <span class="theme-choice__swatch" aria-hidden="true"></span>
+      </label>
+      <label class="theme-choice" style="--swatch-gradient: radial-gradient(circle at 31% 27%, #fff9ef 0%, #ffd3b6 29%, #ff8e7d 61%, #c8404d 100%);">
+        <input type="radio" name="theme-palette" value="xiafei" aria-label="霞绯">
+        <span class="theme-choice__swatch" aria-hidden="true"></span>
+      </label>
+      <label class="theme-choice" style="--swatch-gradient: radial-gradient(circle at 31% 27%, #ffffff 0%, #f2e5ef 31%, #d7c1dc 63%, #a98cb5 100%);">
+        <input type="radio" name="theme-palette" value="lihua" aria-label="梨花白">
+        <span class="theme-choice__swatch" aria-hidden="true"></span>
+      </label>
+    </div>
 
     <button type="button" class="appearance-mode-switch" data-appearance-toggle role="switch" aria-checked="false" aria-label="深色模式">
       <span class="appearance-mode-switch__thumb" aria-hidden="true">

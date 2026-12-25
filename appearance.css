@@ -4,7 +4,7 @@
   · 三套主题配色：霜地 #E2F0CB（默认，浅色与无脚本深色变量位于页面内联样式）、
     霞绯 #FF6B6B、梨花白 #F8F5F0；每套都提供浅色与深色变量。
   · 主题配色源自「中国色」https://zhongguose.com/ ；页脚与样式注释保留来源说明。
-  · 右下角常驻主题配色小窗口与浅深切换开关，由 appearance.js 写入 data-palette、data-appearance 与 data-mode。
+  · 右下角常驻三枚纵向圆形色球与浅深切换开关，由 appearance.js 写入 data-palette、data-appearance 与 data-mode。
   · 渐变、流动光晕与 View Transitions 让配色切换和动效更连贯；未启用脚本时，
     页面内联的 @media 深色规则仍然生效，悬浮控件保持隐藏。
   · 所有配色均按 WCAG AA 对比度校验；悬浮控件与选项已完成键盘和手机端适配。
@@ -421,7 +421,7 @@ body,
 }
 
 /* =============================================================================
-   4. 右下角主题配色小窗口与浅色 / 深色切换开关
+   4. 右下角主题配色色球与浅色 / 深色切换开关
    ============================================================================= */
 
 /* 底部留白避开悬浮控件；其余间距沿用内联原始版式。 */
@@ -449,97 +449,47 @@ body,
   display: none;
 }
 
-/* 主题配色：小型悬浮窗口，三项为原生单选框，胶囊按钮保留方向键操作。 */
-.theme-window {
-  width: 8.75rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0.5rem 0.6rem 0.58rem;
-  border: 1px solid var(--accent-line);
-  border-radius: 1rem;
-  color: var(--ink);
-  background:
-    radial-gradient(circle at 100% 0%, var(--accent-soft) 0%, transparent 62%),
-    linear-gradient(150deg, var(--surface) 0%, var(--warm) 100%);
-  box-shadow:
-    0 0.75rem 1.9rem color-mix(in srgb, var(--accent) 15%, transparent),
-    var(--shadow-soft);
-}
-
-.theme-window__title {
-  margin: 0 0 0.3rem 0.14rem;
-  color: var(--ink-soft);
-  font-size: 0.68rem;
-  font-weight: 800;
-  line-height: 1.4;
-  letter-spacing: 0.09em;
-}
-
+/* 主题配色：三个圆形色样直接作为原生单选按钮，纵向排列并保留方向键操作。 */
 .theme-choices {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0.32rem;
+  align-items: center;
+  gap: 0.35rem;
   min-width: 0;
 }
 
 .theme-choice {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  width: 100%;
-  min-height: 2.2rem;
-  padding: 0.22rem 0.55rem 0.22rem 0.4rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--ink-soft);
-  background: var(--surface);
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.15;
-  white-space: nowrap;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
   cursor: pointer;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.theme-choice:hover {
-  border-color: var(--accent);
-  color: var(--ink);
-  background: var(--warm);
 }
 
 .theme-choice__swatch {
-  flex: none;
-  width: 1.15rem;
-  height: 1.15rem;
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
   background: var(--swatch-gradient);
   box-shadow:
-    inset 0 0 0 1px rgba(15, 24, 40, 0.1),
-    0 2px 5px var(--line);
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -3px 5px rgba(20, 38, 30, 0.14),
+    0 3px 8px var(--line-strong);
   transition:
     transform 0.3s var(--ease-theme),
     box-shadow 0.2s ease;
 }
 
 .theme-choice:hover .theme-choice__swatch {
-  transform: rotate(-8deg) scale(1.05);
-}
-
-.theme-choice__text {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-
-.theme-choice__name {
-  line-height: 1.2;
+  transform: scale(1.07);
 }
 
 .theme-choice input {
@@ -556,20 +506,14 @@ body,
   outline-offset: 2px;
 }
 
-.theme-choice:has(input:checked) {
-  border-color: var(--accent-strong);
-  color: var(--accent-strong);
-  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--warm) 100%);
-  box-shadow: 0 0.18rem 0.65rem color-mix(in srgb, var(--accent) 15%, transparent);
-}
-
 .theme-choice:has(input:checked) .theme-choice__swatch {
   box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -3px 5px rgba(20, 38, 30, 0.14),
     0 0 0 2px var(--surface),
     0 0 0 4px var(--accent-strong);
 }
 
-/* 浅深切换开关：圆形滑块承载太阳 / 月亮图标，随当前模式平移和换色。 */
 .appearance-mode-switch {
   display: grid;
   flex: none;
@@ -657,54 +601,36 @@ body,
     max-width: calc(100vw - 1.4rem);
   }
 
-  .theme-window {
-    width: 8.25rem;
-    padding: 0.42rem 0.45rem 0.5rem;
-    border-radius: 0.9rem;
-  }
-
-  .theme-window__title {
-    margin: 0 0 0.22rem 0.1rem;
-    font-size: 0.64rem;
-  }
-
   .theme-choices {
-    gap: 0.26rem;
+    gap: 0.25rem;
   }
 
   .theme-choice {
-    gap: 0.36rem;
-    min-height: 1.95rem;
-    padding: 0.18rem 0.42rem 0.18rem 0.32rem;
-    font-size: 0.7rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0.18rem;
   }
 
   .theme-choice__swatch {
-    width: 1.05rem;
-    height: 1.05rem;
+    width: 2.1rem;
+    height: 2.1rem;
   }
-
 }
 
 @media (max-width: 350px) {
-  .theme-window {
-    width: 8rem;
-    padding: 0.4rem 0.38rem 0.44rem;
-  }
-
   .theme-choices {
-    gap: 0.22rem;
+    gap: 0.2rem;
   }
 
   .theme-choice {
-    gap: 0.3rem;
-    padding: 0.16rem 0.34rem 0.16rem 0.26rem;
-    font-size: 0.68rem;
+    width: 2.45rem;
+    height: 2.45rem;
+    padding: 0.16rem;
   }
 
   .theme-choice__swatch {
-    width: 1rem;
-    height: 1rem;
+    width: 2rem;
+    height: 2rem;
   }
 
   .appearance-mode-switch {
