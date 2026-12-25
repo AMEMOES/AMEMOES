@@ -515,6 +515,8 @@ body,
 }
 
 .theme-picker__value {
+  /* 当前配色名有 2 字 / 3 字两种宽度；固定槽位略宽于最长名称，切换时按钮与页脚右列不跳动。 */
+  inline-size: 3.05em;
   color: var(--ink);
   font-size: inherit;
   font-weight: inherit;
