@@ -58,7 +58,7 @@
 
 首屏使用主题变量生成三色渐变，叠加细密的霜点 / 星点纹样、斜向光束与缓慢漂移的半透明柔光。组件、边框、按钮、头像光环、阴影与各种快捷入口都跟当前主题联动；所有相关动效均遵循 `prefers-reduced-motion` 设置。
 
-> **配色来源**：本项目主题配色源自 [中国色](https://zhongguose.com/)（[zhongguose.com](https://zhongguose.com/)）。站点页脚与样式注释中均已注明来源。
+> **配色来源**：本项目主题配色源自 [中国色](https://zhongguose.com/)（[zhongguose.com](https://zhongguose.com/)）。站点页脚在来源后列出实际采用的三套颜色与色值：霜地 `#E2F0CB`、霞绯 `#FF6B6B`、梨花白 `#F8F5F0`；样式注释中也记录来源。
 
 ## 项目结构
 

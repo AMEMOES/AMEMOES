@@ -929,6 +929,21 @@
       color: var(--ink-faint);
     }
 
+    .site-footer__credit {
+      text-wrap: pretty;
+    }
+
+    .site-footer__theme-color {
+      white-space: nowrap;
+    }
+
+    .site-footer__theme-color code {
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      letter-spacing: 0.01em;
+    }
+
     .site-footer__link {
       display: inline-flex;
       align-items: center;
@@ -1190,6 +1205,7 @@
             <li><span class="change-tag">日志归档</span><p>发布新正式版后，当前「正式版本」区只显示本次正式版的更新；以前发布过的正式版日志会与测试版本一起合并到下方「版本归档」中，不再单列卡片。<code>v1.0.0</code>–<code>v1.0.12</code> 已合并归档，逐条历史原文保留在 Git 历史中。</p></li>
             <li><span class="change-tag">文案</span><p>首屏域名入口说明改为「本站已启用这些域名，均可访问本站。」，明确这些均为本站可用域名；同步校正首屏样式与 HTML 注释中的布局描述。</p></li>
             <li><span class="change-tag">外观</span><p>右下角改为三枚纵向排列的圆形色球（霜地 / 霞绯 / 梨花白），移除外框、标题、名称与「默认」文字，仅以选中环标示当前配色，默认仍为霜地；下方保留浅色 / 深色切换开关。保留即时预览、偏好持久化、跨标签页同步、系统初始值、键盘焦点与减弱动效。</p></li>
+            <li><span class="change-tag">配色说明</span><p>在三页页脚「主题配色源自 中国色」后补充实际采用的霜地 <code>#E2F0CB</code>、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code>，色名与色值保持成组不换行。</p></li>
             <li><span class="change-tag">验证</span><p>完成 121 个宽度无溢出与版式回归、三套主题浅深模式的切换与持久化、减弱动效、键盘焦点、六种主题组合的对比度审计，以及 GitHub Pages 线上三页与静态资源检查；首页更新寄语日期保持 2026-12-24。</p></li>
           </ul>
         </article>
@@ -1326,7 +1342,7 @@
       </p>
       <div class="site-footer__meta">
         <p class="site-footer__copy">Copyright © by AMEMOES. All Rights Reserved.</p>
-        <p class="site-footer__credit">主题配色源自 <a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer" title="中国色 · 传统颜色（zhongguose.com）"><cite>中国色</cite><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        <p class="site-footer__credit">主题配色源自 <a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer" title="中国色 · 传统颜色（zhongguose.com）"><cite>中国色</cite><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>：<span class="site-footer__theme-color">霜地 <code>#E2F0CB</code></span>、<span class="site-footer__theme-color">霞绯 <code>#FF6B6B</code></span>、<span class="site-footer__theme-color">梨花白 <code>#F8F5F0</code></span>。</p>
         <a class="site-footer__link" href="index.html" aria-label="返回萌芽の资料库首页">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M11.5 4.5 6 10l5.5 5.5M6.25 10h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           返回首页
