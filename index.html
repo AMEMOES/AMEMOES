@@ -208,7 +208,8 @@
 
     /* ==========================================================================
        3. 首屏（Hero）
-       左侧是标题与导语，右侧角色立绘用 CSS 背景显示，并以暖金色圆盘托底。
+       上排左侧是标题与导语，右侧角色立绘用 CSS 背景显示，并以暖金色圆盘托底；
+       域名入口位于首屏底部，与正文共用同一张主题渐变卡片。
        立绘为纯装饰，不进入辅助技术树；优先加载 WebP，旧浏览器回退到 PNG。
        ========================================================================== */
     .hero {
@@ -1363,7 +1364,7 @@
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
   <div class="page-shell">
-    <!-- 首屏：左侧合并欢迎语、站点标题、说明与域名入口，右侧角色立绘是 CSS 背景装饰，不参与辅助技术朗读。 -->
+    <!-- 首屏：上排左侧为欢迎语、站点标题与说明，右侧为角色立绘装饰；底部为域名入口。 -->
     <header class="hero" aria-labelledby="page-title">
       <div class="hero__content">
         <p class="hero__eyebrow">欢迎访问</p>
@@ -1380,7 +1381,7 @@
       <div class="hero__art" aria-hidden="true"></div>
 
       <nav class="hero__domains" aria-labelledby="domain-title">
-        <h2 class="hero__domains-title" id="domain-title">本站可通过以下域名地址访问。</h2>
+        <h2 class="hero__domains-title" id="domain-title">请选择域名访问本站。</h2>
         <ul class="domain-list" aria-label="本站可供访问的域名">
           <li>
             <a class="domain domain--primary" href="https://amemoes.com.cn/" target="_blank" rel="noopener noreferrer">
