@@ -448,7 +448,7 @@ body,
   display: none;
 }
 
-/* 悬浮按钮：主题自适应的调色盘，盘面与颜料点均取自当前主题变量。 */
+/* 悬浮按钮：主题自适应的调色盘，实色渐变盘面搭配五枚深浅错落的颜料点，均取自当前主题变量。 */
 .appearance-fab {
   position: relative;
   display: inline-grid;
@@ -508,31 +508,31 @@ body,
 }
 
 .appearance-fab__palette-start {
-  stop-color: var(--surface);
+  stop-color: var(--accent);
 }
 
 .appearance-fab__palette-end {
-  stop-color: var(--accent-soft);
+  stop-color: var(--accent-strong);
 }
 
 .appearance-fab__palette-body {
   fill: url("#appearance-palette-fill");
-  stroke: var(--accent);
-  stroke-width: 1.25;
+  stroke: color-mix(in srgb, var(--surface) 48%, transparent);
+  stroke-width: 0.65;
   stroke-linejoin: round;
 }
 
 .appearance-fab__paint {
   stroke: var(--surface);
-  stroke-width: 0.6;
+  stroke-width: 0.55;
 }
 
 .appearance-fab__paint--accent {
-  fill: var(--accent);
+  fill: var(--accent-soft);
 }
 
 .appearance-fab__paint--gold {
-  fill: var(--gold);
+  fill: var(--gold-soft);
 }
 
 .appearance-fab__paint--halo {
@@ -540,7 +540,11 @@ body,
 }
 
 .appearance-fab__paint--warm {
-  fill: var(--gold-strong);
+  fill: var(--surface);
+}
+
+.appearance-fab__paint--cream {
+  fill: var(--warm);
 }
 
 .appearance-fab:hover .appearance-fab__palette,
