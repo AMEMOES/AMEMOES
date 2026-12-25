@@ -74,6 +74,16 @@ try {
     Write-Host "远端 origin：$remote"
     Write-Host "当前分支：$branch"
 
+    # 任何提交/推送前都先执行隐私检查；未通过时不会执行 git add、commit 或 push。
+    $privacyChecker = Join-Path $PSScriptRoot 'check-github-privacy.ps1'
+    if (-not (Test-Path -LiteralPath $privacyChecker)) {
+        throw '缺少上传前隐私检查脚本 scripts/check-github-privacy.ps1。'
+    }
+    & $privacyChecker
+    if ($LASTEXITCODE -ne 0) {
+        throw '上传前隐私检查未通过，已中止同步。'
+    }
+
     # GitHub CLI 的凭据助手（gh auth git-credential）按需读取登录信息；这里只确认登录仍然有效。
     $gh = Find-Executable 'gh' @(
         (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages\GitHub.cli_Microsoft.Winget.Source_8wekyb3d8bbwe\bin\gh.exe')
