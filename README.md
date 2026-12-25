@@ -13,9 +13,6 @@
   <a href="CHANGELOG.md">更新日志</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/AMEMOES/AMEMOES/actions/workflows/pages.yml"><img src="https://github.com/AMEMOES/AMEMOES/actions/workflows/pages.yml/badge.svg?branch=main" alt="Deploy static site to GitHub Pages"></a>
-</p>
 
 > **改页面前先读**：[`LAYOUT.md`](LAYOUT.md) 是三个页面的布局与视觉基线。任何布局、间距、字号、断点、页脚或主题控件的改动，都必须在同一提交更新该文档；协作约定见 [`AGENTS.md`](AGENTS.md)。
 
@@ -31,7 +28,7 @@
 
 - 主域名：[AMEMOES.COM.CN](https://amemoes.com.cn/)
 - 其他域名：[AMEMOES.COM](https://amemoes.com/)、[AMEMOES.CN](https://amemoes.cn/)、[AMEMOES.MOE](https://amemoes.moe/)
-- GitHub Pages（自动部署）：<https://amemoes.github.io/AMEMOES/>
+- GitHub Pages 页面：<https://amemoes.github.io/AMEMOES/>
 - 搬运内容索引：[萌芽（AMEMOES）项目总表](https://kdocs.cn/l/cgSZOsLx9Jxd)
 - 配套站点：[萌芽（AMEMOES）相关站点](https://kdocs.cn/l/cadl0Uh2cCl1)
 - 群组：[QQ群组](https://qm.qq.com/q/ggdiwYFR5u) / [TG公告栏](https://t.me/AME_MOE_MOES)
@@ -76,14 +73,6 @@
 ├── LAYOUT.md               页面布局与视觉基线（改布局前先读，改完同步更新）
 ├── AGENTS.md               页面修改约定（协作与文档同步要求）
 ├── .gitignore              排除本地备份、编辑器与临时文件
-├── sync-github.cmd         Windows 同步入口（双击即可运行）
-├── scripts/
-│   ├── sync-to-github.ps1  暂存、提交、变基并推送的同步脚本
-│   ├── check-github-privacy.ps1  上传 GitHub 前的隐私与敏感信息检查
-│   └── deploy-production.sh 备份四套生产站点并上传当前提交的运行文件
-├── .github/workflows/
-│   ├── pages.yml           推送到 main 后自动部署 GitHub Pages
-│   └── deploy-production.yml  Pages 成功后自动更新 1Panel / OpenResty 生产站点
 └── images/
     ├── apple-touch-icon.png  180 × 180 Apple Touch 图标（全幅不透明）
     ├── favicon.ico           多尺寸 ICO：16 / 32 / 48 / 64 / 128 / 256px
@@ -106,109 +95,9 @@ cd AMEMOES
 python -m http.server 8000
 ```
 
-然后打开 <http://localhost:8000/>。直接双击 `index.html` 也可以浏览；使用本地服务器时 `localStorage` 的行为更接近正式部署环境。
+然后打开 <http://localhost:8000/>。直接双击 `index.html` 也可以浏览；使用本地服务器时 `localStorage` 的行为更接近正式访问环境。
 
 如果使用 HTTP 服务器，至少需要能正常返回静态文件的 HTML、CSS、JavaScript、PNG、WebP 和 ICO。
-
-## 部署
-
-这是一个纯静态站点，**没有构建步骤，也没有环境变量或后端服务**。公开部署时只发布运行时文件：`index.html`、`links.html`、`changelog.html`、`appearance.css`、`appearance.js` 与 `images/`，并保持它们在同一级目录。不要把 `.git/`、`.github/`、`scripts/`、`.gitignore`、README、版本底稿或本地同步脚本放进可公开访问的网站根目录。
-
-- 其他平台：Cloudflare Pages、Vercel、Netlify 或自建静态服务器均可；若平台需要指定目录，请仅发布上述运行时文件。
-- 站点内路径全部是相对路径；迁移时请保留 `images/` 目录及其中文件名。
-- 更新图标后，可调整各页 `<link rel="icon">` 的 `?v=` 参数以刷新浏览器缓存。
-
-### GitHub Pages 自动部署
-
-仓库已配置 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：每次推送或合并到 `main` 后，GitHub Actions 会自动发布站点；也可以在仓库 Actions 页面手动运行 `workflow_dispatch`。
-
-部署流程仅复制运行站点所需的 `index.html`、`links.html`、`changelog.html`、`appearance.css`、`appearance.js` 与 `images/` 到临时目录 `_site`，再把 Pages artifact 交由官方 `actions/deploy-pages` 发布。准备阶段会把三页中 `data-commit-hash` 的静态回退短哈希替换为当次 `GITHUB_SHA` 的前 7 位，因此部署后的版本徽标对应实际发布提交。构建上传与部署拆分为 `build`、`deploy` 两个作业，产物名称带上 `run_attempt` 并等待索引后再部署，避免刚上传时查询不到产物或重跑时产物重名。工作流使用最小权限（`contents: read`、`pages: write`、`id-token: write`），同一时刻只允许一个 Pages 部署并且不会取消正在进行的发布。
-
-### 独立生产站点自动部署
-
-仓库已配置 [`.github/workflows/deploy-production.yml`](.github/workflows/deploy-production.yml)。当 `Deploy static site to GitHub Pages` 工作流在一次 `main` 推送后成功完成，它会在 Ubuntu runner 上检出**同一个提交**，生成带本次短哈希的运行时文件归档，通过 SSH 更新四套已授权生产站点的根目录；也可以在 Actions 页面手动运行 `workflow_dispatch`。
-
-**生产站点的连接坐标、登录凭据、各站点根目录和备份目录只保存在 GitHub Actions Secrets 与本机私有文件中，不写入仓库、Release 说明、文档或命令输出。** 自动部署使用以下 Secrets（只列名称与用途，不列值）：
-
-| 名称 | 用途 |
-| --- | --- |
-| `PROD_SSH_HOST` / `PROD_SSH_PORT` / `PROD_SSH_USER` | SSH 连接坐标与登录用户 |
-| `PROD_SSH_PRIVATE_KEY` / `PROD_SSH_KNOWN_HOSTS` | 专用 Ed25519 部署私钥与固定 Host Key |
-| `PROD_SITE_ROOTS` | 每行一个已授权站点 `index` 根目录 |
-| `PROD_DEPLOY_BASE` | 服务器私有 staging 与备份基目录 |
-
-工作流使用专门的 `production` environment 与 `contents: read` 权限，`concurrency: production-sites` 且不取消进行中的部署；SSH 使用 `StrictHostKeyChecking yes`。发布脚本会先检查 git 工作区干净并确认检出的提交一致，再用 `tar`/`ssh`/`scp` 上传归档并校验 SHA-256；服务端先逐站点打包旧目录并验证可读，然后把新文件解到临时目录、确认 14 个文件与短哈希，最后才清空四套站点根目录并替换，最后逐目录 `diff`。发布成功后删除临时目录，失败时保留以排查；常规日志只显示站点序号，不输出服务器路径。
-
-每次发布的旧站备份位于 `PROD_DEPLOY_BASE/backups/<UTC时间>-<GitHub Run ID>/`，包含每站一个 `.tar.gz`、`MANIFEST.sha256` 与 `DEPLOYED.txt`。需要回滚时，把下列占位符替换为 Secrets 中的真实值，然后对对应站点执行：
-
-```bash
-backup="$PROD_DEPLOY_BASE/backups/<时间戳>-<Run ID>"
-root="<对应站点的 index 根目录>"
-find "$root" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
-tar -xzf "$backup/<站点备份名>.tar.gz" -C "$(dirname "$root")"
-```
-
-本机手动部署（Git Bash；工作区已提交，`~/.ssh/config` 的 `amemoes-prod` 可登录）会从仓库外的 `~/.ssh/amemoes-production.env` 读取 `PROD_SITE_ROOTS` 与 `PROD_DEPLOY_BASE`：
-
-```powershell
-& 'C:\Program Files\Git\bin\bash.exe' scripts/deploy-production.sh
-```
-
-也可以在 Actions 页面或命令行手动触发生产工作流：
-
-```powershell
-gh workflow run deploy-production.yml --repo AMEMOES/AMEMOES --ref main
-```
-
-生产包只包含与 GitHub Pages 相同的运行时文件；`README.md`、`LAYOUT.md`、`AGENTS.md`、`CHANGELOG.md`、`scripts/` 与 `.github/` 不会上传到可公开访问的站点目录。
-
-## 上传 GitHub 前的隐私检查
-
-公开仓库、Release 说明、Actions 日志、Issue 和 PR 都可能被任何人看到。每次 commit、push 或更新 Release 前先运行：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\check-github-privacy.ps1
-```
-
-该脚本扫描即将提交的文本文件，拦截私钥、常见访问令牌、IPv4 地址、常见服务器绝对路径、本机用户目录和 SSH Host 配置值；还会读取仓库外 `~/.ssh/amemoes-privacy-denylist.txt` 中的私有黑名单（每行一条需要防止外泄的字面值，不要提交这个文件）。`sync-github.cmd` / `scripts/sync-to-github.ps1` 已自动先执行此检查，未通过不会执行 `git add`、`git commit` 或 `git push`。
-
-**禁止上传的内容**：真实服务器地址与端口、登录用户名、站点根目录、服务器私有路径、本机用户名目录、私钥、token、密码以及其他凭据。部署所需的这些值只保存在 GitHub Actions **Secrets**、仓库外的本机私有配置或服务器本身；Secrets 的名称可以出现在文档里，值不可以，日志也不要打印它们。若发现信息已误上传，仅追加删除提交还不够：应同时检查并清除仍可访问的历史、日志、Release 正文/附件，并视情况轮换凭据。
-
-## 后续更新并同步到 GitHub
-
-当前工作目录已关联 `origin = https://github.com/AMEMOES/AMEMOES.git`，本地 `main` 跟踪 `origin/main`，并已通过 GitHub CLI 配置 Git 凭据。修改源码后，在项目根目录运行：
-
-```powershell
-.\sync-github.cmd -Message "更新首页文案"
-```
-
-也可以直接双击 `sync-github.cmd`，或使用 `-DryRun` 预览：
-
-```powershell
-.\sync-github.cmd -DryRun
-```
-
-`sync-github.cmd` 会自动选择已安装的 PowerShell（优先 `pwsh`，否则使用 Windows 自带的 `powershell`），并调用 `scripts/sync-to-github.ps1`。如果不想经过批处理入口，也可以直接运行：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-to-github.ps1 -Message "更新首页文案"
-```
-
-脚本流程：
-
-1. 检查当前目录是否为 Git 仓库、当前分支是否为 `main`，并检查 GitHub CLI 登录状态；
-2. 执行上传前隐私检查，未通过会立即中止；
-3. 若工作区有改动，执行 `git add -A` 与 `git commit -m "<提交说明>"`；
-4. 执行 `git pull --rebase --autostash origin main` 合并远端新提交；
-5. 执行 `git push -u origin main`，并校验本地 HEAD 与远端 `main` 的提交哈希一致；
-6. 推送成功后由 GitHub Actions 自动部署 GitHub Pages，并在成功后自动更新生产站点，可在 [Actions](https://github.com/AMEMOES/AMEMOES/actions) 查看部署进度。
-
-- `-Message` 省略时会生成「更新网站源代码 + 日期时间」的默认提交说明。
-- `-DryRun` 仅显示待提交变更和拟用说明，不暂存、不提交、不推送。
-- 提交时请让说明保持简短明确，例如 `更新首页文案`、`调整主题配色`、`更新图标`。
-- GitHub CLI 登录保存在 Windows 凭据存储中，不写入仓库；`gh auth status` 可确认状态。若登录失效，重新执行 `gh auth login --hostname github.com --git-protocol https --web`，必要时再执行 `gh auth setup-git`。
-- 在新电脑上从零开始：先安装 Git for Windows 与 GitHub CLI，`git clone` 后执行一次 `gh auth login --hostname github.com --git-protocol https --web` 与 `gh auth setup-git`，即可使用同一脚本。
-- 如果推送或 rebase 因冲突中止，请先按 Git 提示解决冲突并完成提交，再重新运行脚本；脚本不会强制推送或覆盖远端历史。
 
 ## 主题与主题变量
 
