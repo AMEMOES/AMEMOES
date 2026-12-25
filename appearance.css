@@ -474,7 +474,6 @@ body,
   align-items: center;
   justify-content: space-between;
   gap: 0.3rem;
-  width: 5.1rem;
   padding: 0.36rem 0.55rem 0.36rem 0.72rem;
   border: 1px solid var(--line);
   border-radius: 0.72rem;
@@ -491,6 +490,19 @@ body,
     border-color 0.2s ease,
     background-color 0.2s ease,
     box-shadow 0.2s ease;
+}
+
+.theme-picker__label {
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.theme-picker__value {
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 .theme-picker__trigger:hover,
@@ -690,6 +702,21 @@ body,
 }
 
 @media (max-width: 350px) {
+  .theme-picker__trigger {
+    gap: 0.18rem;
+    padding: 0.32rem 0.32rem 0.32rem 0.4rem;
+    font-size: 0.74rem;
+  }
+
+  .theme-picker__label {
+    font-size: 0.63rem;
+  }
+
+  .theme-picker__chevron {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
   .appearance-mode-switch {
     width: 3.65rem;
     height: 2.12rem;
