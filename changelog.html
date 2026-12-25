@@ -1205,7 +1205,7 @@
             <li><span class="change-tag">发布合并</span><p>确定 <strong>v1.0.13</strong> 为正式版，将 <code>v1.0.1</code>–<code>v1.0.13</code> 共 13 次正式版累计更新合并为一个发布提交并同步 <code>v1.0.13</code> 标签。</p></li>
             <li><span class="change-tag">日志归档</span><p>发布新正式版后，当前「正式版本」区只显示本次正式版的更新；以前发布过的正式版日志会与测试版本一起合并到下方「版本归档」中，不再单列卡片。<code>v1.0.0</code>–<code>v1.0.12</code> 已合并归档，逐条历史原文保留在 Git 历史中。</p></li>
             <li><span class="change-tag">文案</span><p>首屏域名入口说明改为「本站已启用这些域名，均可访问本站。」，明确这些均为本站可用域名；同步校正首屏样式与 HTML 注释中的布局描述。</p></li>
-            <li><span class="change-tag">外观</span><p>主题配色改为带可见「主题配色：」标签的纯文字下拉选择，按钮显示当前配色名与箭头；下拉放在页脚历史记录入口左侧（版本历史页为返回首页入口），与入口同组靠右并垂直居中对齐。菜单纵向列出霜地 / 霞绯 / 梨花白，当前项高亮、霜地为默认，白色圆角面板向上展开，选择后收起，并支持方向键、Esc 与点击外部关闭。版权与配色来源说明各占一行并统一左对齐。移除三枚色球，右下角保留浅色 / 深色切换开关；保留即时预览、偏好持久化、跨标签页同步、系统初始值、键盘焦点与减弱动效。</p></li>
+            <li><span class="change-tag">外观</span><p>主题配色改为带可见「主题配色：」标签的纯文字下拉选择，按钮显示当前配色名与箭头，标签与当前值同字号、同字重并垂直居中；下拉放在页脚历史记录入口左侧（版本历史页为返回首页入口），与入口同组靠右并垂直居中对齐。浅色 / 深色切换开关移出右下角悬浮区，放到主题配色下拉左侧，并缩小至与下拉按钮等高、垂直居中对齐。菜单纵向列出霜地 / 霞绯 / 梨花白，当前项高亮、霜地为默认，白色圆角面板向上展开，选择后收起，并支持方向键、Esc 与点击外部关闭。版权与配色来源说明各占一行并统一左对齐。移除三枚色球；保留即时预览、偏好持久化、跨标签页同步、系统初始值、键盘焦点与减弱动效。</p></li>
             <li><span class="change-tag">配色说明</span><p>在三页页脚「主题配色源自 中国色」后补充实际采用的霜地 <code>#E2F0CB</code>、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code>，色名与色值保持成组不换行。</p></li>
             <li><span class="change-tag">验证</span><p>完成 121 个宽度无溢出与版式回归、三套主题浅深模式的切换与持久化、减弱动效、键盘焦点、六种主题组合的对比度审计，以及 GitHub Pages 线上三页与静态资源检查；首页更新寄语日期保持 2026-12-24。</p></li>
           </ul>
@@ -1346,6 +1346,20 @@
         <p class="site-footer__credit">主题配色源自 <a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer" title="中国色 · 传统颜色（zhongguose.com）"><cite>中国色</cite><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>：<span class="site-footer__theme-color">霜地 <code>#E2F0CB</code></span>、<span class="site-footer__theme-color">霞绯 <code>#FF6B6B</code></span>、<span class="site-footer__theme-color">梨花白 <code>#F8F5F0</code></span>。</p>
       </div>
         <div class="site-footer__actions">
+          <!-- 深浅切换按钮位于主题配色下拉左侧，二者与历史记录入口成组右对齐。 -->
+          <div class="appearance-dock" data-appearance-dock hidden>
+            <button type="button" class="appearance-mode-switch" data-appearance-toggle role="switch" aria-checked="false" aria-label="深色模式">
+              <span class="appearance-mode-switch__thumb" aria-hidden="true">
+                <svg class="appearance-mode-switch__icon appearance-mode-switch__sun" viewBox="0 0 24 24" fill="none" focusable="false">
+                  <circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 2.9v2.1M12 19v2.1M2.9 12H5M19 12h2.1M5.56 5.56l1.49 1.49M16.95 16.95l1.49 1.49M18.44 5.56l-1.49 1.49M7.05 16.95l-1.49 1.49" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <svg class="appearance-mode-switch__icon appearance-mode-switch__moon" viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M20.05 15.03a8.6 8.6 0 0 1-11.08-11.08.8.8 0 0 0-1.02-1 10.15 10.15 0 1 0 13.1 13.1.8.8 0 0 0-1-1.02Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </div>
           <div class="theme-picker" data-theme-picker hidden>
             <button type="button" class="theme-picker__trigger" data-theme-picker-toggle aria-expanded="false" aria-controls="theme-picker-menu" aria-label="主题配色：霜地">
               <span class="theme-picker__label">主题配色：</span>
@@ -1377,19 +1391,5 @@
     </footer>
   </div>
 
-  <!-- 右下角浅色 / 深色切换开关：主题配色下拉位于页脚入口左侧，均等脚本就绪后显示。 -->
-  <div class="appearance-dock" data-appearance-dock hidden>
-    <button type="button" class="appearance-mode-switch" data-appearance-toggle role="switch" aria-checked="false" aria-label="深色模式">
-      <span class="appearance-mode-switch__thumb" aria-hidden="true">
-        <svg class="appearance-mode-switch__icon appearance-mode-switch__sun" viewBox="0 0 24 24" fill="none" focusable="false">
-          <circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M12 2.9v2.1M12 19v2.1M2.9 12H5M19 12h2.1M5.56 5.56l1.49 1.49M16.95 16.95l1.49 1.49M18.44 5.56l-1.49 1.49M7.05 16.95l-1.49 1.49" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <svg class="appearance-mode-switch__icon appearance-mode-switch__moon" viewBox="0 0 24 24" fill="none" focusable="false">
-          <path d="M20.05 15.03a8.6 8.6 0 0 1-11.08-11.08.8.8 0 0 0-1.02-1 10.15 10.15 0 1 0 13.1 13.1.8.8 0 0 0-1-1.02Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        </svg>
-      </span>
-    </button>
-  </div>
 </body>
 </html>

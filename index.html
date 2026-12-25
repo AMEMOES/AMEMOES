@@ -1596,6 +1596,20 @@
         <p class="site-footer__credit">主题配色源自 <a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer" title="中国色 · 传统颜色（zhongguose.com）"><cite>中国色</cite><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5.5 14.5l9-9M7 5.5h7.5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>：<span class="site-footer__theme-color">霜地 <code>#E2F0CB</code></span>、<span class="site-footer__theme-color">霞绯 <code>#FF6B6B</code></span>、<span class="site-footer__theme-color">梨花白 <code>#F8F5F0</code></span>。</p>
       </div>
         <div class="site-footer__actions">
+          <!-- 深浅切换按钮位于主题配色下拉左侧，二者与历史记录入口成组右对齐。 -->
+          <div class="appearance-dock" data-appearance-dock hidden>
+            <button type="button" class="appearance-mode-switch" data-appearance-toggle role="switch" aria-checked="false" aria-label="深色模式">
+              <span class="appearance-mode-switch__thumb" aria-hidden="true">
+                <svg class="appearance-mode-switch__icon appearance-mode-switch__sun" viewBox="0 0 24 24" fill="none" focusable="false">
+                  <circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 2.9v2.1M12 19v2.1M2.9 12H5M19 12h2.1M5.56 5.56l1.49 1.49M16.95 16.95l1.49 1.49M18.44 5.56l-1.49 1.49M7.05 16.95l-1.49 1.49" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <svg class="appearance-mode-switch__icon appearance-mode-switch__moon" viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M20.05 15.03a8.6 8.6 0 0 1-11.08-11.08.8.8 0 0 0-1.02-1 10.15 10.15 0 1 0 13.1 13.1.8.8 0 0 0-1-1.02Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </div>
           <div class="theme-picker" data-theme-picker hidden>
             <button type="button" class="theme-picker__trigger" data-theme-picker-toggle aria-expanded="false" aria-controls="theme-picker-menu" aria-label="主题配色：霜地">
               <span class="theme-picker__label">主题配色：</span>
@@ -1630,19 +1644,5 @@
     </footer>
   </div>
 
-  <!-- 右下角浅色 / 深色切换开关：主题配色下拉位于页脚历史记录入口左侧，均等脚本就绪后显示。 -->
-  <div class="appearance-dock" data-appearance-dock hidden>
-    <button type="button" class="appearance-mode-switch" data-appearance-toggle role="switch" aria-checked="false" aria-label="深色模式">
-      <span class="appearance-mode-switch__thumb" aria-hidden="true">
-        <svg class="appearance-mode-switch__icon appearance-mode-switch__sun" viewBox="0 0 24 24" fill="none" focusable="false">
-          <circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M12 2.9v2.1M12 19v2.1M2.9 12H5M19 12h2.1M5.56 5.56l1.49 1.49M16.95 16.95l1.49 1.49M18.44 5.56l-1.49 1.49M7.05 16.95l-1.49 1.49" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <svg class="appearance-mode-switch__icon appearance-mode-switch__moon" viewBox="0 0 24 24" fill="none" focusable="false">
-          <path d="M20.05 15.03a8.6 8.6 0 0 1-11.08-11.08.8.8 0 0 0-1.02-1 10.15 10.15 0 1 0 13.1 13.1.8.8 0 0 0-1-1.02Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        </svg>
-      </span>
-    </button>
-  </div>
 </body>
 </html>
