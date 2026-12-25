@@ -4,7 +4,7 @@
  * 功能：
  *   1. 在首屏绘制前应用三套主题配色（霜地默认、霞绯、梨花白）与
  *      初始跟随系统 / 手动浅色或深色的外观，避免闪烁。
- *   2. 右下角常驻三枚圆形配色色球与浅色 / 深色切换开关，支持键盘与读屏操作。
+ *   2. 页脚历史入口左侧的主题配色下拉选择与右下角浅色 / 深色切换开关，支持键盘与读屏操作。
  *   3. 把选择保存到 localStorage，首页、友链页与版本记录页共享同一偏好。
  *   4. 切换时优先使用 View Transitions 做整页交叉淡入淡出，渐变光晕仍由 CSS 缓慢流动。
  * 说明：只使用原生 DOM API，无第三方依赖。
@@ -104,21 +104,47 @@
     const dock = document.querySelector('[data-appearance-dock]');
     if (!dock) return;
 
-    const toggle = dock.querySelector('[data-appearance-toggle]');
-    const paletteInputs = Array.from(dock.querySelectorAll('input[name="theme-palette"]'));
-    if (!toggle || paletteInputs.length === 0) return;
+    const modeToggle = dock.querySelector('[data-appearance-toggle]');
+    const picker = document.querySelector('[data-theme-picker]');
+    if (!modeToggle || !picker) return;
+    const pickerToggle = picker.querySelector('[data-theme-picker-toggle]');
+    const pickerMenu = picker.querySelector('[data-theme-picker-menu]');
+    const pickerValue = picker.querySelector('[data-theme-picker-value]');
+    const paletteInputs = Array.from(picker.querySelectorAll('input[name="theme-palette"]'));
+    if (!pickerToggle || !pickerMenu || !pickerValue || paletteInputs.length === 0) return;
+
+    let pickerOpen = false;
+
+    function setPickerOpen(open, options = {}) {
+      pickerOpen = Boolean(open);
+      pickerMenu.hidden = !pickerOpen;
+      pickerToggle.setAttribute('aria-expanded', String(pickerOpen));
+
+      if (pickerOpen && options.focusOption) {
+        const selected = paletteInputs.find((input) => input.checked) || paletteInputs[0];
+        window.requestAnimationFrame(() => {
+          if (pickerOpen) selected.focus({ preventScroll: true });
+        });
+      } else if (!pickerOpen && options.returnFocus) {
+        pickerToggle.focus({ preventScroll: true });
+      }
+    }
 
     function syncControls() {
       paletteInputs.forEach((input) => {
         input.checked = input.value === state.palette;
       });
 
+      const paletteName = PALETTES[state.palette].name;
+      pickerValue.textContent = paletteName;
+      pickerToggle.setAttribute('aria-label', `主题配色：${paletteName}`);
+
       const isDark = resolveMode(state.appearance) === 'dark';
       const currentLabel = isDark ? '深色' : '浅色';
       const nextLabel = isDark ? '浅色' : '深色';
       const systemNote = state.appearance === 'system' ? '（跟随系统）' : '';
-      toggle.setAttribute('aria-checked', String(isDark));
-      toggle.title = `当前：${currentLabel}${systemNote} · 点击切换为${nextLabel}`;
+      modeToggle.setAttribute('aria-checked', String(isDark));
+      modeToggle.title = `当前：${currentLabel}${systemNote} · 点击切换为${nextLabel}`;
     }
 
     function refresh(persist) {
@@ -152,20 +178,58 @@
     }
 
     // 切换开关只在浅色与深色之间切换；首次加载仍可跟随系统，手动切换后保存明确模式。
-    toggle.addEventListener('click', () => {
+    modeToggle.addEventListener('click', () => {
       const nextAppearance = resolveMode(state.appearance) === 'dark' ? 'light' : 'dark';
       state = { ...state, appearance: nextAppearance };
       refreshWithTransition(true);
     });
 
-    // 主题配色沿用原生单选框：点击、方向键、读屏操作与跨页保存保持一致。
-    dock.addEventListener('change', (event) => {
+    // 主题下拉：以原生单选框保存状态，保留方向键与读屏语义。
+    pickerToggle.addEventListener('click', () => {
+      setPickerOpen(!pickerOpen, { focusOption: !pickerOpen });
+    });
+
+    pickerToggle.addEventListener('keydown', (event) => {
+      if (!pickerOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+        event.preventDefault();
+        setPickerOpen(true, { focusOption: true });
+      }
+    });
+
+    picker.addEventListener('change', (event) => {
       const input = event.target;
       if (!(input instanceof HTMLInputElement)) return;
       if (input.name !== 'theme-palette' || !owns(PALETTES, input.value)) return;
       if (state.palette === input.value) return;
       state = { ...state, palette: input.value };
+      if (pickerOpen) setPickerOpen(false, { returnFocus: true });
       refreshWithTransition(true);
+    });
+
+    // 选中已检查的同一项时不会触发 change，点击菜单项后也统一收起。
+    pickerMenu.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element) || !event.target.closest('.theme-option')) return;
+      window.setTimeout(() => {
+        if (pickerOpen) setPickerOpen(false, { returnFocus: true });
+      }, 0);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !pickerOpen) return;
+      event.preventDefault();
+      setPickerOpen(false, { returnFocus: true });
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (pickerOpen && event.target instanceof Node && !picker.contains(event.target)) {
+        setPickerOpen(false);
+      }
+    });
+
+    document.addEventListener('focusin', (event) => {
+      if (pickerOpen && event.target instanceof Node && !picker.contains(event.target)) {
+        setPickerOpen(false);
+      }
     });
 
     // 尚未手动切换时跟随系统；一旦选择浅色或深色，系统变化不再覆盖用户选择。
@@ -186,8 +250,9 @@
       }
     });
 
-    // 先同步选中状态，再显示由脚本控制的三枚配色色球与浅深切换开关。
+    // 先同步选中状态，再显示由脚本控制的主题下拉与浅深切换开关。
     refresh(false);
+    picker.hidden = false;
     dock.hidden = false;
   }
 
