@@ -129,7 +129,7 @@ footer.site-footer
 
 - `.theme-picker` 在 `.site-footer__actions` 中，位于开关右侧、历史记录入口左侧；`position:relative`、`z-index:20`。`.theme-picker[hidden]` 必须在脚本就绪前隐藏。
 - 触发按钮 `.theme-picker__trigger`：inline-flex，居中排列，gap `0.3rem`，padding `0.36rem 0.55rem 0.36rem 0.72rem`，1px `--line` 边框、`0.72rem` 圆角、`--surface` 背景、轻阴影 `0 3px 10px var(--line)`，字号 `0.8rem`、字重 700、行高 1.25；高度由内容决定约 29.5px，与深浅开关匹配。
-- **按钮内必须显示可见文本说明**：`<span class="theme-picker__label">主题配色：</span>` + `<span data-theme-picker-value>霜地</span>` + 向下箭头 SVG。标签与当前值**同为 `0.8rem`、700、继承行高**（不要一小一大、不同字重）；标签颜色 `--ink-soft`、当前值 `--ink`。`align-items:center`，标签/当前值/箭头中心线一致。箭头 `.95rem`、`--ink-faint`，展开时旋转 180°。
+- **按钮内必须显示可见文本说明**：`<span class="theme-picker__label">主题配色：</span>` + `<span data-theme-picker-value>霜地</span>` + 向下箭头 SVG。标签与当前值**同为 `0.8rem`、700、继承行高**（不要一小一大、不同字重）；标签颜色 `--ink-soft`、当前值 `--ink`。`align-items:center`，标签/当前值/箭头中心线一致。箭头 `.95rem`、`--ink-faint`，展开时旋转 180°。**`.theme-picker__value` 必须固定占 `inline-size:3.05em`**：当前配色名有 2 字（霜地 / 霞绯）与 3 字（梨花白），固定槽位略宽于最长名称，切换时按钮、操作组、首页右侧列与更新信息宽度必须完全一致，不能只用 `min-width:3em`（字形的亚像素宽度仍会差约 0.02px）或让文字自然撑宽。
 - 触发按钮 `aria-expanded="false"`、`aria-controls="theme-picker-menu"`、`aria-label="主题配色：当前名"`；`aria-label` 和值文本由 JS 随状态同步。按钮文本必须随当前配色变为 霜地 / 霞绯 / 梨花白。
 - 菜单 `.theme-picker__menu#theme-picker-menu`：绝对定位，`right:0; bottom:calc(100% + 0.45rem)`，**向上展开**；白色表面 `--surface`，宽 `7.2rem`，内边距 `0.35rem`，gap `0.12rem`，圆角 `0.95rem`，边框 `--line`，主题阴影；`z-index:1`（相对 `.theme-picker`），从右下角出现的 0.16s 细微进入动画。
 - 菜单固定三项、纵向排列，纯文字：霜地 / 霞绯 / 梨花白。每项 `label.theme-option` 内嵌原生 `input[type=radio][name="theme-palette"]`，可见文字为名称；当前项 `:has(input:checked)` 以 `--accent-soft` 背景 + `--accent-strong` 文字加粗表示。**不要把当前项的「默认」、色值或色球放回下拉内**；颜色解释统一由页脚来源行承担。
@@ -248,3 +248,4 @@ footer.site-footer
 | 2026-12-25 | 在三页左侧页脚信息列末尾追加第四行纯文字「友情链接：BBiMax」入口：「友情链接」链至 links.html，「BBiMax」开新窗链至其官网；共享 `.site-footer__links a` 样式，新增入口后左列约96.7px、与右侧列约99.5px 近乎齐平；同步结构、尺寸与检查说明。 |
 | 2026-12-25 | 移除首页底部独立的「友情链接」大卡片（含 `.friend-links` 全部首页内联样式、`≤860` 单列规则与对应 reduced-motion 残留）；保留三页左侧页脚「友情链接：BBiMax」文字入口与独立 `links.html` 友链页，并同步 README/日志。 |
 | 2026-12-25 | 将首页资料入口与群组入口合并为同一张 `.card.resource-panel`：上半 `.resource-grid`、下半 `.community-section`，移除独立 `.card.community-card` 与全部旧选择器；用暖色分隔线分区，外卡改为 surface→warm 渐变；更新结构、断点、实测高度与检查说明。 |
+| 2026-12-25 | 修复切换梨花白时页脚右侧被撑宽：`.theme-picker__value` 由自然宽度改为固定 `inline-size:3.05em`（略宽于三字配色名），三页三种配色的按钮/操作组/首页右侧列与更新信息宽度在 7 档宽度下完全一致，回归 121 宽度并同步 README/日志。 |
