@@ -95,15 +95,15 @@ footer.site-footer
 
 **排版规则**
 
-- `.site-footer`：flex，允许换行，`justify-content:space-between`，`align-items:flex-end`，行/列 gap 约 `0.5–0.65rem / 1.5rem`；左右少量内边距。首页比另两页略紧凑。
+- `.site-footer`：flex，允许换行，`justify-content:space-between`，行/列 gap 约 `0.5–0.65rem / 1.5rem`；左右少量内边距。**首页用 `align-items:flex-start`，让左侧版权列与右侧更新信息顶端对齐；友链页 / 版本历史页保持 `align-items:flex-end`。** 首页比另两页略紧凑。
 - `.site-footer__info`：grid 单列、`justify-items:start`、gap `0.12rem`、`text-align:left`。**ICP、版权、配色来源各占一行并左对齐**，不要合并到一行或居中。版权与来源是两个独立 `<p>`。
 - `.site-footer__credit`：`0.78rem`、行高 1.7；三个 `<span class="site-footer__theme-color">` 内为「色名 + <code>#HEX</code>」，各自 `white-space:nowrap`（色名与色值不可拆行），容器 `text-wrap:pretty`。当前文案：
   `主题配色源自 中国色：霜地 #E2F0CB、霞绯 #FF6B6B、梨花白 #F8F5F0。`
   `中国色` 链接仍开新窗并带 `noopener noreferrer`。
 - `.site-footer__actions`：flex，**允许换行**（`flex-wrap:wrap`）、`align-items:center`、`justify-content:flex-end`、gap `0.45rem 0.75rem`、`margin-left:auto`。顺序固定为**浅深开关 → 主题配色下拉 → 历史记录/返回首页入口**；三者同组右对齐、垂直居中。
-- **首页右侧列 `.site-footer__side`**：`display:flex; flex-direction:column; align-items:stretch; gap:0.5rem; max-width:100%; margin-left:auto`。上方是 `.update-note`、下方是 `.site-footer__actions`；两者同宽、右边缘对齐，**更新信息必须在主题控件正上方**。`index.html` 用 `.site-footer__side > .site-footer__actions { margin-left:0; }` 抵消共享样式里用于另两页的 `margin-left:auto`。
-- **更新信息 `.update-note`**：原在 `.notes-card` 右侧，现为首页页脚右侧列顶部。为适配页脚缩小为 `font-size:0.82rem`、行高1.65、padding `0.62rem 0.82rem 0.68rem`、圆角0.85rem；保留 1.4rem × 2px 金色小横线、暖底、粗体日期与寄语。日期和寄语各占一行；宽度跟随右侧列（1440px 实测与操作组同为 372.7px，间距8px），不要再放回右侧大留白的两栏提示卡。
-- 1440px：左侧信息列与右侧更新信息列同一行、底部对齐；右侧列内部自上而下为更新信息、外观操作组（三个控件同行）。
+- **首页右侧列 `.site-footer__side`**：`display:flex; flex-direction:column; align-items:stretch; gap:0.4rem; max-width:100%; margin-left:auto`。上方是 `.update-note`、下方是 `.site-footer__actions`；两者同宽、右边缘对齐，**更新信息必须在主题控件正上方**。`index.html` 用 `.site-footer__side > .site-footer__actions { margin-left:0; }` 抵消共享样式里用于另两页的 `margin-left:auto`。
+- **更新信息 `.update-note`**：原在 `.notes-card` 右侧，现为首页页脚右侧列顶部。为适配页脚收紧为 `font-size:0.8rem`、行高1.55、padding `0.5rem 0.72rem 0.52rem`、圆角0.78rem；保留 1.2rem × 2px 金色小横线、暖底、粗体日期与寄语。日期和寄语各占一行；宽度跟随右侧列（1440px 实测与操作组同为 372.7px，间距6.4px，信息块高约63.5px、右侧列高约99.5px、页脚高约109.1px），不要再放大回原来的宽高二栏提示卡。
+- 1440px：左侧信息列与右侧更新信息列同一行并**顶部对齐**（实测同为 footer 顶 +8.8px）；右侧列内部自上而下为更新信息、外观操作组（三个控件同行）。左列较短，底部留白属于正常顶对齐效果，不要再用底部对齐把它压下去。
 - 768px：右侧整列换到左列信息下方并保持靠右；列内仍是更新信息在上、三个控件在下（同行），更新信息宽度与操作组一致。
 - `≤620px`：`.site-footer` 改纵向单列、左对齐、左右内边距归零；`.site-footer > .site-footer__side` `align-self:flex-end`（友链页/版本历史页没有该层，直接对 `.site-footer__actions` 应用）。首页更新信息仍位于操作组上方、占满右侧列宽；空间不足时操作组内部再 `flex-wrap`：当前在 390px 与 320px 下，开关 + 主题配色下拉在第一行，历史记录/返回首页入口换到下一行，**各行仍右对齐**。这是预期行为。
 - 旧版悬浮定位、页面底部占位均已移除；不要再恢复。
@@ -158,7 +158,7 @@ footer.site-footer
 - **资料入口**：`.resource-grid` 两等栏、中间 1px 竖分隔线（`::before` 50%，不占额外列）；左右组分别是「搬运内容索引」「其他功能站点」，各一条 resource-link 整块可点。`≤760px` 改单列，隐藏竖线，第二组改顶部横线。
 - **群组卡**：`.community-card` 左说明（`minmax(15rem,.85fr)`）右频道列表（`minmax(0,1.15fr)`），`--warm` 暖底；频道列表两列，每项为图标+文字+箭头。`≤860px` 整个卡片单列，`≤520px` 频道列表单列。
 - **提示卡**：`.notes-card` 现为单列整宽卡片（`display:block`），内部 `.notes-card__tips` 仍是两条「图标+文本」的 grid；`aria-label="站点提示与联系方式"`。**不要再把 update-note 放回这里**，原两栏栅格及 `≤840px` 单列规则已移除。
-- **更新信息**：`.update-note` 在首页页脚 `.site-footer__side` 的顶部、主题操作组正上方，与操作组等宽并靠右；日期保持 `<time datetime="2026-12-24">`。移动时只改位置，不改日期/寄语；「马到成功！」保留 inner `span.nowrap`，日期 `time` 保留 `white-space:nowrap`。1440px 实测更新信息高约73.2px、操作组约29.6px、间距8px，右侧列总高约110.8px。
+- **更新信息**：`.update-note` 在首页页脚 `.site-footer__side` 的顶部、主题操作组正上方，与操作组等宽并靠右；日期保持 `<time datetime="2026-12-24">`。移动时只改位置，不改日期/寄语；「马到成功！」保留 inner `span.nowrap`，日期 `time` 保留 `white-space:nowrap`。1440px 实测：更新信息高约63.5px、操作组约29.6px、间距6.4px，右侧列总高约99.5px；页脚左列与右列顶端相同。
 - **首页友情链接**：`.friend-links` 左 `.85fr`、右 `1.15fr`，`≤860px` 单列；右为共享 `.friend-link`（首页在 `min-width:481px` 时略有紧凑尺寸）；文案保留「查看友链页」入口。
 - **首页专属断点**：`≤860` 社群/友链单列并把域名列表靠左；`≤760` 资料单列；`≤680` 首屏改四行（见下）；`≤520` 频道单列、resource-link与提示略缩；`≤400` page-shell/卡片内边距/h2/domain字号收紧；`≤360` hero说明0.92rem；`≤350` hero padding-inline1.1rem、说明0.85rem、域名按钮更紧。
 - **首页首屏≤680px顺序**：`.hero__content{display:contents}` 后成为四行：①问候语+右侧小头像（5.2rem），②主标题跨满，③说明，④域名导航（`flex-direction:column`，域名列表靠左并可换行）。不要恢复为左右双栏。
@@ -243,3 +243,4 @@ footer.site-footer
 | --- | --- |
 | 2026-12-25 | 首次建立本基线：记录三页结构、共享组件、完整响应式规则与页脚主题控件约束；界面基线为 `e865b25`（v1.0.13）。 |
 | 2026-12-25 | 将首页更新日期与寄语从 `.notes-card` 右侧移到页脚 `.site-footer__side` 顶部、主题操作组正上方；更新信息收紧并与操作组等宽右对齐，提示卡改整宽单列；同步布局基线。 |
+| 2026-12-25 | 进一步收紧页脚更新信息（0.8rem、1.55 行高、小内边距/圆角/横线、右侧列 gap 6.4px），并把首页页脚改为顶部对齐，使左列与上方卡片间距和右列顶部一致；更新实测数值与检查说明。 |
