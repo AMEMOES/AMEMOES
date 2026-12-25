@@ -1589,92 +1589,39 @@
     </footer>
   </div>
 
-  <!-- 右下角主题与外观悬浮窗：三套主题配色 + 跟随系统 / 浅色 / 深色；脚本就绪前保持隐藏。 -->
+  <!-- 右下角主题配色小窗口与浅色 / 深色切换开关：脚本就绪前保持隐藏。 -->
   <div class="appearance-dock" data-appearance-dock hidden>
-    <section class="appearance-panel" id="appearance-panel" data-appearance-panel role="dialog" aria-modal="false" aria-labelledby="appearance-panel-title" aria-describedby="appearance-panel-lead" hidden>
-      <div class="appearance-panel__head">
-        <div>
-          <p class="appearance-panel__eyebrow">COLOR &amp; APPEARANCE</p>
-          <h2 class="appearance-panel__title" id="appearance-panel-title">主题与外观</h2>
-        </div>
-        <button type="button" class="appearance-panel__close" data-appearance-close aria-label="关闭主题与外观设置">
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-            <path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </button>
+    <section class="theme-window" aria-labelledby="theme-window-title">
+      <h2 class="theme-window__title" id="theme-window-title">主题配色</h2>
+      <div class="theme-choices" role="radiogroup" aria-labelledby="theme-window-title">
+        <label class="theme-choice" title="霜地 #E2F0CB（默认）" style="--swatch-gradient: linear-gradient(135deg, #e2f0cb 0%, #9fd3b3 48%, #286c4d 100%);">
+          <input type="radio" name="theme-palette" value="shuangdi">
+          <span class="theme-choice__swatch" aria-hidden="true"></span>
+          <span class="theme-choice__text"><span class="theme-choice__name">霜地</span><span class="theme-choice__default">默认</span></span>
+        </label>
+        <label class="theme-choice" title="霞绯 #FF6B6B" style="--swatch-gradient: linear-gradient(135deg, #ff6b6b 0%, #ff8d7a 50%, #ffd0a4 100%);">
+          <input type="radio" name="theme-palette" value="xiafei">
+          <span class="theme-choice__swatch" aria-hidden="true"></span>
+          <span class="theme-choice__text"><span class="theme-choice__name">霞绯</span></span>
+        </label>
+        <label class="theme-choice" title="梨花白 #F8F5F0" style="--swatch-gradient: linear-gradient(135deg, #f8f5f0 0%, #e9dce6 50%, #bba4c5 100%);">
+          <input type="radio" name="theme-palette" value="lihua">
+          <span class="theme-choice__swatch" aria-hidden="true"></span>
+          <span class="theme-choice__text"><span class="theme-choice__name">梨花白</span></span>
+        </label>
       </div>
-
-      <p class="appearance-panel__lead" id="appearance-panel-lead">选择主题配色与页面外观，设置会自动保存。</p>
-
-      <fieldset class="appearance-group">
-        <legend class="appearance-group__legend">主题配色</legend>
-        <div class="appearance-swatches">
-          <label class="appearance-swatch" title="霜地 #E2F0CB（默认）" style="--swatch-gradient: linear-gradient(135deg, #e2f0cb 0%, #9fd3b3 48%, #286c4d 100%);">
-            <input type="radio" name="theme-palette" value="shuangdi">
-            <span class="appearance-swatch__chip" aria-hidden="true"></span>
-            <span class="appearance-swatch__label"><span>霜地</span><span class="appearance-swatch__default">默认</span></span>
-          </label>
-          <label class="appearance-swatch" title="霞绯 #FF6B6B" style="--swatch-gradient: linear-gradient(135deg, #ff6b6b 0%, #ff8d7a 50%, #ffd0a4 100%);">
-            <input type="radio" name="theme-palette" value="xiafei">
-            <span class="appearance-swatch__chip" aria-hidden="true"></span>
-            <span class="appearance-swatch__label"><span>霞绯</span></span>
-          </label>
-          <label class="appearance-swatch" title="梨花白 #F8F5F0" style="--swatch-gradient: linear-gradient(135deg, #f8f5f0 0%, #e9dce6 50%, #bba4c5 100%);">
-            <input type="radio" name="theme-palette" value="lihua">
-            <span class="appearance-swatch__chip" aria-hidden="true"></span>
-            <span class="appearance-swatch__label"><span>梨花白</span></span>
-          </label>
-        </div>
-      </fieldset>
-
-      <fieldset class="appearance-group">
-        <legend class="appearance-group__legend">外观模式</legend>
-        <div class="appearance-modes">
-          <label class="appearance-mode">
-            <input type="radio" name="appearance-mode" value="system">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <rect x="3.25" y="4.25" width="17.5" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/>
-              <path d="M8.25 20h7.5M12 16.25V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-            </svg>
-            <span>跟随系统</span>
-          </label>
-          <label class="appearance-mode">
-            <input type="radio" name="appearance-mode" value="light">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.7"/>
-              <path d="M12 2.7v2.15M12 19.15v2.15M2.7 12h2.15M19.15 12h2.15M5.42 5.42l1.52 1.52M17.06 17.06l1.52 1.52M18.58 5.42l-1.52 1.52M6.94 17.06l-1.52 1.52" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-            </svg>
-            <span>浅色</span>
-          </label>
-          <label class="appearance-mode">
-            <input type="radio" name="appearance-mode" value="dark">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="M20.05 15.03a8.6 8.6 0 0 1-11.08-11.08.8.8 0 0 0-1.02-1 10.15 10.15 0 1 0 13.1 13.1.8.8 0 0 0-1-1.02Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-            </svg>
-            <span>深色</span>
-          </label>
-        </div>
-      </fieldset>
-
-      <p class="appearance-panel__status" data-appearance-status aria-live="polite">当前：霜地（默认） · 跟随系统（浅色）</p>
-      <p class="appearance-panel__credit">主题配色源自 <a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer"><cite>中国色</cite> · zhongguose.com</a></p>
     </section>
 
-    <button type="button" class="appearance-fab" data-appearance-toggle aria-controls="appearance-panel" aria-expanded="false" aria-label="打开主题与外观设置">
-      <svg class="appearance-fab__palette" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="appearance-palette-fill" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
-            <stop offset="0" class="appearance-fab__palette-start"/>
-            <stop offset="1" class="appearance-fab__palette-end"/>
-          </linearGradient>
-        </defs>
-        <path class="appearance-fab__palette-body" d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.31-.36-.5-.81-.5-1.3 0-1.06.86-1.92 1.92-1.92h2.72c2.76 0 5-2.24 5-5C23 6.24 17.73 2 12 2Z"/>
-        <circle class="appearance-fab__paint appearance-fab__paint--accent" cx="6.7" cy="11.3" r="1.55"/>
-        <circle class="appearance-fab__paint appearance-fab__paint--gold" cx="8.9" cy="7.55" r="1.35"/>
-        <circle class="appearance-fab__paint appearance-fab__paint--halo" cx="12.3" cy="6.1" r="1.5"/>
-        <circle class="appearance-fab__paint appearance-fab__paint--warm" cx="15.8" cy="7.05" r="1.35"/>
-        <circle class="appearance-fab__paint appearance-fab__paint--cream" cx="17.5" cy="10.15" r="1.35"/>
-      </svg>
+    <button type="button" class="appearance-mode-switch" data-appearance-toggle role="switch" aria-checked="false" aria-label="深色模式">
+      <span class="appearance-mode-switch__thumb" aria-hidden="true">
+        <svg class="appearance-mode-switch__icon appearance-mode-switch__sun" viewBox="0 0 24 24" fill="none" focusable="false">
+          <circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 2.9v2.1M12 19v2.1M2.9 12H5M19 12h2.1M5.56 5.56l1.49 1.49M16.95 16.95l1.49 1.49M18.44 5.56l-1.49 1.49M7.05 16.95l-1.49 1.49" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <svg class="appearance-mode-switch__icon appearance-mode-switch__moon" viewBox="0 0 24 24" fill="none" focusable="false">
+          <path d="M20.05 15.03a8.6 8.6 0 0 1-11.08-11.08.8.8 0 0 0-1.02-1 10.15 10.15 0 1 0 13.1 13.1.8.8 0 0 0-1-1.02Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </span>
     </button>
   </div>
 </body>

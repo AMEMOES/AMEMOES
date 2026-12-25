@@ -3,9 +3,9 @@
  * ---------------------------------------------------------------------------
  * 功能：
  *   1. 在首屏绘制前应用三套主题配色（霜地默认、霞绯、梨花白）与
- *      「跟随系统 / 浅色 / 深色」外观，避免闪烁。
- *   2. 绑定右下角主题与外观悬浮窗，支持关闭、Esc、点击外部收起与键盘操作。
- *   3. 把选择保存到 localStorage，首页与版本记录页共享同一偏好。
+ *      初始跟随系统 / 手动浅色或深色的外观，避免闪烁。
+ *   2. 右下角常驻主题配色小窗口与浅色 / 深色切换开关，支持键盘与读屏操作。
+ *   3. 把选择保存到 localStorage，首页、友链页与版本记录页共享同一偏好。
  *   4. 切换时优先使用 View Transitions 做整页交叉淡入淡出，渐变光晕仍由 CSS 缓慢流动。
  * 说明：只使用原生 DOM API，无第三方依赖。
  */
@@ -104,41 +104,21 @@
     const dock = document.querySelector('[data-appearance-dock]');
     if (!dock) return;
 
-    const panel = dock.querySelector('[data-appearance-panel]');
     const toggle = dock.querySelector('[data-appearance-toggle]');
-    const closeButton = dock.querySelector('[data-appearance-close]');
-    const status = dock.querySelector('[data-appearance-status]');
     const paletteInputs = Array.from(dock.querySelectorAll('input[name="theme-palette"]'));
-    const appearanceInputs = Array.from(dock.querySelectorAll('input[name="appearance-mode"]'));
-
-    if (!panel || !toggle || !closeButton) return;
-
-    function describeCurrent() {
-      const palette = PALETTES[state.palette];
-      const paletteLabel = palette.isDefault ? `${palette.name}（默认）` : palette.name;
-      const appearance = APPEARANCES[state.appearance];
-      const effectiveMode = resolveMode(state.appearance) === 'dark' ? '深色' : '浅色';
-      const appearanceLabel = state.appearance === 'system' ? `${appearance.label}（${effectiveMode}）` : appearance.label;
-      return { paletteLabel, appearance: appearance.label, appearanceLabel };
-    }
+    if (!toggle || paletteInputs.length === 0) return;
 
     function syncControls() {
       paletteInputs.forEach((input) => {
         input.checked = input.value === state.palette;
       });
-      appearanceInputs.forEach((input) => {
-        input.checked = input.value === state.appearance;
-      });
 
-      const current = describeCurrent();
-      if (status) status.textContent = `当前：${current.paletteLabel} · ${current.appearanceLabel}`;
-      toggle.title = `主题设置：${current.paletteLabel} · ${current.appearanceLabel}`;
-      toggle.setAttribute(
-        'aria-label',
-        panel.hidden
-          ? `打开主题与外观设置，当前：${current.paletteLabel} · ${current.appearanceLabel}`
-          : '收起主题与外观设置'
-      );
+      const isDark = resolveMode(state.appearance) === 'dark';
+      const currentLabel = isDark ? '深色' : '浅色';
+      const nextLabel = isDark ? '浅色' : '深色';
+      const systemNote = state.appearance === 'system' ? '（跟随系统）' : '';
+      toggle.setAttribute('aria-checked', String(isDark));
+      toggle.title = `当前：${currentLabel}${systemNote} · 点击切换为${nextLabel}`;
     }
 
     function refresh(persist) {
@@ -171,60 +151,24 @@
       update();
     }
 
-    function setPanelOpen(open, restoreFocus) {
-      panel.hidden = !open;
-      toggle.setAttribute('aria-expanded', String(Boolean(open)));
-      syncControls();
-
-      if (open) {
-        // 把焦点交给当前选中的主题单选框，Tab 即可继续访问外观选项。
-        const selected = panel.querySelector('input[name="theme-palette"]:checked') || panel.querySelector('input[name="appearance-mode"]:checked') || closeButton;
-        window.requestAnimationFrame(() => {
-          if (!panel.hidden) selected.focus({ preventScroll: true });
-        });
-      } else if (restoreFocus) {
-        toggle.focus({ preventScroll: true });
-      }
-    }
-
+    // 切换开关只在浅色与深色之间切换；首次加载仍可跟随系统，手动切换后保存明确模式。
     toggle.addEventListener('click', () => {
-      setPanelOpen(panel.hidden, false);
+      const nextAppearance = resolveMode(state.appearance) === 'dark' ? 'light' : 'dark';
+      state = { ...state, appearance: nextAppearance };
+      refreshWithTransition(true);
     });
 
-    closeButton.addEventListener('click', () => {
-      setPanelOpen(false, true);
-    });
-
-    panel.addEventListener('change', (event) => {
+    // 主题配色沿用原生单选框：点击、方向键、读屏操作与跨页保存保持一致。
+    dock.addEventListener('change', (event) => {
       const input = event.target;
       if (!(input instanceof HTMLInputElement)) return;
-
-      if (input.name === 'theme-palette' && owns(PALETTES, input.value)) {
-        if (state.palette === input.value) return;
-        state = { ...state, palette: input.value };
-        refreshWithTransition(true);
-      } else if (input.name === 'appearance-mode' && owns(APPEARANCES, input.value)) {
-        if (state.appearance === input.value) return;
-        state = { ...state, appearance: input.value };
-        refreshWithTransition(true);
-      }
+      if (input.name !== 'theme-palette' || !owns(PALETTES, input.value)) return;
+      if (state.palette === input.value) return;
+      state = { ...state, palette: input.value };
+      refreshWithTransition(true);
     });
 
-    // Esc 收起并将焦点还给悬浮按钮；点击悬浮窗外部同样收起。
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !panel.hidden) {
-        event.preventDefault();
-        setPanelOpen(false, true);
-      }
-    });
-
-    document.addEventListener('click', (event) => {
-      if (!panel.hidden && !dock.contains(event.target)) {
-        setPanelOpen(false, false);
-      }
-    });
-
-    // 系统外观变化时，仅在“跟随系统”模式下实时刷新；手动浅 / 深色保持不变。
+    // 尚未手动切换时跟随系统；一旦选择浅色或深色，系统变化不再覆盖用户选择。
     function handleSystemChange() {
       if (state.appearance === 'system') refreshWithTransition(false);
     }
@@ -242,7 +186,7 @@
       }
     });
 
-    // 先同步选中状态，再显示由脚本控制的悬浮按钮。
+    // 先同步选中状态，再显示由脚本控制的主题小窗口与浅深切换开关。
     refresh(false);
     dock.hidden = false;
   }

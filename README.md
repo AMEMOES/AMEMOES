@@ -40,7 +40,7 @@
 - **导航首页 `index.html`**：渐变首屏合并欢迎语、站点标题、署名、维护说明与四个域名入口，右侧为角色头像；其下以紧凑卡片依次呈现「搬运内容索引」与「其他功能站点」合并入口、群组入口、站点说明、友情链接与页脚信息。
 - **友情链接 `links.html`**：独立友链页，列出已收录站点及其外链、简介与域名，并提供交换友链的邮箱联系方式；首页底部同步展示当前友链与友链页入口。
 - **版本历史 `changelog.html`**：版本概况、当前正式版日志、版本归档与版本号说明。版本归档统一收纳过往正式版与测试版本，默认折叠并支持键盘展开。
-- **主题与外观**：右下角调色盘悬浮按钮用于打开主题与外观面板，提供主题配色与外观模式选择并显示当前状态；盘面与颜料点随当前主题和明暗模式变化。
+- **主题与外观**：右下角常驻「主题配色」小窗口与浅色 / 深色切换开关。三套配色以带色样的胶囊按钮横向排列，旁边的圆形滑块开关用太阳 / 月亮图标表示当前模式；控件颜色随主题与明暗模式变化。
 - **持久化与同步**：主题与外观分别写入 `localStorage`，刷新或打开同源的另一页时保持一致，多个标签页之间也会同步更新。
 - **细节体验**：跳过导航链接、键盘焦点样式、语义化标题层级、外部链接新窗口打开与 `noopener noreferrer`。
 
@@ -54,11 +54,11 @@
 | **霞绯** | `#FF6B6B` | 绯红、暖杏与莓紫；像晚霞落在暗红上 |
 | **梨花白** | `#F8F5F0` | 梨花白、淡紫灰与暖金；柔和、安静 |
 
-外观支持 **跟随系统 / 浅色 / 深色** 三项。配色与外观切换时优先通过 `document.startViewTransition()` 做整页柔和交叉淡入淡出；不支持该 API 的浏览器直接切换，功能不受影响。
+首次访问时外观默认跟随系统，手动使用开关后在 **浅色 / 深色** 之间切换并保存明确选择。配色与外观切换时优先通过 `document.startViewTransition()` 做整页柔和交叉淡入淡出；不支持该 API 的浏览器直接切换，功能不受影响。
 
 首屏使用主题变量生成三色渐变，叠加细密的霜点 / 星点纹样、斜向光束与缓慢漂移的半透明柔光。组件、边框、按钮、头像光环、阴影与各种快捷入口都跟当前主题联动；所有相关动效均遵循 `prefers-reduced-motion` 设置。
 
-> **配色来源**：本项目主题配色源自 [中国色](https://zhongguose.com/)（[zhongguose.com](https://zhongguose.com/)）。站点页脚、主题面板与样式注释中均已注明来源。
+> **配色来源**：本项目主题配色源自 [中国色](https://zhongguose.com/)（[zhongguose.com](https://zhongguose.com/)）。站点页脚与样式注释中均已注明来源。
 
 ## 项目结构
 
@@ -67,8 +67,8 @@
 ├── index.html              首页（内联基础样式与主题变量）
 ├── links.html              友情链接页（与首页共享主题与外观设置）
 ├── changelog.html          版本历史页（与首页共享主题与外观设置）
-├── appearance.css          三套主题配色、渐变、纹样、外观悬浮窗与过渡样式
-├── appearance.js           主题 / 外观状态、持久化、同步与 View Transitions
+├── appearance.css          三套主题配色、渐变、纹样、主题小窗口与切换开关样式
+├── appearance.js           主题配色与浅深切换状态、持久化、同步与 View Transitions
 ├── CHANGELOG.md            版本记录维护底稿
 ├── README.md               本文件
 ├── .gitignore              排除本地备份、编辑器与临时文件
@@ -155,14 +155,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-to-github.ps1
 ## 主题与主题变量
 
 - 页面的基础主题变量位于 `index.html` 与 `changelog.html` 的 `<style>` 区块中；三套主题的完整浅深配色与衍生色规则位于 `appearance.css`。
-- 主题用 `data-palette="shuangdi | xiafei | lihua"` 区分，外观偏好用 `data-appearance="system | light | dark"` 区分，实际生效的明暗则由 `data-mode="light | dark"` 标记；`appearance.js` 会在页面渲染前同步状态，避免首屏闪烁。
+- 主题用 `data-palette="shuangdi | xiafei | lihua"` 区分，外观偏好用 `data-appearance="system | light | dark"` 区分（初始可跟随系统，使用开关后保存明确的 `light` 或 `dark`），实际生效的明暗则由 `data-mode="light | dark"` 标记；`appearance.js` 会在页面渲染前同步状态，避免首屏闪烁。
 - 偏好的存储键为 `mengya.theme.palette` 与 `mengya.appearance`。旧版默认主题编号 `mengya` 会自动解析为当前默认主题「霜地」。
 - 主题变量同时控制文字、卡片、按钮、边框、阴影、头像光环与首屏渐变；新增主题时建议沿用这一变量结构并检查浅深两套对比度。
 
 ## 技术与可访问性
 
 - **技术栈**：语义化 HTML5、原生 CSS（自定义属性、`color-mix()`、多层渐变、`@keyframes`）与原生 JavaScript；无第三方运行时依赖。
-- **响应式**：适配从 320px 小屏到 1440px 以上桌面宽度的布局，包含窄屏排版与主题悬浮窗的安全区内边距。
+- **响应式**：适配从 320px 小屏到 1440px 以上桌面宽度的布局，包含窄屏排版与右下角主题小窗口、切换开关的安全区内边距。
 - **可访问性**：跳过导航链接、可见键盘焦点、带标签的表单控件、`aria-*` 状态与关系、装饰图形 `aria-hidden`、系统 `prefers-reduced-motion` 与 `forced-colors` 回退。
 - **浏览器**：面向支持 CSS 自定义属性、`color-mix()`、`:has()` 的现代浏览器；不支持 View Transitions 时自动降级为普通切换。
 
