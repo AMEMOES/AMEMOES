@@ -2,7 +2,7 @@
 
 > **基准确认日期**：2026-12-25  
 > **站点版本**：v1.0.13 正式版（2026-12-24）  
-> **当前界面基线**：v1.0.13 · 2026-12-25（首页更新日期与寄语移至页脚主题操作组上方）
+> **当前界面基线**：v1.0.13 · 2026-12-25（首页更新信息移至页脚；资料与群组入口合并为同一张卡；移除独立友链大卡片）
 
 本文件是三个运行时页面（`index.html`、`links.html`、`changelog.html`）的**布局与视觉单一基线**。上下文压缩、换人维护或隔一段时间再改时，先读本文件，再对照 `README.md` 的功能与主题说明；不要凭记忆重写样式。
 
@@ -15,7 +15,7 @@
 5. **三页同步**：页脚主题控件在三页使用同一套 DOM 顺序与共享 CSS；修改一处必须同步另外两页。`changelog.html` 的页脚按钮是「返回首页」，另外两页是历史记录徽标，其余结构一致。
 6. **验收**：至少回归 1440、768、390、320px；确认无横向溢出、页脚无重叠、主题菜单可点击/键盘操作、深浅开关状态正确、默认仍跟随系统。改完执行 `git diff --check`。
 
-已明确移除、**不要复活**的设计：右下角悬浮调色盘按钮/大弹窗；三枚颜色圆球；主题选项中的颜色代码或「默认」文字；「测试版本归档」小字；独立的「正式版归档」区块。
+已明确移除、**不要复活**的设计：首页底部独立「友情链接」大卡片（`.card.friend-links` 及「查看友链页」入口，首页只在左侧页脚保留文字链接）；把资料入口与群组入口拆回两张独立卡片；右下角悬浮调色盘按钮/大弹窗；三枚颜色圆球；主题选项中的颜色代码或「默认」文字；「测试版本归档」小字；独立的「正式版归档」区块。
 
 ---
 
@@ -26,7 +26,7 @@
 | `index.html` | 首页主体结构 + 首页内联基础变量/样式 |
 | `links.html` | 友链页主体结构 + 该页内联基础变量/样式 |
 | `changelog.html` | 版本历史页主体结构 + 该页内联基础变量/样式 |
-| `appearance.css` | 三套主题完整变量、渐变与首屏纹样、动效、共享好友链接卡片、页脚主题控件 |
+| `appearance.css` | 三套主题完整变量、渐变与首屏纹样、动效、共享好友链接卡片、首页合并卡的上下暖色渐变、页脚主题控件 |
 | `appearance.js` | 主题/外观状态读写、首屏前应用、主题下拉与深浅开关交互、同步、View Transitions |
 | `README.md` | 功能、主题与本地预览说明 |
 | `CHANGELOG.md` / `changelog.html` | 人可读版本历史；页面结构见第 5.3 节 |
@@ -71,7 +71,7 @@
 
 - `.card`：细边框 `--line`、`--surface` 背景、`--radius-card`、`--shadow-soft`；首页内边距 `clamp(1rem,2.2vw,1.55rem)`，友链页与版本历史页 `clamp(1.25rem,3vw,2.1rem)`。
 - 首页 `.resource-link`、`.channel` 为整块可点击入口：图标块在左、标题/说明居中偏左、箭头置右（`margin-left:auto`）。图标块约 `2.4–2.45rem`，圆角 `0.72rem`。
-- 共享 `.friend-link`（`appearance.css`）：横向 flex，左标记块 `.friend-link__mark`、中间 `.friend-link__content`（名称/描述/等宽 URL）、右圆形 `.friend-link__arrow`；浅色 surface 卡片。≤480px、≤350px 逐级缩小；首页桌面端有 `min-width:481px` 的略紧凑版本，友链页保持完整尺寸。
+- 共享 `.friend-link`（`appearance.css`）：仅友链页 `.friends-list` 使用（首页的原独立大卡片已移除）；横向 flex，左标记块 `.friend-link__mark`、中间 `.friend-link__content`（名称/描述/等宽 URL）、右圆形 `.friend-link__arrow`；浅色 surface 卡片，≤480px、≤350px 逐级缩小。
 - 三段式深色 `.hero`：首页为「文字 + 头像」上排、域名行跨满第二排；友链页/版本历史页为「返回首页 + 标题 + 导语」左、角色头像右。
 
 ### 3.2 页脚
@@ -97,7 +97,7 @@ footer.site-footer
 **排版规则**
 
 - `.site-footer`：flex，允许换行，`justify-content:space-between`，行/列 gap 约 `0.5–0.65rem / 1.5rem`；左右少量内边距。**首页用 `align-items:flex-start`，让左侧版权列与右侧更新信息顶端对齐；友链页 / 版本历史页保持 `align-items:flex-end`。** 首页比另两页略紧凑。
-- `.site-footer__info`：grid 单列、`justify-items:start`、gap `0.12rem`、`text-align:left`。**ICP、版权、配色来源、友情链接各占一行并左对齐**，不要合并到一行或居中。前三项是独立 `<p>`；第四行是 `.site-footer__links`，内容为 `<a href="links.html">友情链接</a>：<a href="https://www.bbimax.com/" target="_blank" rel="noopener noreferrer">BBiMax</a>`，三页一致，不要做成按钮、胶囊或图标。
+- `.site-footer__info`：grid 单列、`justify-items:start`、gap `0.12rem`、`text-align:left`。**ICP、版权、配色来源、友情链接各占一行并左对齐**，不要合并到一行或居中。前三项是独立 `<p>`；第四行是 `.site-footer__links`，内容为 `<a href="links.html">友情链接</a>：<a href="https://www.bbimax.com/" target="_blank" rel="noopener noreferrer">BBiMax</a>`，三页一致，不要做成按钮、胶囊或图标。首页只有此处展示 BBiMax 及进入独立友链页的入口。
 - `.site-footer__links a` 的共享样式在 `appearance.css`：`--accent-strong` 粗体文字、`accent-line` 下划线、下划线偏移0.22em，hover 变 `--accent`；字号继承页脚 `0.83rem`。它是文字链接，不加卡片边框、底色、箭头或按钮内边距。当前友链仅 BBiMax（与 `links.html` 的 `.friends-list` 一致）；以后新增友链时同样要在三页此行的「友情链接」后全部追加以 `、` 分隔的站名并链接。
 - `.site-footer__credit`：`0.78rem`、行高 1.7；三个 `<span class="site-footer__theme-color">` 内为「色名 + <code>#HEX</code>」，各自 `white-space:nowrap`（色名与色值不可拆行），容器 `text-wrap:pretty`。当前文案：
   `主题配色源自 中国色：霜地 #E2F0CB、霞绯 #FF6B6B、梨花白 #F8F5F0。`
@@ -148,21 +148,20 @@ footer.site-footer
 │  ├─ .hero__art                    第1行第2列：角色圆形立绘（纯装饰）
 │  └─ nav.hero__domains             第2行跨两列：域名说明 + 4 个域名按钮
 ├─ main#main-content                grid 单列，gap:var(--gap)
-│  ├─ section.card.resource-panel    .resource-grid 左右两等栏
-│  ├─ section.card.community-card    左说明 / 右 .channel-list 两列
-│  ├─ section.notes-card             两条提示（整张单列卡片，不再放 update-note）
-│  └─ section.card.friend-links      左介绍 / 右 BBiMax 友链
+│  ├─ section.card.resource-panel    同一外卡：上 .resource-grid（资料两栏）/ 下 .community-section（群组）
+│  └─ section.notes-card             两条提示（整张单列卡片，不再放 update-note）
 └─ footer.site-footer                .site-footer__info + .site-footer__side（update-note 在上、actions 在下）
 ```
 
 - **首屏**：桌面 `grid-template-columns:minmax(0,1fr) clamp(13.5rem,20vw,17rem)`，列距 `clamp(1.1rem,2.6vw,2.1rem)`，内边距 `clamp(1.2rem,3.1vw,2.6rem)`，`border-radius:var(--radius-page)`；H1 `clamp(2.3rem,5.6vw,4.2rem)`。`.hero__content` 只在第1行第1列；`.hero__art` 第1行第2列圆形（最大17rem）；`.hero__domains` `grid-column:1/-1; grid-row:2`，上边框与上边距隔开。
 - **域名行**：标题 `h2.hero__domains-title` 当前文案「本站已启用这些域名，均可访问本站。」；右侧 `ul.domain-list` 四个按钮（`AMEMOES.COM.CN` 为主域名高亮，后接 `.COM`、`.CN`、`.MOE`）。域名行是左右布局，所以文案不能说“以下/下方”。每个按钮等宽内容自适应，1px 边框、圆角0.72rem、等宽字体0.76rem、带右上箭头。
-- **资料入口**：`.resource-grid` 两等栏、中间 1px 竖分隔线（`::before` 50%，不占额外列）；左右组分别是「搬运内容索引」「其他功能站点」，各一条 resource-link 整块可点。`≤760px` 改单列，隐藏竖线，第二组改顶部横线。
-- **群组卡**：`.community-card` 左说明（`minmax(15rem,.85fr)`）右频道列表（`minmax(0,1.15fr)`），`--warm` 暖底；频道列表两列，每项为图标+文字+箭头。`≤860px` 整个卡片单列，`≤520px` 频道列表单列。
+- **资料入口（合并卡上半区）**：`.resource-grid` 两等栏、中间 1px 竖分隔线（`::before` 50%，不占额外列）；左右组分别是「搬运内容索引」「其他功能站点」，各一条 resource-link 整块可点。`≤760px` 改单列，隐藏竖线，第二组改顶部横线。
+- **合并卡（资料 + 群组）**：`main` 第一张 `section.card.resource-panel` 现在同时包含 `.resource-grid` 与 `.community-section`，**只保留一个外卡边框、圆角与阴影**，不要再拆回两张 `.card`。外卡在 `appearance.css` 的 `.card.resource-panel` 中覆写背景为：右下 `--warm-glow` 径向光 + 从 `--surface`（上）过渡到 `--warm`（下）的斜向渐变；普通 `.card` 的浅渐变规则仍然共享给另两页。
+- **群组入口（合并卡下半区）**：使用 `.community-section`（不再带 `.card` / `.community-card` 类），`display:grid` 左说明 `minmax(15rem,.85fr)` / 右 `.channel-list` `minmax(0,1.15fr)`，`gap:clamp(0.9rem,2.2vw,1.5rem)`。与上方资料区之间用 `border-top:1px solid var(--warm-line)` 分隔，并留 `margin-top/padding-top:clamp(0.9rem,2.2vw,1.35rem)`；不再有单独外框。频道列表两列，每项为图标+文字+箭头。`≤860px` 群组区改单列（`gap:0.8rem`），`≤520px` 频道列表单列。1440px 合并卡总高约259px（原两卡合计约281px）。
 - **提示卡**：`.notes-card` 现为单列整宽卡片（`display:block`），内部 `.notes-card__tips` 仍是两条「图标+文本」的 grid；`aria-label="站点提示与联系方式"`。**不要再把 update-note 放回这里**，原两栏栅格及 `≤840px` 单列规则已移除。
 - **更新信息**：`.update-note` 在首页页脚 `.site-footer__side` 的顶部、主题操作组正上方，与操作组等宽并靠右；日期保持 `<time datetime="2026-12-24">`。移动时只改位置，不改日期/寄语；「马到成功！」保留 inner `span.nowrap`，日期 `time` 保留 `white-space:nowrap`。1440px 实测：更新信息高约63.5px、操作组约29.6px、间距6.4px，右侧列总高约99.5px；页脚左列高约96.7px、与右列顶端相同，底部仅差约2.8px。
-- **首页友情链接**：`.friend-links` 左 `.85fr`、右 `1.15fr`，`≤860px` 单列；右为共享 `.friend-link`（首页在 `min-width:481px` 时略有紧凑尺寸）；文案保留「查看友链页」入口。
-- **首页专属断点**：`≤860` 社群/友链单列并把域名列表靠左；`≤760` 资料单列；`≤680` 首屏改四行（见下）；`≤520` 频道单列、resource-link与提示略缩；`≤400` page-shell/卡片内边距/h2/domain字号收紧；`≤360` hero说明0.92rem；`≤350` hero padding-inline1.1rem、说明0.85rem、域名按钮更紧。
+- **首页友链入口**：首页已移除独立的 `.card.friend-links` 大卡片及其全部内联样式（原左介绍/右 BBiMax 的 `.friend-link`、「查看友链页」等），不要再恢复。首页只在左侧页脚保留「友情链接：BBiMax」纯文字链接；完整友链卡片只出现在 `links.html`。
+- **首页专属断点**：`≤860` 群组区单列并把域名列表靠左；`≤760` 资料两栏单列；`≤680` 首屏改四行（见下）；`≤520` 频道单列、resource-link与提示略缩；`≤400` page-shell/卡片内边距/h2/domain字号收紧；`≤360` hero说明0.92rem；`≤350` hero padding-inline1.1rem、说明0.85rem、域名按钮更紧。
 - **首页首屏≤680px顺序**：`.hero__content{display:contents}` 后成为四行：①问候语+右侧小头像（5.2rem），②主标题跨满，③说明，④域名导航（`flex-direction:column`，域名列表靠左并可换行）。不要恢复为左右双栏。
 - **固定文案/数据**：顶部 `欢迎访问`；H1 `萌芽の资料库` + `by AMEMOES`；维护说明以「本站专注动画、游戏等内容的转载和分享，由管理员 AMEMOES 维护并更新。」为准；更新寄语日期与正文按 `README.md` 的日期约定同步（本轮基线为 2026-12-24，纯样式改动不改日期）。
 
@@ -247,3 +246,5 @@ footer.site-footer
 | 2026-12-25 | 将首页更新日期与寄语从 `.notes-card` 右侧移到页脚 `.site-footer__side` 顶部、主题操作组正上方；更新信息收紧并与操作组等宽右对齐，提示卡改整宽单列；同步布局基线。 |
 | 2026-12-25 | 进一步收紧页脚更新信息（0.8rem、1.55 行高、小内边距/圆角/横线、右侧列 gap 6.4px），并把首页页脚改为顶部对齐，使左列与上方卡片间距和右列顶部一致；更新实测数值与检查说明。 |
 | 2026-12-25 | 在三页左侧页脚信息列末尾追加第四行纯文字「友情链接：BBiMax」入口：「友情链接」链至 links.html，「BBiMax」开新窗链至其官网；共享 `.site-footer__links a` 样式，新增入口后左列约96.7px、与右侧列约99.5px 近乎齐平；同步结构、尺寸与检查说明。 |
+| 2026-12-25 | 移除首页底部独立的「友情链接」大卡片（含 `.friend-links` 全部首页内联样式、`≤860` 单列规则与对应 reduced-motion 残留）；保留三页左侧页脚「友情链接：BBiMax」文字入口与独立 `links.html` 友链页，并同步 README/日志。 |
+| 2026-12-25 | 将首页资料入口与群组入口合并为同一张 `.card.resource-panel`：上半 `.resource-grid`、下半 `.community-section`，移除独立 `.card.community-card` 与全部旧选择器；用暖色分隔线分区，外卡改为 surface→warm 渐变；更新结构、断点、实测高度与检查说明。 |

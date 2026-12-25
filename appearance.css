@@ -345,8 +345,15 @@
 }
 
 /* 普通卡片、提示区和版本记录面板加入很轻的斜向渐变，保留清晰的文字对比度。 */
-.card:not(.community-card) {
+.card {
   background: linear-gradient(145deg, var(--surface) 0%, var(--surface) 55%, var(--surface-soft) 130%);
+}
+
+/* 首页资料入口与社群入口合并为同一张卡：由上明面渐变到下暖面。 */
+.card.resource-panel {
+  background:
+    radial-gradient(circle at 100% 100%, var(--warm-glow), transparent 20rem),
+    linear-gradient(145deg, var(--surface) 0%, var(--surface) 58%, var(--warm) 135%);
 }
 
 .notes-card {
