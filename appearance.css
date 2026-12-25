@@ -524,6 +524,14 @@ body,
   white-space: nowrap;
 }
 
+/* 窄屏让三页页脚的版本/返回入口同宽，三个操作按钮的换行位置保持一致。 */
+@media (max-width: 860px) {
+  .site-footer__link {
+    min-inline-size: 9.82rem;
+    justify-content: center;
+  }
+}
+
 .theme-picker__trigger:hover,
 .theme-picker__trigger[aria-expanded="true"] {
   border-color: var(--accent);
