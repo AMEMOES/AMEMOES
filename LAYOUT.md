@@ -1,0 +1,239 @@
+# 萌芽の资料库 · 页面布局与视觉基线
+
+> **基准确认日期**：2026-12-25  
+> **站点版本**：v1.0.13 正式版（2026-12-24）  
+> **界面基线提交**：`e865b251b0a3fc7d31503f6048eed65d97ab6865`（本轮仅补文档，不改变界面）
+
+本文件是三个运行时页面（`index.html`、`links.html`、`changelog.html`）的**布局与视觉单一基线**。上下文压缩、换人维护或隔一段时间再改时，先读本文件，再对照 `README.md` 的功能与发布约定；不要凭记忆重写样式。
+
+## 0. 维护约定（必须遵守）
+
+1. **先读后改**：改页面结构、CSS、间距、字号、圆角、断点、页脚、主题/外观控件或其交互状态前，先读本文件相关章节。
+2. **何处改**：基础变量在页面内联 `<style>`；三套主题的完整变量、共享装饰与页脚主题控件在 `appearance.css`；状态与交互在 `appearance.js`。不要用重复的内联样式压过共享样式。
+3. **同提交更新**：每次可见的布局、样式或相关交互变化，都在同一提交修正本文件对应章节、开头基准确认日期/提交及最后的维护记录。只改文案而影响尺寸、换行或计数时，也要核对本文件所列内容基线。
+4. **复用已有体系**：优先使用下面的 `--shell`、`--gap`、`--radius-*`、`--ink*`、`--surface*`、`--accent*`、`--gold*`、`--warm*`、`--hero-*` 变量和现有组件类；不要引入孤立色值、别的字体、别的圆角体系或第三方 UI 库。
+5. **三页同步**：页脚主题控件在三页使用同一套 DOM 顺序与共享 CSS；修改一处必须同步另外两页。`changelog.html` 的页脚按钮是「返回首页」，另外两页是历史记录徽标，其余结构一致。
+6. **验收**：至少回归 1440、768、390、320px；确认无横向溢出、页脚无重叠、主题菜单可点击/键盘操作、深浅开关状态正确、默认仍跟随系统。改完执行 `git diff --check`。
+
+已明确移除、**不要复活**的设计：右下角悬浮调色盘按钮/大弹窗；三枚颜色圆球；主题选项中的颜色代码或「默认」文字；「测试版本归档」小字；独立的「正式版归档」区块。
+
+---
+
+## 1. 文件与样式层
+
+| 文件 | 负责内容 |
+| --- | --- |
+| `index.html` | 首页主体结构 + 首页内联基础变量/样式 |
+| `links.html` | 友链页主体结构 + 该页内联基础变量/样式 |
+| `changelog.html` | 版本历史页主体结构 + 该页内联基础变量/样式 |
+| `appearance.css` | 三套主题完整变量、渐变与首屏纹样、动效、共享好友链接卡片、页脚主题控件 |
+| `appearance.js` | 主题/外观状态读写、首屏前应用、主题下拉与深浅开关交互、同步、View Transitions |
+| `README.md` | 功能、主题、部署、发布流程说明 |
+| `CHANGELOG.md` / `changelog.html` | 人可读版本历史；页面结构见第 5.3 节 |
+| `LAYOUT.md` | 本文件，布局与视觉基线 |
+
+加载顺序：每页内联 `<style>` → `appearance.css` → 页首脚本 `appearance.js`。脚本会给 `<html>` 写 `data-palette`、`data-appearance`、`data-mode`。无脚本时，控件带 `hidden` 不显示，页面仍使用内联基础主题和系统深色变量。
+
+## 2. 全局基础
+
+### 2.1 尺寸与字体
+
+| Token | 首页 | 友链页 / 版本历史页 |
+| --- | --- | --- |
+| `--shell` | `62rem`（约 992px） | `60rem`（960px） |
+| `--gap` | `clamp(0.7rem, 1.6vw, 0.9rem)` | `clamp(0.85rem, 2vw, 1.15rem)` |
+| `--radius-page` | `clamp(1.6rem, 4vw, 2.5rem)` | 同左 |
+| `--radius-card` | `clamp(1.2rem, 2.6vw, 1.65rem)` | 同左 |
+
+- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号、短哈希、色值等短文本。
+- `.page-shell`：`display:flex; flex-direction:column; gap:var(--gap)`，宽度 `min(calc(100% - 2rem), var(--shell))` 并水平居中；上下内边距分别为 `clamp(1rem,3vw,2rem)`、`clamp(1.5rem,3vw,2.25rem)`。`≤400px` 时宽度改为 `calc(100% - 1.25rem)`。
+- 没有任何 `position:fixed` 的常驻外观控件，页脚控件在正常文档流中；不要为它们额外加底部占位。
+
+### 2.2 色彩与表面
+
+- 主题：**霜地 `#E2F0CB`（默认）**、**霞绯 `#FF6B6B`**、**梨花白 `#F8F5F0`**；每套均有浅色、深色变量。实际主题由 `data-palette` 决定。
+- 外观状态：`data-appearance="system|light|dark"`（默认 `system`），最终生效值由 `data-mode="light|dark"` 表示；不能把默认改为固定浅色或深色。
+- 主要表面：页面 `--page`；卡片 `--surface`；浅底/提示 `--surface-soft` / `--surface-muted`；暖色强调 `--warm`、`--warm-line`、`--warm-glow`。
+- 文字层级：主文字 `--ink`，次级 `--ink-soft`，辅助 `--ink-faint`；边框 `--line` / `--line-strong`；强调 `--accent` / `--accent-strong` / `--accent-soft` / `--accent-line`。
+- 首屏使用 `--hero-a`、`--hero-b`（及主题第三色）渐变、`--hero-ink` / `--hero-soft` 文字和 `--gold` 点缀；首屏是唯一大面积深色区域。
+- 页面背景为 `--page` 加左上 `--glow-warm`、右上 `--glow-green` 的柔和径向光。颜色变化与纹样在 `appearance.css`，文案和结构不要硬编码主题色。
+
+### 2.3 形态与交互
+
+- 圆角层级：首屏/整页视觉块用 `--radius-page`；普通卡片用 `--radius-card`；按钮、徽标、图标块约 `0.72–0.95rem`；胶囊徽标和版本入口用 `999px`。
+- 主要交互：链接/卡片 hover 轻微上移至多 `translateY(-2px)`，圆箭头向右上 `translate(2px,-2px)`；焦点统一 3px `--focus-ring` 轮廓。所有相关动效受 `prefers-reduced-motion` 降级。
+- `::selection` 随主题；首屏文字渐变、装饰纹样、首屏三色渐变与 View Transitions 均在 `appearance.css`，不改变布局尺寸。
+- 装饰性 SVG / 立绘设 `aria-hidden="true"`；跳过链接位于页面最前（`position:fixed`，聚焦时滑出）。
+
+## 3. 共享组件
+
+### 3.1 卡片与入口
+
+- `.card`：细边框 `--line`、`--surface` 背景、`--radius-card`、`--shadow-soft`；首页内边距 `clamp(1rem,2.2vw,1.55rem)`，友链页与版本历史页 `clamp(1.25rem,3vw,2.1rem)`。
+- 首页 `.resource-link`、`.channel` 为整块可点击入口：图标块在左、标题/说明居中偏左、箭头置右（`margin-left:auto`）。图标块约 `2.4–2.45rem`，圆角 `0.72rem`。
+- 共享 `.friend-link`（`appearance.css`）：横向 flex，左标记块 `.friend-link__mark`、中间 `.friend-link__content`（名称/描述/等宽 URL）、右圆形 `.friend-link__arrow`；浅色 surface 卡片。≤480px、≤350px 逐级缩小；首页桌面端有 `min-width:481px` 的略紧凑版本，友链页保持完整尺寸。
+- 三段式深色 `.hero`：首页为「文字 + 头像」上排、域名行跨满第二排；友链页/版本历史页为「返回首页 + 标题 + 导语」左、角色头像右。
+
+### 3.2 页脚
+
+**DOM 顺序（三页一致）：**
+
+```text
+footer.site-footer
+├─ div.site-footer__info               左列：版权信息，统一左对齐
+│  ├─ p.site-footer__icp                ICP备案号（加粗、链接）
+│  ├─ p.site-footer__copy               Copyright © by AMEMOES. All Rights Reserved.
+│  └─ p.site-footer__credit            主题配色来源 + 三套颜色/色值
+└─ div.site-footer__actions            右列：外观操作组，整体靠右
+   ├─ div.appearance-dock[hidden]      仅包住开关；脚本就绪后显示
+   │  └─ button.appearance-mode-switch[data-appearance-toggle]
+   ├─ div.theme-picker[hidden]          主题配色下拉；脚本就绪后显示
+   └─ a.site-footer__link               首页/友链页：版本历史徽标；版本历史页：「返回首页」
+```
+
+**排版规则**
+
+- `.site-footer`：flex，允许换行，`justify-content:space-between`，`align-items:flex-end`，行/列 gap 约 `0.5–0.65rem / 1.5rem`；左右少量内边距。首页比另两页略紧凑。
+- `.site-footer__info`：grid 单列、`justify-items:start`、gap `0.12rem`、`text-align:left`。**ICP、版权、配色来源各占一行并左对齐**，不要合并到一行或居中。版权与来源是两个独立 `<p>`。
+- `.site-footer__credit`：`0.78rem`、行高 1.7；三个 `<span class="site-footer__theme-color">` 内为「色名 + <code>#HEX</code>」，各自 `white-space:nowrap`（色名与色值不可拆行），容器 `text-wrap:pretty`。当前文案：
+  `主题配色源自 中国色：霜地 #E2F0CB、霞绯 #FF6B6B、梨花白 #F8F5F0。`
+  `中国色` 链接仍开新窗并带 `noopener noreferrer`。
+- `.site-footer__actions`：flex，**允许换行**（`flex-wrap:wrap`）、`align-items:center`、`justify-content:flex-end`、gap `0.45rem 0.75rem`、`margin-left:auto`。顺序固定为**浅深开关 → 主题配色下拉 → 历史记录/返回首页入口**；三者同组右对齐、垂直居中。
+- 1440px：左侧信息列与右侧操作组同一行、底部对齐；操作组内三个控件同一行。
+- 768px：右侧操作组整体换到左列信息下方并保持靠右，组内三个控件仍一行（当前宽度下）。
+- `≤620px`：`.site-footer` 改纵向单列、左对齐、左右内边距归零；`.site-footer > .site-footer__actions` `align-self:flex-end`。空间不足时操作组内部再 `flex-wrap`：当前在 390px 与 320px 下，开关 + 主题配色下拉在第一行，历史记录/返回首页入口换到下一行，**各行仍右对齐**。这是预期行为。
+- 旧版悬浮定位、页面底部占位均已移除；不要再恢复。
+
+**历史记录入口样式**
+
+- `.site-footer__link`：inline-flex，gap 约 `0.35rem`，小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`，版本号 + 小号短哈希；首页/友链页码后短哈希由部署替换。
+- 版本历史页是 `.site-footer__link href="index.html"`，文案「返回首页」，左侧为返回箭头图标；不要在版本历史页再加一个指向自身的版本历史徽标。
+
+## 4. 主题与外观控件（页脚，共享 CSS/JS）
+
+### 4.1 浅色 / 深色切换开关
+
+- 位置：页脚 `.site-footer__actions` 内、**主题配色下拉的左侧**；外包 `.appearance-dock[data-appearance-dock]`（内联静态 `hidden`，脚本就绪才显示）。`.appearance-dock` 不再是 fixed：只是 inline flex 容器。
+- `.appearance-mode-switch`：`3.45rem × 1.85rem`，padding `0.15rem`，1px `--line` 边框，999px 圆角；与主题下拉按钮**等高**（约 29.5px）并垂直居中。背景是 `--surface → --warm` 渐变叠少量 `--gold-soft` 高光，阴影轻量（`0 3px 10px var(--line)`）。
+- 滑块 `.appearance-mode-switch__thumb`：`1.4rem` 圆，渐变 `--accent → --accent-strong`；太阳/月亮图标各 `.9rem`，同时存在，按 `:root[data-mode="dark"]` 交叉淡入旋转。深色时滑块平移 `calc(3.45rem - 0.3rem - 1.4rem - 2px)`（约 26px）至右侧；浅色在左。图标颜色浅色模式为 `--hero-ink`，深色模式为 `--accent-soft`。
+- 无障碍：原生 `button`，`role="switch"`，`aria-label="深色模式"`；JS 写 `aria-checked`（实际是否深色）和 `title`（当前模式/点击后模式）。键盘 Tab/Enter/Space 可用，焦点轮廓 `3px var(--focus-ring)`、偏移 3px。
+- 逻辑：**默认 `appearance=system`，未手动选择时始终跟随系统并监听变化**；只有用户点击后才在 `light` / `dark` 间切换并保存明确值。按钮视觉只显示当前生效的太阳或月亮，不增加「跟随系统」选项。不要改成默认固定浅色。
+
+### 4.2 主题配色下拉
+
+- `.theme-picker` 在 `.site-footer__actions` 中，位于开关右侧、历史记录入口左侧；`position:relative`、`z-index:20`。`.theme-picker[hidden]` 必须在脚本就绪前隐藏。
+- 触发按钮 `.theme-picker__trigger`：inline-flex，居中排列，gap `0.3rem`，padding `0.36rem 0.55rem 0.36rem 0.72rem`，1px `--line` 边框、`0.72rem` 圆角、`--surface` 背景、轻阴影 `0 3px 10px var(--line)`，字号 `0.8rem`、字重 700、行高 1.25；高度由内容决定约 29.5px，与深浅开关匹配。
+- **按钮内必须显示可见文本说明**：`<span class="theme-picker__label">主题配色：</span>` + `<span data-theme-picker-value>霜地</span>` + 向下箭头 SVG。标签与当前值**同为 `0.8rem`、700、继承行高**（不要一小一大、不同字重）；标签颜色 `--ink-soft`、当前值 `--ink`。`align-items:center`，标签/当前值/箭头中心线一致。箭头 `.95rem`、`--ink-faint`，展开时旋转 180°。
+- 触发按钮 `aria-expanded="false"`、`aria-controls="theme-picker-menu"`、`aria-label="主题配色：当前名"`；`aria-label` 和值文本由 JS 随状态同步。按钮文本必须随当前配色变为 霜地 / 霞绯 / 梨花白。
+- 菜单 `.theme-picker__menu#theme-picker-menu`：绝对定位，`right:0; bottom:calc(100% + 0.45rem)`，**向上展开**；白色表面 `--surface`，宽 `7.2rem`，内边距 `0.35rem`，gap `0.12rem`，圆角 `0.95rem`，边框 `--line`，主题阴影；`z-index:1`（相对 `.theme-picker`），从右下角出现的 0.16s 细微进入动画。
+- 菜单固定三项、纵向排列，纯文字：霜地 / 霞绯 / 梨花白。每项 `label.theme-option` 内嵌原生 `input[type=radio][name="theme-palette"]`，可见文字为名称；当前项 `:has(input:checked)` 以 `--accent-soft` 背景 + `--accent-strong` 文字加粗表示。**不要把当前项的「默认」、色值或色球放回下拉内**；颜色解释统一由页脚来源行承担。
+- 交互（`appearance.js`）：点击触发器开/关；打开后焦点落到当前选项；点选项立即应用主题、收起菜单并把焦点还给触发器；点击已选同一项也收起；`Escape` 收起并还焦；点击外部或焦点移出收起；触发器上 `ArrowDown/ArrowUp` 打开并聚焦当前项；原生 radio 的上下方向键切换并触发全局 `change`；Tab 离开菜单时收起。三页共享 `localStorage`：`mengya.theme.palette`、`mengya.appearance`。
+- 切换优先 `document.startViewTransition()` 做全页柔和交叉淡入；`prefers-reduced-motion` 或旧浏览器直接切。切主题/深浅后悬停/焦点/菜单状态不得丢。
+- 默认选中 **霜地**；选择霞绯/梨花白后，触发器显示值、`aria-label`、`data-palette`、radio checked、主题变量一起更新。
+
+## 5. 逐页结构
+
+### 5.1 首页 `index.html`
+
+```text
+.page-shell
+├─ header.hero                      深绿主题渐变圆角大卡
+│  ├─ .hero__content                第1行第1列：欢迎语 / H1 / 说明
+│  ├─ .hero__art                    第1行第2列：角色圆形立绘（纯装饰）
+│  └─ nav.hero__domains             第2行跨两列：域名说明 + 4 个域名按钮
+├─ main#main-content                grid 单列，gap:var(--gap)
+│  ├─ section.card.resource-panel    .resource-grid 左右两等栏
+│  ├─ section.card.community-card    左说明 / 右 .channel-list 两列
+│  ├─ section.notes-card             左两条提示 / 右暖色 update-note
+│  └─ section.card.friend-links      左介绍 / 右 BBiMax 友链
+└─ footer.site-footer                见第 3.2 节
+```
+
+- **首屏**：桌面 `grid-template-columns:minmax(0,1fr) clamp(13.5rem,20vw,17rem)`，列距 `clamp(1.1rem,2.6vw,2.1rem)`，内边距 `clamp(1.2rem,3.1vw,2.6rem)`，`border-radius:var(--radius-page)`；H1 `clamp(2.3rem,5.6vw,4.2rem)`。`.hero__content` 只在第1行第1列；`.hero__art` 第1行第2列圆形（最大17rem）；`.hero__domains` `grid-column:1/-1; grid-row:2`，上边框与上边距隔开。
+- **域名行**：标题 `h2.hero__domains-title` 当前文案「本站已启用这些域名，均可访问本站。」；右侧 `ul.domain-list` 四个按钮（`AMEMOES.COM.CN` 为主域名高亮，后接 `.COM`、`.CN`、`.MOE`）。域名行是左右布局，所以文案不能说“以下/下方”。每个按钮等宽内容自适应，1px 边框、圆角0.72rem、等宽字体0.76rem、带右上箭头。
+- **资料入口**：`.resource-grid` 两等栏、中间 1px 竖分隔线（`::before` 50%，不占额外列）；左右组分别是「搬运内容索引」「其他功能站点」，各一条 resource-link 整块可点。`≤760px` 改单列，隐藏竖线，第二组改顶部横线。
+- **群组卡**：`.community-card` 左说明（`minmax(15rem,.85fr)`）右频道列表（`minmax(0,1.15fr)`），`--warm` 暖底；频道列表两列，每项为图标+文字+箭头。`≤860px` 整个卡片单列，`≤520px` 频道列表单列。
+- **提示/更新**：`.notes-card` 左 `minmax(0,1.28fr)`、右 `minmax(19.5rem,.72fr)`；左两条提示（图标+文本），右暖色 `.update-note` 以日期和寄语各占一行的块。`≤840px` 单列。
+- **首页友情链接**：`.friend-links` 左 `.85fr`、右 `1.15fr`，`≤860px` 单列；右为共享 `.friend-link`（首页在 `min-width:481px` 时略有紧凑尺寸）；文案保留「查看友链页」入口。
+- **首页专属断点**：`≤860` 社群/友链单列并把域名列表靠左；`≤840` notes单列；`≤760` 资料单列；`≤680` 首屏改四行（见下）；`≤520` 频道单列、resource-link与提示略缩；`≤400` page-shell/卡片内边距/h2/domain字号收紧；`≤360` hero说明0.92rem；`≤350` hero padding-inline1.1rem、说明0.85rem、域名按钮更紧。
+- **首页首屏≤680px顺序**：`.hero__content{display:contents}` 后成为四行：①问候语+右侧小头像（5.2rem），②主标题跨满，③说明，④域名导航（`flex-direction:column`，域名列表靠左并可换行）。不要恢复为左右双栏。
+- **固定文案/数据**：顶部 `欢迎访问`；H1 `萌芽の资料库` + `by AMEMOES`；维护说明以「本站专注动画、游戏等内容的转载和分享，由管理员 AMEMOES 维护并更新。」为准；更新寄语日期与正文按 `README.md` 的日期约定同步（本轮基线为 2026-12-24，纯样式改动不改日期）。
+
+### 5.2 友链页 `links.html`
+
+```text
+.page-shell
+├─ header.hero                       左：返回首页 / H1 友情链接 / 导语；右：角色头像
+├─ main#main-content
+│  ├─ section.card.friends-panel     标题行 + 说明 + ul.friends-list
+│  └─ section.card.friends-apply     左图标 + 右交换友链说明
+└─ footer.site-footer
+```
+
+- `--shell:60rem`，`--gap:clamp(0.85rem,2vw,1.15rem)`，`main` 为单列 grid。
+- **页首横幅**：`grid-template-columns:minmax(0,1fr) clamp(6.5rem,15vw,9.75rem)`，列距 `clamp(1.25rem,4vw,2.5rem)`，padding `clamp(1.5rem,4.6vw,3.25rem)`；左侧依次是带左箭头的胶囊 `.back-link`、H1「友情链接」（`clamp(2.5rem,6.8vw,4.25rem)`）、导语（最大宽度 34rem、`clamp(1rem,1.6vw,1.06rem)`）；右侧圆形头像最大9.75rem。
+- `≤560px`：`.hero__content{display:contents}`，第一行 `back-link` + 小头像（4.75rem），第二行大标题，第三行导语。
+- **已收录站点**：`.friends-panel` 纵向 flex，gap `clamp(1rem,2.4vw,1.35rem)`；头部 `.friends-panel__head` 两端对齐（左 eyebrow `FRIEND LINKS` + h2「已收录站点」，右数量胶囊）；导语之后 `ul.friends-list` 为 `grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))`，每项是可整块点击的 `.friend-link`。当前仅 BBiMax 一条（数量徽标「1 个站点」）。
+- **交换友链卡片**：`.friends-apply` 横向 flex（图标 2.8rem 方在左、说明在右）；暖色边框、主题强调图标底。`≤400px` 收紧间距与图标至2.45rem、卡片内边距1.1rem。
+- `≤400px`：`.page-shell` 宽度规则同全局；`hero` padding-inline1.25rem。
+- **内容约定**：仅内部页脚链接为「返回首页」；所有友链外链均 `target="_blank" rel="noopener noreferrer"`；列表数量徽标与 `li` 数保持一致；交换友链邮箱使用 `mailto:` 链接。
+
+### 5.3 版本历史页 `changelog.html`
+
+```text
+.page-shell
+├─ header.hero                       左：返回首页 / H1 版本记录 / 导语；右：头像
+├─ main#main-content
+│  ├─ dl.summary                     三列等分：当前版本 / 最近更新 / 记录总数
+│  ├─ section.history                正式版本：h2 + 当前正式版 release 卡（始终展开）
+│  ├─ section.history                版本归档：h2 + 单个 details.test-archive（默认收起）
+│  └─ aside.version-note             仅「版本规则」「日志归档」两段说明
+└─ footer.site-footer                右侧按钮为「返回首页」
+```
+
+- `--shell:60rem`；首屏尺寸/结构与友链页相同，仅标题/导语/返回链接不同。H1「版本记录」、导语「记录萌芽の资料库的每一次改进，让每个版本都有迹可循。」
+- **版本概况 `.summary`**：语义化 `<dl>`，三列 `repeat(3,minmax(0,1fr))`，列间 1px `--line` 竖线；每项 padding `clamp(0.95rem,2.4vw,1.25rem) clamp(1rem,2.6vw,1.55rem)`；当前值依次为版本 `v1.0.13` + 短哈希 + `正式版` 徽标、最近更新 `2026-12-24`、记录总数 `4 条记录`。`≤560px` 改单列三行，每项内部 `dt` 左 `dd` 右（flex space-between），列间竖线改顶部横线。
+- **正式版本区**：`section.history[aria-labelledby="stable-title"]`，标题 h2「正式版本」右侧小字「生产可用 · 始终展开」。内部唯一 `article.release.release--current.release--stable`（带主题高亮轻微渐变、`--warm-line` 边框）。标题当前 H3「显示部署短哈希与版本归档规则」。当前版本卡始终展开、只有一条。
+- **版本归档区**：`section.history[aria-labelledby="archive-title"]`，标题 h2「版本归档」，副标题「过往正式版与测试版 · 合并归档」。内部**仅一个** `details.test-archive.official-archive`，默认无 `open`。summary 为存档盒图标 + 标题行（`<code>v1.0.0–v1.0.12</code>` + 胶囊「合并归档」）+ 副信息「13 个过往正式版 · 2 条测试记录」+ 右侧展开/收起箭头，不设 eyebrow 小字。
+- 展开后的 `.test-archive__body`（`--surface-muted` 底、顶部1px 边线、内边距 `clamp(.75rem,2.2vw,1.35rem)`）内是**单个** `ol.release-list`，含三条 `<li><article>`，顺序固定：
+  1. `v1.0.0–v1.0.12` 正式版日志合并归档（`article.release.release--baseline`, `id=release-official-archive`，含合并的各正式版摘要）
+  2. `v0.1.0-test.20`（2026-12-22，最终测试版，当日20次更新汇总）
+  3. `v0.1.0-test.0`（2026-03-10，历史测试基线，回溯编号）
+- **记录总数始终按 `<article>` 计：4 条** = 1 条当前正式版 + 1 条正式版合并归档 + 2 条测试归档；不要拆回独立「正式版归档」或「测试版本」区块。更新新正式版时才按既定归档规则把上一版并入；纯样式/文案修正不改版本号、不改记录数。
+- **时间线**：`.release-list` 相对定位、gap 1rem；伪元素竖线位于卡片左侧；每项 `padding-left:2.4rem`，圆点约0.7rem、主题强调色（首项用金色强调）。`≤520px` 左侧缩至1.8rem、`≤400px` 1.55rem 并调整线和圆点；不要改回普通无时间线列表。
+- **日志卡片**：`.release` padding `clamp(1.2rem,2.8vw,1.9rem)`、`--line` 边框、`--radius-card`、`--shadow-soft`；`.release__meta` flex-wrap（版本胶囊、阶段徽标、日期）；`.release__title` `clamp(1.2rem,2.4vw,1.48rem)`；`.release__changes` 单列 grid，每条 `[.change-tag | p]`，标签最小宽3.2rem、`≤520px` 2.9rem；`.release--baseline` 用 `--surface-soft` 降低层级；`.release--current` 只用轻微主题渐变高亮。
+- **版本说明 `.version-note`**：细边框、左3px金色强调、浅底；正文两段且仅两段：`版本规则`、`日志归档`。版本号 `code` 不换行。不要加回称谓说明、长解释、多余的 eyebrow。
+- **响应式**：`≤620px` 页脚规则同前；`≤560px` 首屏与 `.summary` 改版、归档 summary 内边距降到1rem、body为.75rem；`≤520px` 时间线紧凑；`≤400px` 页面内边距、release padding1.1rem、归档内边距等再收紧。
+
+## 6. 状态、数据与发布约定（影响布局/内容）
+
+- 根元素状态：`data-palette=shuangdi|xiafei|lihua`；`data-appearance=system|light|dark`；`data-mode=light|dark`。脚本初始默认 `{palette:'shuangdi', appearance:'system'}`；`localStorage` 键见 4.2。首次访问跟随系统；手动拨动开关后保存显式浅/深。
+- 主题变化优先用 View Transitions；菜单开合动画、主题滑块移动、箭头旋转、卡片过渡都受 `prefers-reduced-motion` 降级。不要引入依赖运动才能使用的信息。
+- 三页静态短哈希占位当前均为 `c7888d9`，由 GitHub Actions 在部署准备时替换为当次 `GITHUB_SHA` 前7位；**不要手动把回退值改成上次线上哈希**。线上显示短哈希会随提交变化，不是布局常量。
+- 当前版本为 **v1.0.13 正式版**（2026-12-24），正式版本区只保留该版日志；以后发布新正式版时才归档旧正式版与测试版。页脚操作组固定位置不随版本号改变。
+- 术语：只写「正式版」，不要写「正式上线版」；版本归档、历史记录、主题配色等名称与第5节现状一致。
+- 发布：`main` 推送后由 GitHub Pages 自动部署；完整版本历史/发布包需同步更新；页面只引用运行时文件（三 HTML、appearance.css/js、images/），新增文档不进生产包、也不要从站点页面链接到未发布的文档。
+
+## 7. 变更检查清单
+
+改布局前：
+
+- [ ] 读本文件当前基线与最新 `git log -1`。
+- [ ] 先确认用到的 token/类已存在，优先改共享变量或在 `appearance.css` 现有选择器上扩展。
+- [ ] 若要改页脚，先保持 `info` 左列 / `actions` 右列、控件顺序、等高对齐；三页一起改。
+- [ ] 若要改主题/外观控件，保持默认跟随系统、可访问性、三页一致、菜单开合/Esc/外部点击/方向键/持久化。
+
+改完后：
+
+- [ ] 1440 / 768 / 390 / 320px（及 320–1440 全宽度回归）：无横向溢出；首屏/卡片/页脚不压字。
+- [ ] 页脚：版权与来源仍各占一行左对齐；窄屏操作组换行后各行仍右对齐；历史/返回按钮紧邻主题下拉。
+- [ ] 主题菜单：打开位置正确、选项高亮、字色可读、keyboard可操作；开关浅/深两态滑块、图标正确；默认 system 与持久化未破坏。
+- [ ] 暗/浅 × 三主题：文字对比度保持；hover/focus/reduced motion 正常。
+- [ ] 结构：`details.test-archive` 仍只有一个且默认折叠，summary无小字，记录数正确。
+- [ ] 已同步更新 **LAYOUT.md**（含日期/基线/维护记录）、README（若功能/结构改变）与 CHANGELOG/页面日志（若对外可见）。
+
+## 8. 维护记录
+
+| 日期 | 说明 |
+| --- | --- |
+| 2026-12-25 | 首次建立本基线：记录三页结构、共享组件、完整响应式规则与页脚主题控件约束；界面基线为 `e865b25`（v1.0.13）。 |

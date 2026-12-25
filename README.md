@@ -17,6 +17,8 @@
   <a href="https://github.com/AMEMOES/AMEMOES/actions/workflows/pages.yml"><img src="https://github.com/AMEMOES/AMEMOES/actions/workflows/pages.yml/badge.svg?branch=main" alt="Deploy static site to GitHub Pages"></a>
 </p>
 
+> **改页面前先读**：[`LAYOUT.md`](LAYOUT.md) 是三个页面的布局与视觉基线。任何布局、间距、字号、断点、页脚或主题控件的改动，都必须在同一提交更新该文档；协作约定见 [`AGENTS.md`](AGENTS.md)。
+
 > 当前版本：**v1.0.13 正式版**（2026-12-24）。当前正式版日志只记录本版更新，v1.0.0–v1.0.12 的过往正式版日志已与测试版本一起合并到「版本归档」中显示；已通过响应式、可访问性与主题一致性检查，可用于生产环境。
 
 ## 项目简介
@@ -71,6 +73,8 @@
 ├── appearance.js           主题配色与浅深切换状态、持久化、同步与 View Transitions
 ├── CHANGELOG.md            版本记录维护底稿
 ├── README.md               本文件
+├── LAYOUT.md               页面布局与视觉基线（改布局前先读，改完同步更新）
+├── AGENTS.md               页面修改约定（协作与文档同步要求）
 ├── .gitignore              排除本地备份、编辑器与临时文件
 ├── sync-github.cmd         Windows 同步入口（双击即可运行）
 ├── scripts/
