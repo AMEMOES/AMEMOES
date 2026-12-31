@@ -2,16 +2,16 @@
 
 > **基准确认日期**：2026-12-31
 
-> **站点版本**：v1.0.13正式版（最近更新 2026-12-31）
+> **站点版本**：v1.0.14正式版（最近更新 2026-12-31）
 
-> **当前界面基线**：v1.0.13 · 2026-12-31（站点仅保留单一首页；版本历史页与友链页均已取消，页脚仅保留不可点击版本标签）
+> **当前界面基线**：v1.0.14 · 2026-12-31（站点仅保留单一首页；版本历史页与友链页均已取消，页脚仅保留不可点击版本标签）
 
 本文件是站点唯一运行时页面 `index.html` 的**布局与视觉基线**。上下文压缩、换人维护或隔一段时间再改时，先读本文件，再对照 `README.md` 的功能与主题说明；不要凭记忆重写样式。
 
 ## 0. 维护约定（必须遵守）
 
 1. **先读后改**：改页面结构、CSS、间距、字号、圆角、断点、页脚、主题/外观控件或其交互状态前，先读本文件相关章节。
-2. **何处改**：基础变量在页面内联 `<style>`；三套主题的完整变量、共享装饰与页脚主题控件在 `appearance.css`；状态与交互在 `appearance.js`。不要用重复的内联样式压过共享样式。
+2. **何处改**：基础变量在页面内联 `<style>`；两套主题的完整变量、共享装饰与页脚主题控件在 `appearance.css`；状态与交互在 `appearance.js`。不要用重复的内联样式压过共享样式。
 3. **同提交更新**：每次可见的布局、样式或相关交互变化，都在同一提交修正本文件对应章节、开头基准确认日期/提交及最后的维护记录。只改文案而影响尺寸、换行或计数时，也要核对本文件所列内容基线。
 4. **复用已有体系**：优先使用下面的 `--shell`、`--gap`、`--radius-*`、`--ink*`、`--surface*`、`--accent*`、`--gold*`、`--warm*`、`--hero-*` 变量和现有组件类；不要引入孤立色值、别的字体、别的圆角体系或第三方 UI 库。
 5. **单页维护**：站点只保留首页 `index.html`；友链页与版本历史页均已取消，页脚版本标签不可点击。
@@ -26,7 +26,7 @@
 | 文件 | 负责内容 |
 | --- | --- |
 | `index.html` | 首页主体结构 + 首页内联基础变量/样式 |
-| `appearance.css` | 三套主题完整变量、渐变与首屏纹样、动效、共享好友链接卡片、首页合并卡的上下暖色渐变、页脚主题控件 |
+| `appearance.css` | 两套主题完整变量、渐变与首屏纹样、动效、共享好友链接卡片、首页合并卡的上下暖色渐变、页脚主题控件 |
 | `appearance.js` | 主题/外观状态读写、首屏前应用、主题下拉与深浅开关交互、同步、View Transitions |
 | `README.md` | 功能、主题与本地预览说明 |
 | `CHANGELOG.md` | 仓库内部版本维护底稿，不对应站点页面 |
@@ -45,13 +45,13 @@
 | `--radius-page` | `clamp(1.6rem, 4vw, 2.5rem)` | 同左 |
 | `--radius-card` | `clamp(1.2rem, 2.6vw, 1.65rem)` | 同左 |
 
-- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号（如 `v1.0.13`）、色值等短文本。
+- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号（如 `v1.0.14`）、色值等短文本。
 - `.page-shell`：`display:flex; flex-direction:column; gap:var(--gap)`，宽度 `min(calc(100% - 2rem), var(--shell))` 并水平居中；上下内边距分别为 `clamp(1rem,3vw,2rem)`、`clamp(1.5rem,3vw,2.25rem)`。`≤400px` 时宽度改为 `calc(100% - 1.25rem)`。
 - 没有任何 `position:fixed` 的常驻外观控件，页脚控件在正常文档流中；不要为它们额外加底部占位。
 
 ### 2.2 色彩与表面
 
-- 主题：**霜地 `#E2F0CB`（默认）**、**霞绯 `#FF6B6B`**、**灼华 `#FF5C7F`**；每套均有浅色、深色变量。实际主题由 `data-palette` 决定。
+- 主题：**霜地 `#E2F0CB`（默认）**、**灼华 `#FF5C7F`**；每套均有浅色、深色变量。实际主题由 `data-palette` 决定。
 - 外观状态：`data-appearance="system|light|dark"`（默认 `system`），最终生效值由 `data-mode="light|dark"` 表示；不能把默认改为固定浅色或深色。
 - 主要表面：页面 `--page`；卡片 `--surface`；浅底/提示 `--surface-soft` / `--surface-muted`；暖色强调 `--warm`、`--warm-line`、`--warm-glow`。
 - 文字层级：主文字 `--ink`，次级 `--ink-soft`，辅助 `--ink-faint`；边框 `--line` / `--line-strong`；强调 `--accent` / `--accent-strong` / `--accent-soft` / `--accent-line`。
@@ -82,7 +82,7 @@ footer.site-footer
 ├─ div.site-footer__info               左列：版权信息，统一左对齐
 │  ├─ p.site-footer__icp                ICP备案号（加粗、链接）
 │  ├─ p.site-footer__copy               Copyright © by AMEMOES. All Rights Reserved.
-│  ├─ p.site-footer__credit            主题配色来源 + 三套颜色/色值
+│  ├─ p.site-footer__credit            主题配色来源 + 两套颜色/色值
 │  └─ p.site-footer__links             「友情链接：BBiMax」纯文字入口（第四行）
 └─ div.site-footer__side             右列：更新信息 + 外观操作组，整体靠右
    ├─ div.update-note                   更新日期与寄语；在操作组正上方，与操作组等宽
@@ -98,8 +98,8 @@ footer.site-footer
 - `.site-footer`：flex，允许换行，`justify-content:space-between`，行/列 gap 约 `0.5–0.65rem / 1.5rem`；左右少量内边距。**首页用 `align-items:flex-start`，让左侧版权列与右侧更新信息顶端对齐；首页保持顶部对齐。
 - `.site-footer__info`：grid 单列、`justify-items:start`、gap `0.12rem`、`text-align:left`。**ICP、版权、配色来源、友情链接各占一行并左对齐**，不要合并到一行或居中。前三项是独立 `<p>`；第四行是 `.site-footer__links`，内容为「友情链接：<a href="https://www.bbimax.com/" target="_blank" rel="noopener noreferrer">BBiMax</a>」，其中「友情链接」为纯文字，只有 BBiMax 是外链。页面只有首页，不再链接到已删除的友链页。
 - `.site-footer__links a` 的共享样式在 `appearance.css`：`--accent-strong` 粗体文字、`accent-line` 下划线、下划线偏移0.22em，hover 变 `--accent`；字号继承页脚 `0.83rem`。它是文字链接，不加卡片边框、底色、箭头或按钮内边距。当前仅保留 BBiMax 外链。
-- `.site-footer__credit`：`0.78rem`、行高 1.7；三个 `<span class="site-footer__theme-color">` 内为「色名 + <code>#HEX</code>」，各自 `white-space:nowrap`（色名与色值不可拆行），容器 `text-wrap:pretty`。当前文案：
-  `主题配色源自 中国色：霜地 #E2F0CB、霞绯 #FF6B6B、灼华 #FF5C7F。`
+- `.site-footer__credit`：`0.78rem`、行高 1.7；两个 `<span class="site-footer__theme-color">` 内为「色名 + <code>#HEX</code>」，各自 `white-space:nowrap`（色名与色值不可拆行），容器 `text-wrap:pretty`。当前文案：
+  `主题配色源自 中国色：霜地 #E2F0CB、灼华 #FF5C7F。`
   `中国色` 链接仍开新窗并带 `noopener noreferrer`。
 - `.site-footer__actions`：flex，**允许换行**（`flex-wrap:wrap`）、`align-items:center`、`justify-content:flex-end`、gap `0.45rem 0.75rem`、`margin-left:auto`。顺序固定为**浅深开关 → 主题配色下拉 → 版本标签**；三者同组右对齐、垂直居中。
 - **首页右侧列 `.site-footer__side`**：`display:flex; flex-direction:column; align-items:stretch; gap:0.4rem; max-width:100%; margin-left:auto`。上方是 `.update-note`、下方是 `.site-footer__actions`；两者同宽、右边缘对齐，**更新信息必须在主题控件正上方**。`index.html` 用 `.site-footer__side > .site-footer__actions { margin-left:0; }` 抵消共享样式里用于另两页的 `margin-left:auto`。
@@ -111,7 +111,7 @@ footer.site-footer
 
 **页脚版本标签样式**
 
-- `.site-footer__version`：首页不可点击的版本胶囊标签，inline-flex，gap 约 `0.35rem`，padding `0.25rem 0.72rem`，小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`。当前显示版本 `v1.0.13` 与小号页脚短哈希 `.site-footer__hash`（`data-commit-hash`、`aria-hidden="true"`、title，本地回退值 `c7888d9`，正式部署时替换为当次提交前 7 位）。不要再加 `href`、点击语义或 hover 效果，不要改回链接或恢复版本历史页。**`≤860px` 由 `appearance.css` 统一设 `min-inline-size:9.82rem; justify-content:center`**，保持操作组与更新信息同宽右对齐。实测1440px：标签137.6×29.4px、操作组366.9×29.6px；768px：标签157.1×29.4px、操作组386.4×29.6px单行；390 / 320px：操作组宽370 / 300px、高66.2px，标签换到下一行且右对齐。
+- `.site-footer__version`：首页不可点击的版本胶囊标签，inline-flex，gap 约 `0.35rem`，padding `0.25rem 0.72rem`，小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`。当前显示版本 `v1.0.14` 与小号页脚短哈希 `.site-footer__hash`（`data-commit-hash`、`aria-hidden="true"`、title，本地回退值 `c7888d9`，正式部署时替换为当次提交前 7 位）。不要再加 `href`、点击语义或 hover 效果，不要改回链接或恢复版本历史页。**`≤860px` 由 `appearance.css` 统一设 `min-inline-size:9.82rem; justify-content:center`**，保持操作组与更新信息同宽右对齐。实测1440px：标签137.6×29.4px、操作组366.9×29.6px；768px：标签157.1×29.4px、操作组386.4×29.6px单行；390 / 320px：操作组宽370 / 300px、高66.2px，标签换到下一行且右对齐。
 
 ## 4. 主题与外观控件（页脚，共享 CSS/JS）
 
@@ -127,13 +127,13 @@ footer.site-footer
 
 - `.theme-picker` 在 `.site-footer__actions` 中，位于开关右侧、历史记录入口左侧；`position:relative`、`z-index:20`。`.theme-picker[hidden]` 必须在脚本就绪前隐藏。
 - 触发按钮 `.theme-picker__trigger`：inline-flex，居中排列，gap `0.3rem`，padding `0.36rem 0.55rem 0.36rem 0.72rem`，1px `--line` 边框、`0.72rem` 圆角、`--surface` 背景、轻阴影 `0 3px 10px var(--line)`，字号 `0.8rem`、字重 700、行高 1.25；高度由内容决定约 29.5px，与深浅开关匹配。
-- **按钮内必须显示可见文本说明**：`<span class="theme-picker__label">主题配色：</span>` + `<span data-theme-picker-value>霜地</span>` + 向下箭头 SVG。标签与当前值**同为 `0.8rem`、700、继承行高**（不要一小一大、不同字重）；标签颜色 `--ink-soft`、当前值 `--ink`。`align-items:center`，标签/当前值/箭头中心线一致。箭头 `.95rem`、`--ink-faint`，展开时旋转 180°。**`.theme-picker__value` 必须固定占 `inline-size:3.05em`**：当前三套配色名均为 2 字（霜地 / 霞绯 / 灼华），仍统一保留同一固定槽位，切换时按钮、操作组、首页右侧列与更新信息宽度必须完全一致，不要改成自然宽度撑开。
-- 触发按钮 `aria-expanded="false"`、`aria-controls="theme-picker-menu"`、`aria-label="主题配色：当前名"`；`aria-label` 和值文本由 JS 随状态同步。按钮文本必须随当前配色变为 霜地 / 霞绯 / 灼华。
+- **按钮内必须显示可见文本说明**：`<span class="theme-picker__label">主题配色：</span>` + `<span data-theme-picker-value>霜地</span>` + 向下箭头 SVG。标签与当前值**同为 `0.8rem`、700、继承行高**（不要一小一大、不同字重）；标签颜色 `--ink-soft`、当前值 `--ink`。`align-items:center`，标签/当前值/箭头中心线一致。箭头 `.95rem`、`--ink-faint`，展开时旋转 180°。**`.theme-picker__value` 必须固定占 `inline-size:3.05em`**：当前两套配色名均为 2 字（霜地 / 灼华），仍统一保留同一固定槽位，切换时按钮、操作组、首页右侧列与更新信息宽度必须完全一致，不要改成自然宽度撑开。
+- 触发按钮 `aria-expanded="false"`、`aria-controls="theme-picker-menu"`、`aria-label="主题配色：当前名"`；`aria-label` 和值文本由 JS 随状态同步。按钮文本必须随当前配色变为 霜地 / 灼华。
 - 菜单 `.theme-picker__menu#theme-picker-menu`：绝对定位，`right:0; bottom:calc(100% + 0.45rem)`，**向上展开**；白色表面 `--surface`，宽 `7.2rem`，内边距 `0.35rem`，gap `0.12rem`，圆角 `0.95rem`，边框 `--line`，主题阴影；`z-index:1`（相对 `.theme-picker`），从右下角出现的 0.16s 细微进入动画。
-- 菜单固定三项、纵向排列，纯文字：霜地 / 霞绯 / 灼华。每项 `label.theme-option` 内嵌原生 `input[type=radio][name="theme-palette"]`，可见文字为名称；当前项 `:has(input:checked)` 以 `--accent-soft` 背景 + `--accent-strong` 文字加粗表示。**不要把当前项的「默认」、色值或色球放回下拉内**；颜色解释统一由页脚来源行承担。
+- 菜单固定两项、纵向排列，纯文字：霜地 / 灼华。每项 `label.theme-option` 内嵌原生 `input[type=radio][name="theme-palette"]`，可见文字为名称；当前项 `:has(input:checked)` 以 `--accent-soft` 背景 + `--accent-strong` 文字加粗表示。**不要把当前项的「默认」、色值或色球放回下拉内**；颜色解释统一由页脚来源行承担。
 - 交互（`appearance.js`）：点击触发器开/关；打开后焦点落到当前选项；点选项立即应用主题、收起菜单并把焦点还给触发器；点击已选同一项也收起；`Escape` 收起并还焦；点击外部或焦点移出收起；触发器上 `ArrowDown/ArrowUp` 打开并聚焦当前项；原生 radio 的上下方向键切换并触发全局 `change`；Tab 离开菜单时收起。页面使用 `localStorage`：`mengya.theme.palette`、`mengya.appearance`。
 - 切换优先 `document.startViewTransition()` 做全页柔和交叉淡入；`prefers-reduced-motion` 或旧浏览器直接切。切主题/深浅后悬停/焦点/菜单状态不得丢。
-- 默认选中 **霜地**；选择霞绯/灼华后，触发器显示值、`aria-label`、`data-palette`、radio checked、主题变量一起更新。
+- 默认选中 **霜地**；选择灼华后，触发器显示值、`aria-label`、`data-palette`、radio checked、主题变量一起更新。
 
 ## 5. 逐页结构
 
@@ -165,9 +165,9 @@ footer.site-footer
 
 ## 6. 状态、数据与发布约定（影响布局/内容）
 
-- 根元素状态：`data-palette=shuangdi|xiafei|zhuohua`；`data-appearance=system|light|dark`；`data-mode=light|dark`。脚本初始默认 `{palette:'shuangdi', appearance:'system'}`；`localStorage` 键见 4.2。首次访问跟随系统；手动拨动开关后保存显式浅/深。
+- 根元素状态：`data-palette=shuangdi|zhuohua`；`data-appearance=system|light|dark`；`data-mode=light|dark`。脚本初始默认 `{palette:'shuangdi', appearance:'system'}`；`localStorage` 键见 4.2。首次访问跟随系统；手动拨动开关后保存显式浅/深。
 - 主题变化优先用 View Transitions；菜单开合动画、主题滑块移动、箭头旋转、卡片过渡都受 `prefers-reduced-motion` 降级。不要引入依赖运动才能使用的信息。
-- 当前版本为 **`v1.0.13` 正式版**（最近更新 2026-12-31）。版本号格式是 `vMAJOR.MINOR.PATCH` 语义化版本：修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；**每次更新都递增版本号，不再附加日期码或迭代次数后缀。**首页页脚的版本标签显示 7 位部署短哈希（`data-commit-hash`、`.site-footer__hash`）：源码静态回退值固定为 `c7888d9`，正式部署与 GitHub Pages 发布时替换为当次提交短哈希，不得手动改回退值或删除节点与样式。
+- 当前版本为 **`v1.0.14` 正式版**（最近更新 2026-12-31）。版本号格式是 `vMAJOR.MINOR.PATCH` 语义化版本：修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；**每次更新都递增版本号，不再附加日期码或迭代次数后缀。**首页页脚的版本标签显示 7 位部署短哈希（`data-commit-hash`、`.site-footer__hash`）：源码静态回退值固定为 `c7888d9`，正式部署与 GitHub Pages 发布时替换为当次提交短哈希，不得手动改回退值或删除节点与样式。
 - 版本历史网页与友链页均已取消，首页页脚只保留不可点击的版本标签，位置不随版本号改变；`CHANGELOG.md` 仅作为仓库内部底稿。
 - 术语：只写「正式版」，不要写「正式上线版」；版本归档、历史记录、主题配色等名称与第5节现状一致。
 - 发布：仓库只保留静态网页及其维护文档，不包含上传/部署脚本或 CI 配置。打包时只包含运行时文件（仅 index.html、appearance.css/js、images/，共12个运行时文件），新增文档不进生产包，也不要从站点页面链接到未发布的文档。版本以 `CHANGELOG.md` 维护底稿为准；GitHub Releases 与 Git 标签均已停用，不创建、保留或推送 Release 或标签，本地发布包、校验和与发布说明保留在仓库外。
@@ -215,3 +215,4 @@ footer.site-footer
 | 2026-12-31 | 内部更新记录改为更新时间统计：CHANGELOG.md 从版本章节改为「更新时间记录」，仅追加时间条目；原详细内容与早期测试记录迁入历史归档。快速工具改为顶部插入时间条目，页面与版本标签机制不变。 |
 | 2026-12-31 | 删除友链页 links.html 与相关当前页面说明；首页页脚「友情链接」改纯文字、仅保留 BBiMax 外链。运行时由两页13文件精简为单页12文件，工具校验/部署/线上核验与 README、AGENTS、LAYOUT 同步为单一首页。 |
 | 2026-12-31 | 新增灼华主题 #FF5C7F，替换原梨花白配色：新增浅色与深色两套完整变量及渐变/控件派生色，移除梨花白选择器、色值与主题选项；data-palette 由 shuangdi／xiafei／lihua 改为 shuangdi／xiafei／zhuohua，旧 lihua 偏好自动回退默认霜地。 |
+| 2026-12-31 | 移除霞绯主题：删除 xiafei 的光环、浅色与深色变量块、菜单选项和脚本常量，页脚配色来源只列霜地 #E2F0CB 与灼华 #FF5C7F；data-palette 仅允许 shuangdi／zhuohua，旧 xiafei/lihua 偏好自动回退默认霜地。README 主题表移除失真的视觉特征列，只保留主题名和主题色。 |

@@ -2,7 +2,7 @@
  * 萌芽の资料库 · 主题配色与外观控制器 appearance.js
  * ---------------------------------------------------------------------------
  * 功能：
- *   1. 在首屏绘制前应用三套主题配色（霜地默认、霞绯、灼华）与
+ *   1. 在首屏绘制前应用两套主题配色（霜地默认、灼华）与
  *      初始跟随系统 / 手动浅色或深色的外观，避免闪烁。
  *   2. 页脚主题操作组：浅色 / 深色切换开关、主题配色下拉选择与不可点击版本标签，支持键盘与读屏操作。
  *   3. 把选择保存到 localStorage。
@@ -15,7 +15,6 @@
   const root = document.documentElement;
   const PALETTES = Object.freeze({
     shuangdi: { name: '霜地', isDefault: true },
-    xiafei: { name: '霞绯' },
     zhuohua: { name: '灼华' }
   });
   const APPEARANCES = Object.freeze({
@@ -44,7 +43,7 @@
       const savedPalette = window.localStorage.getItem(STORAGE_KEYS.palette);
       // 兼容此前主题面板保存过的外观选择；旧外观值仍为 system / light / dark。
       const savedAppearance = window.localStorage.getItem(STORAGE_KEYS.appearance) || window.localStorage.getItem(LEGACY_APPEARANCE_KEY);
-      // 旧默认主题 mengya 解析为霜地；已移除的梨花白 lihua 不在有效表中，自动回退默认霜地。
+      // 旧主题 mengya 解析为霜地；已移除的梨花白 lihua、霞绯 xiafei 自动回退默认霜地。
       if (savedPalette === 'mengya') palette = 'shuangdi';
       else if (savedPalette && owns(PALETTES, savedPalette)) palette = savedPalette;
       if (savedAppearance && owns(APPEARANCES, savedAppearance)) appearance = savedAppearance;
