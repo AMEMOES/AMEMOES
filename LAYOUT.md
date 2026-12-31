@@ -2,11 +2,11 @@
 
 > **基准确认日期**：2026-12-31
 
-> **站点版本**：v1.0.11正式版（最近更新 2026-12-31）
+> **站点版本**：v1.0.12正式版（最近更新 2026-12-31）
 
-> **当前界面基线**：v1.0.11 · 2026-12-31（版本历史页已取消，首页与友链页页脚仅保留不可点击版本标签；保留快速更新机制、紧凑友链网格与两页主题控件）
+> **当前界面基线**：v1.0.12 · 2026-12-31（站点仅保留单一首页；版本历史页与友链页均已取消，页脚仅保留不可点击版本标签）
 
-本文件是两个运行时页面（`index.html`、`links.html`）的**布局与视觉单一基线**。上下文压缩、换人维护或隔一段时间再改时，先读本文件，再对照 `README.md` 的功能与主题说明；不要凭记忆重写样式。
+本文件是站点唯一运行时页面 `index.html` 的**布局与视觉基线**。上下文压缩、换人维护或隔一段时间再改时，先读本文件，再对照 `README.md` 的功能与主题说明；不要凭记忆重写样式。
 
 ## 0. 维护约定（必须遵守）
 
@@ -14,7 +14,7 @@
 2. **何处改**：基础变量在页面内联 `<style>`；三套主题的完整变量、共享装饰与页脚主题控件在 `appearance.css`；状态与交互在 `appearance.js`。不要用重复的内联样式压过共享样式。
 3. **同提交更新**：每次可见的布局、样式或相关交互变化，都在同一提交修正本文件对应章节、开头基准确认日期/提交及最后的维护记录。只改文案而影响尺寸、换行或计数时，也要核对本文件所列内容基线。
 4. **复用已有体系**：优先使用下面的 `--shell`、`--gap`、`--radius-*`、`--ink*`、`--surface*`、`--accent*`、`--gold*`、`--warm*`、`--hero-*` 变量和现有组件类；不要引入孤立色值、别的字体、别的圆角体系或第三方 UI 库。
-5. **两页同步**：页脚主题控件与版本标签在首页、友链页使用同一套 DOM 顺序和共享 CSS；修改一处必须同步另一页。版本历史页已取消，页脚版本标签不可点击。
+5. **单页维护**：站点只保留首页 `index.html`；友链页与版本历史页均已取消，页脚版本标签不可点击。
 6. **验收**：至少回归 1440、768、390、320px；确认无横向溢出、页脚无重叠、主题菜单可点击/键盘操作、深浅开关状态正确、默认仍跟随系统。改完执行 `git diff --check`。
 
 已明确移除、**不要复活**的设计：首页底部独立「友情链接」大卡片（`.card.friend-links` 及「查看友链页」入口，首页只在左侧页脚保留文字链接）；把资料入口与群组入口拆回两张独立卡片；右下角悬浮调色盘按钮/大弹窗；三枚颜色圆球；主题选项中的颜色代码或「默认」文字；「测试版本归档」小字；独立的「正式版归档」区块（全部正式版日志现已合并到当前正式版卡片，不得拆回）；日期码/迭代次数版本后缀、独立版本历史页以及旧版占位版本号。
@@ -26,7 +26,6 @@
 | 文件 | 负责内容 |
 | --- | --- |
 | `index.html` | 首页主体结构 + 首页内联基础变量/样式 |
-| `links.html` | 友链页主体结构 + 该页内联基础变量/样式 |
 | `appearance.css` | 三套主题完整变量、渐变与首屏纹样、动效、共享好友链接卡片、首页合并卡的上下暖色渐变、页脚主题控件 |
 | `appearance.js` | 主题/外观状态读写、首屏前应用、主题下拉与深浅开关交互、同步、View Transitions |
 | `README.md` | 功能、主题与本地预览说明 |
@@ -39,14 +38,14 @@
 
 ### 2.1 尺寸与字体
 
-| Token | 首页 | 友链页 |
+| Token | 首页 |
 | --- | --- | --- |
 | `--shell` | `62rem`（约 992px） | `60rem`（960px） |
 | `--gap` | `clamp(0.7rem, 1.6vw, 0.9rem)` | `clamp(0.85rem, 2vw, 1.15rem)` |
 | `--radius-page` | `clamp(1.6rem, 4vw, 2.5rem)` | 同左 |
 | `--radius-card` | `clamp(1.2rem, 2.6vw, 1.65rem)` | 同左 |
 
-- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号（如 `v1.0.11`）、色值等短文本。
+- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号（如 `v1.0.12`）、色值等短文本。
 - `.page-shell`：`display:flex; flex-direction:column; gap:var(--gap)`，宽度 `min(calc(100% - 2rem), var(--shell))` 并水平居中；上下内边距分别为 `clamp(1rem,3vw,2rem)`、`clamp(1.5rem,3vw,2.25rem)`。`≤400px` 时宽度改为 `calc(100% - 1.25rem)`。
 - 没有任何 `position:fixed` 的常驻外观控件，页脚控件在正常文档流中；不要为它们额外加底部占位。
 
@@ -70,14 +69,13 @@
 
 ### 3.1 卡片与入口
 
-- `.card`：细边框 `--line`、`--surface` 背景、`--radius-card`、`--shadow-soft`；首页内边距 `clamp(1rem,2.2vw,1.55rem)`，友链页 `clamp(1.25rem,3vw,2.1rem)`；友链页的 `.friends-panel` 另行收紧为 `clamp(1rem,2vw,1.4rem)`，`≤400px` 为 `0.95rem`。
+- `.card`：细边框 `--line`、`--surface` 背景、`--radius-card`、`--shadow-soft`；首页内边距 `clamp(1rem,2.2vw,1.55rem)`。好友页及其专用卡片样式已移除。
 - 首页 `.resource-link`、`.channel` 为整块可点击入口：图标块在左、标题/说明居中偏左、箭头置右（`margin-left:auto`）。图标块约 `2.4–2.45rem`，圆角 `0.72rem`。
-- 共享 `.friend-link`（`appearance.css`）：仅友链页 `.friends-list` 使用（首页的原独立大卡片已移除）；紧凑横向 flex，padding `0.8rem 0.85rem`、gap `0.72rem`、圆角 `0.9rem`；左标记块 `.friend-link__mark` 2.8rem 方、圆角0.8rem，中间 `.friend-link__content`（名称 `clamp(1.02rem,1.45vw,1.12rem)`、描述0.86rem/行高1.55、等宽 URL 0.74rem），右圆形 `.friend-link__arrow` 1.9rem；浅色 surface 卡片。`≤480px` 再收紧为 padding `0.72rem 0.78rem`、mark 2.6rem、arrow 1.78rem，`≤350px` 为 padding `0.68rem`、mark 2.4rem、arrow 1.65rem；卡片高度随正文自然决定，同行由网格等高。
-- 三段式深色 `.hero`：首页为「文字 + 头像」上排、域名行跨满第二排；友链页为「返回首页 + 标题 + 导语」左、角色头像右。
+- 三段式深色 `.hero`：首页为「文字 + 头像」上排、域名行跨满第二排。
 
 ### 3.2 页脚
 
-**DOM 顺序（两页共享同一套外观控件；首页多一个右侧更新信息列）：**
+**DOM 顺序（首页页脚右侧为更新信息与主题操作组）：**
 
 ```text
 footer.site-footer
@@ -86,9 +84,9 @@ footer.site-footer
 │  ├─ p.site-footer__copy               Copyright © by AMEMOES. All Rights Reserved.
 │  ├─ p.site-footer__credit            主题配色来源 + 三套颜色/色值
 │  └─ p.site-footer__links             「友情链接：BBiMax」纯文字入口（第四行）
-└─ div.site-footer__side（仅首页）       右列：更新信息 + 外观操作组，整体靠右
+└─ div.site-footer__side             右列：更新信息 + 外观操作组，整体靠右
    ├─ div.update-note                   更新日期与寄语；在操作组正上方，与操作组等宽
-   └─ div.site-footer__actions          （友链页的 footer 直接放这个操作组）
+   └─ div.site-footer__actions          操作组：开关、主题配色下拉、版本标签
       ├─ div.appearance-dock[hidden]    仅包住开关；脚本就绪后显示
       │  └─ button.appearance-mode-switch[data-appearance-toggle]
       ├─ div.theme-picker[hidden]        主题配色下拉；脚本就绪后显示
@@ -97,9 +95,9 @@ footer.site-footer
 
 **排版规则**
 
-- `.site-footer`：flex，允许换行，`justify-content:space-between`，行/列 gap 约 `0.5–0.65rem / 1.5rem`；左右少量内边距。**首页用 `align-items:flex-start`，让左侧版权列与右侧更新信息顶端对齐；友链页保持 `align-items:flex-end`。** 首页比友链页略紧凑。
-- `.site-footer__info`：grid 单列、`justify-items:start`、gap `0.12rem`、`text-align:left`。**ICP、版权、配色来源、友情链接各占一行并左对齐**，不要合并到一行或居中。前三项是独立 `<p>`；第四行是 `.site-footer__links`，内容为 `<a href="links.html">友情链接</a>：<a href="https://www.bbimax.com/" target="_blank" rel="noopener noreferrer">BBiMax</a>`，两页一致，不要做成按钮、胶囊或图标。首页只有此处展示 BBiMax 及进入独立友链页的入口。
-- `.site-footer__links a` 的共享样式在 `appearance.css`：`--accent-strong` 粗体文字、`accent-line` 下划线、下划线偏移0.22em，hover 变 `--accent`；字号继承页脚 `0.83rem`。它是文字链接，不加卡片边框、底色、箭头或按钮内边距。当前友链仅 BBiMax（与 `links.html` 的 `.friends-list` 一致）；以后新增友链时同样要在两页此行的「友情链接」后全部追加以 `、` 分隔的站名并链接。
+- `.site-footer`：flex，允许换行，`justify-content:space-between`，行/列 gap 约 `0.5–0.65rem / 1.5rem`；左右少量内边距。**首页用 `align-items:flex-start`，让左侧版权列与右侧更新信息顶端对齐；首页保持顶部对齐。
+- `.site-footer__info`：grid 单列、`justify-items:start`、gap `0.12rem`、`text-align:left`。**ICP、版权、配色来源、友情链接各占一行并左对齐**，不要合并到一行或居中。前三项是独立 `<p>`；第四行是 `.site-footer__links`，内容为「友情链接：<a href="https://www.bbimax.com/" target="_blank" rel="noopener noreferrer">BBiMax</a>」，其中「友情链接」为纯文字，只有 BBiMax 是外链。页面只有首页，不再链接到已删除的友链页。
+- `.site-footer__links a` 的共享样式在 `appearance.css`：`--accent-strong` 粗体文字、`accent-line` 下划线、下划线偏移0.22em，hover 变 `--accent`；字号继承页脚 `0.83rem`。它是文字链接，不加卡片边框、底色、箭头或按钮内边距。当前仅保留 BBiMax 外链。
 - `.site-footer__credit`：`0.78rem`、行高 1.7；三个 `<span class="site-footer__theme-color">` 内为「色名 + <code>#HEX</code>」，各自 `white-space:nowrap`（色名与色值不可拆行），容器 `text-wrap:pretty`。当前文案：
   `主题配色源自 中国色：霜地 #E2F0CB、霞绯 #FF6B6B、梨花白 #F8F5F0。`
   `中国色` 链接仍开新窗并带 `noopener noreferrer`。
@@ -108,12 +106,12 @@ footer.site-footer
 - **更新信息 `.update-note`**：原在 `.notes-card` 右侧，现为首页页脚右侧列顶部。为适配页脚收紧为 `font-size:0.8rem`、行高1.55、padding `0.5rem 0.72rem 0.52rem`、圆角0.78rem；保留 1.2rem × 2px 金色小横线、暖底、粗体日期与寄语。日期和寄语各占一行；宽度跟随右侧列（1440px 实测与操作组同为 372.7px，间距6.4px，信息块高约63.5px、右侧列高约99.5px、页脚高约109.1px），不要再放大回原来的宽高二栏提示卡。
 - 1440px：左侧信息列与右侧更新信息列同一行并**顶部对齐**（实测同为 footer 顶 +8.8px）；右侧列内部自上而下为更新信息、外观操作组（三个控件同行）。新增友情链接后左列高约96.7px，右列约99.5px，底部仅差约2.8px，视觉近乎齐平；不要再用底部对齐把左列压下去。
 - 768px：右侧整列换到左列信息下方并保持靠右；列内仍是更新信息在上、三个控件在下（同行），更新信息宽度与操作组一致。
-- `≤620px`：`.site-footer` 改纵向单列、左对齐、左右内边距归零；`.site-footer > .site-footer__side` `align-self:flex-end`（友链页没有该层，直接对 `.site-footer__actions` 应用）。首页更新信息仍位于操作组上方、占满右侧列宽；空间不足时操作组内部再 `flex-wrap`：当前在 390px 与 320px 下，开关 + 主题配色下拉在第一行，版本标签换到下一行，**各行仍右对齐**。这是预期行为。
+- `≤620px`：`.site-footer` 改纵向单列、左对齐、左右内边距归零；`.site-footer > .site-footer__side` `align-self:flex-end`。首页更新信息仍位于操作组上方、占满右侧列宽；空间不足时操作组内部再 `flex-wrap`：当前在 390px 与 320px 下，开关 + 主题配色下拉在第一行，版本标签换到下一行，**各行仍右对齐**。这是预期行为。
 - 旧版悬浮定位、页面底部占位均已移除；不要再恢复。
 
 **页脚版本标签样式**
 
-- `.site-footer__version`：首页与友链页共用的不可点击胶囊标签，inline-flex，gap 约 `0.35rem`，padding `0.25rem 0.72rem`，小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`。当前显示版本 `v1.0.11` 与小号页脚短哈希 `.site-footer__hash`（`data-commit-hash`、`aria-hidden="true"`、title，本地回退值 `c7888d9`，正式部署时替换为当次提交前 7 位）。不要再加 `href`、点击语义或 hover 效果，不要改回链接或恢复版本历史页。**`≤860px` 由 `appearance.css` 统一设 `min-inline-size:9.82rem; justify-content:center`**，让两个页面的操作组保持同宽、同高、同换行。实测1440px：标签137.6×29.4px、操作组366.9×29.6px；768px：标签157.1×29.4px、操作组386.4×29.6px单行；390 / 320px：操作组宽370 / 300px、高66.2px，标签换到下一行且右对齐。
+- `.site-footer__version`：首页不可点击的版本胶囊标签，inline-flex，gap 约 `0.35rem`，padding `0.25rem 0.72rem`，小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`。当前显示版本 `v1.0.12` 与小号页脚短哈希 `.site-footer__hash`（`data-commit-hash`、`aria-hidden="true"`、title，本地回退值 `c7888d9`，正式部署时替换为当次提交前 7 位）。不要再加 `href`、点击语义或 hover 效果，不要改回链接或恢复版本历史页。**`≤860px` 由 `appearance.css` 统一设 `min-inline-size:9.82rem; justify-content:center`**，保持操作组与更新信息同宽右对齐。实测1440px：标签137.6×29.4px、操作组366.9×29.6px；768px：标签157.1×29.4px、操作组386.4×29.6px单行；390 / 320px：操作组宽370 / 300px、高66.2px，标签换到下一行且右对齐。
 
 ## 4. 主题与外观控件（页脚，共享 CSS/JS）
 
@@ -133,7 +131,7 @@ footer.site-footer
 - 触发按钮 `aria-expanded="false"`、`aria-controls="theme-picker-menu"`、`aria-label="主题配色：当前名"`；`aria-label` 和值文本由 JS 随状态同步。按钮文本必须随当前配色变为 霜地 / 霞绯 / 梨花白。
 - 菜单 `.theme-picker__menu#theme-picker-menu`：绝对定位，`right:0; bottom:calc(100% + 0.45rem)`，**向上展开**；白色表面 `--surface`，宽 `7.2rem`，内边距 `0.35rem`，gap `0.12rem`，圆角 `0.95rem`，边框 `--line`，主题阴影；`z-index:1`（相对 `.theme-picker`），从右下角出现的 0.16s 细微进入动画。
 - 菜单固定三项、纵向排列，纯文字：霜地 / 霞绯 / 梨花白。每项 `label.theme-option` 内嵌原生 `input[type=radio][name="theme-palette"]`，可见文字为名称；当前项 `:has(input:checked)` 以 `--accent-soft` 背景 + `--accent-strong` 文字加粗表示。**不要把当前项的「默认」、色值或色球放回下拉内**；颜色解释统一由页脚来源行承担。
-- 交互（`appearance.js`）：点击触发器开/关；打开后焦点落到当前选项；点选项立即应用主题、收起菜单并把焦点还给触发器；点击已选同一项也收起；`Escape` 收起并还焦；点击外部或焦点移出收起；触发器上 `ArrowDown/ArrowUp` 打开并聚焦当前项；原生 radio 的上下方向键切换并触发全局 `change`；Tab 离开菜单时收起。两页共享 `localStorage`：`mengya.theme.palette`、`mengya.appearance`。
+- 交互（`appearance.js`）：点击触发器开/关；打开后焦点落到当前选项；点选项立即应用主题、收起菜单并把焦点还给触发器；点击已选同一项也收起；`Escape` 收起并还焦；点击外部或焦点移出收起；触发器上 `ArrowDown/ArrowUp` 打开并聚焦当前项；原生 radio 的上下方向键切换并触发全局 `change`；Tab 离开菜单时收起。页面使用 `localStorage`：`mengya.theme.palette`、`mengya.appearance`。
 - 切换优先 `document.startViewTransition()` 做全页柔和交叉淡入；`prefers-reduced-motion` 或旧浏览器直接切。切主题/深浅后悬停/焦点/菜单状态不得丢。
 - 默认选中 **霜地**；选择霞绯/梨花白后，触发器显示值、`aria-label`、`data-palette`、radio checked、主题变量一起更新。
 
@@ -160,38 +158,19 @@ footer.site-footer
 - **群组入口（合并卡下半区）**：使用 `.community-section`（不再带 `.card` / `.community-card` 类），`display:grid` 左说明 `minmax(15rem,.85fr)` / 右 `.channel-list` `minmax(0,1.15fr)`，`gap:clamp(0.9rem,2.2vw,1.5rem)`。与上方资料区之间用 `border-top:1px solid var(--warm-line)` 分隔，并留 `margin-top/padding-top:clamp(0.9rem,2.2vw,1.35rem)`；不再有单独外框。频道列表两列，每项为图标+文字+箭头。`≤860px` 群组区改单列（`gap:0.8rem`），`≤520px` 频道列表单列。1440px 合并卡总高约259px（原两卡合计约281px）。
 - **提示卡**：`.notes-card` 现为单列整宽卡片（`display:block`），内部 `.notes-card__tips` 仍是两条「图标+文本」的 grid；`aria-label="站点提示与联系方式"`。**不要再把 update-note 放回这里**，原两栏栅格及 `≤840px` 单列规则已移除。
 - **更新信息**：`.update-note` 在首页页脚 `.site-footer__side` 的顶部、主题操作组正上方，与操作组等宽并靠右；本轮日期更新为 `<time datetime="2026-12-31">`，可见文案「本页内容于2026年12月31日更新，」；寄语保留「马到成功！愿伟大的祖国更加繁荣昌盛！」和 inner `span.nowrap`。更新时同步改日期与寄语；日期 `time` 保留 `white-space:nowrap`。1440px 实测：更新信息高约63.5px；当前首页操作组宽约392.2px，更新信息跟随同宽，右侧列高仍约99.5px；页脚左列高约96.7px，左右顶部对齐。
-- **首页友链入口**：首页已移除独立的 `.card.friend-links` 大卡片及其全部内联样式（原左介绍/右 BBiMax 的 `.friend-link`、「查看友链页」等），不要再恢复。首页只在左侧页脚保留「友情链接：BBiMax」纯文字链接；完整友链卡片只出现在 `links.html`。
+- **友情链接**：独立友链页 `links.html` 已取消，`.friends-list`、`.friends-panel`、`.friend-link` 等页面内容不再存在；首页页脚只保留「友情链接：BBiMax」纯文字行，其中 BBiMax 为外链。
 - **首页专属断点**：`≤860` 群组区单列并把域名列表靠左；`≤760` 资料两栏单列；`≤680` 首屏改四行（见下）且域名列表固定 2×2 等宽网格；`≤520` 频道单列、resource-link与提示略缩；`≤400` page-shell/卡片内边距/h2/domain字号收紧；`≤360` hero说明0.92rem；`≤350` hero padding-inline1.1rem、说明0.85rem、域名按钮更紧。
 - **首页首屏≤680px顺序**：`.hero__content{display:contents}` 后成为四行：①问候语+右侧小头像（5.2rem），②主标题跨满，③说明，④域名导航（`flex-direction:column`，域名列表固定 2×2 等宽网格，`.domain` 内容居中）。不要恢复为左右双栏或按内容宽度自然换行。
 - **固定文案/数据**：顶部 `欢迎访问`；H1 `萌芽の资料库` + `by AMEMOES`；维护说明以「本站专注动画、游戏等内容的转载和分享，由管理员 AMEMOES 维护并更新。」为准；更新寄语日期与正文按 `README.md` 的日期约定同步（本轮版本更新基线为 2026-12-31，纯样式改动不改日期）。
-
-### 5.2 友链页 `links.html`
-
-```text
-.page-shell
-├─ header.hero                       左：返回首页 / H1 友情链接 / 导语；右：角色头像
-├─ main#main-content
-│  ├─ section.card.friends-panel     标题行 + 说明 + ul.friends-list
-│  └─ section.card.friends-apply     左图标 + 右交换友链说明
-└─ footer.site-footer
-```
-
-- `--shell:60rem`，`--gap:clamp(0.85rem,2vw,1.15rem)`，`main` 为单列 grid。
-- **页首横幅**：`grid-template-columns:minmax(0,1fr) clamp(6.5rem,15vw,9.75rem)`，列距 `clamp(1.25rem,4vw,2.5rem)`，padding `clamp(1.5rem,4.6vw,3.25rem)`；左侧依次是带左箭头的胶囊 `.back-link`、H1「友情链接」（`clamp(2.5rem,6.8vw,4.25rem)`）、导语（最大宽度 34rem、`clamp(1rem,1.6vw,1.06rem)`）；右侧圆形头像最大9.75rem。
-- `≤560px`：`.hero__content{display:contents}`，第一行 `back-link` + 小头像（4.75rem），第二行大标题，第三行导语。
-- **已收录站点**：`.friends-panel` 纵向 flex，gap `0.72rem`、padding `clamp(1rem,2vw,1.4rem)`；头部 `.friends-panel__head` 仅保留 h2「已收录站点」（`clamp(1.2rem,2.2vw,1.45rem)`）与右侧小号数量胶囊，两端对齐并垂直居中；不要再加入 `FRIEND LINKS` 英文眉题或多余包裹层。导语 0.86rem/行高1.65。`ul.friends-list` 使用 **`repeat(auto-fill,minmax(min(100%,15rem),1fr))`**、gap `0.78rem`，每项是可整块点击的 `.friend-link`。`auto-fill` 会保留空网格轨道，因此只有一条友链时卡片也保持列宽，不被拉成整行大卡。实测 1440 / 1280 / 1024 为三列（1440px 单卡约296.1×94.3px；900px 仍三列），768 / 620 为两列，≤540px 为单列（390px 卡片约337.6×88.2px、320px约267.6×86.1px）。当前仅 BBiMax 一条（数量徽标「1 个站点」）。
-- **交换友链卡片**：`.friends-apply` 横向 flex（图标 2.8rem 方在左、说明在右）；暖色边框、主题强调图标底。`≤400px` 收紧间距与图标至2.45rem、卡片内边距1.1rem。
-- `≤400px`：`.page-shell` 宽度规则同全局；`hero` padding-inline1.25rem。
-- **内容约定**：仅内部页脚链接为「返回首页」；所有友链外链均 `target="_blank" rel="noopener noreferrer"`；列表数量徽标与 `li` 数保持一致；交换友链邮箱使用 `mailto:` 链接。
 
 ## 6. 状态、数据与发布约定（影响布局/内容）
 
 - 根元素状态：`data-palette=shuangdi|xiafei|lihua`；`data-appearance=system|light|dark`；`data-mode=light|dark`。脚本初始默认 `{palette:'shuangdi', appearance:'system'}`；`localStorage` 键见 4.2。首次访问跟随系统；手动拨动开关后保存显式浅/深。
 - 主题变化优先用 View Transitions；菜单开合动画、主题滑块移动、箭头旋转、卡片过渡都受 `prefers-reduced-motion` 降级。不要引入依赖运动才能使用的信息。
-- 当前版本为 **`v1.0.11` 正式版**（最近更新 2026-12-31）。版本号格式是 `vMAJOR.MINOR.PATCH` 语义化版本：修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；**每次更新都递增版本号，不再附加日期码或迭代次数后缀。**首页与友链页的页脚版本标签显示 7 位部署短哈希（`data-commit-hash`、`.site-footer__hash`）：源码静态回退值固定为 `c7888d9`，正式部署与 GitHub Pages 发布时替换为当次提交短哈希，不得手动改回退值或删除节点与样式。
-- 版本历史网页已取消，两页页脚只保留不可点击的版本标签，位置不随版本号改变；`CHANGELOG.md` 仅作为仓库内部底稿。
+- 当前版本为 **`v1.0.12` 正式版**（最近更新 2026-12-31）。版本号格式是 `vMAJOR.MINOR.PATCH` 语义化版本：修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；**每次更新都递增版本号，不再附加日期码或迭代次数后缀。**首页页脚的版本标签显示 7 位部署短哈希（`data-commit-hash`、`.site-footer__hash`）：源码静态回退值固定为 `c7888d9`，正式部署与 GitHub Pages 发布时替换为当次提交短哈希，不得手动改回退值或删除节点与样式。
+- 版本历史网页与友链页均已取消，首页页脚只保留不可点击的版本标签，位置不随版本号改变；`CHANGELOG.md` 仅作为仓库内部底稿。
 - 术语：只写「正式版」，不要写「正式上线版」；版本归档、历史记录、主题配色等名称与第5节现状一致。
-- 发布：仓库只保留静态网页及其维护文档，不包含上传/部署脚本或 CI 配置。打包时只包含运行时文件（两 HTML、appearance.css/js、images/，共13个运行时文件），新增文档不进生产包，也不要从站点页面链接到未发布的文档。版本以 `CHANGELOG.md` 维护底稿为准；GitHub Releases 与 Git 标签均已停用，不创建、保留或推送 Release 或标签，本地发布包、校验和与发布说明保留在仓库外。
+- 发布：仓库只保留静态网页及其维护文档，不包含上传/部署脚本或 CI 配置。打包时只包含运行时文件（仅 index.html、appearance.css/js、images/，共12个运行时文件），新增文档不进生产包，也不要从站点页面链接到未发布的文档。版本以 `CHANGELOG.md` 维护底稿为准；GitHub Releases 与 Git 标签均已停用，不创建、保留或推送 Release 或标签，本地发布包、校验和与发布说明保留在仓库外。
 
 ## 7. 变更检查清单
 
@@ -199,8 +178,8 @@ footer.site-footer
 
 - [ ] 读本文件当前基线与最新 `git log -1`。
 - [ ] 先确认用到的 token/类已存在，优先改共享变量或在 `appearance.css` 现有选择器上扩展。
-- [ ] 若要改页脚，保持 `.site-footer__info` 左列（四行：ICP、版权、配色来源、友情链接：BBiMax）；首页右列为 `.site-footer__side`（更新信息在上、操作组在下、同宽右对齐），友链页右列直接是操作组；两页共享控件一起改。
-- [ ] 若要改主题/外观控件，保持默认跟随系统、可访问性、两页一致、菜单开合/Esc/外部点击/方向键/持久化。
+- [ ] 若要改页脚，保持 `.site-footer__info` 左列（四行：ICP、版权、配色来源、友情链接：BBiMax）；首页右列为 `.site-footer__side`（更新信息在上、操作组在下、同宽右对齐），页面只保留首页一套控件。
+- [ ] 若要改主题/外观控件，保持默认跟随系统、可访问性、单页一致、菜单开合/Esc/外部点击/方向键/持久化。
 
 改完后：
 
@@ -234,3 +213,4 @@ footer.site-footer
 | 2026-12-31 | 停用 Git 标签：快速工具不再创建或推送标签，预检只核对 main 同步，发布报告标记标签与 Release 均已停用；GitHub 与本地现有标签已删除，README、AGENTS 与 LAYOUT 同步为无标签、无 Release 流程。 |
 | 2026-12-31 | 取消版本更新历史网页：删除 changelog.html 及 LAYOUT 中的整节说明；页脚由 a.site-footer__link 改为不可点击的 span.site-footer__version，移除历史图标、跳转语义与 hover，仅保留版本号与短哈希。运行时由三页14个文件精简为两页13个文件，日志只维护在 CHANGELOG.md，部署与线上核验改为两页。 |
 | 2026-12-31 | 内部更新记录改为更新时间统计：CHANGELOG.md 从版本章节改为「更新时间记录」，仅追加时间条目；原详细内容与早期测试记录迁入历史归档。快速工具改为顶部插入时间条目，页面与版本标签机制不变。 |
+| 2026-12-31 | 删除友链页 links.html 与相关当前页面说明；首页页脚「友情链接」改纯文字、仅保留 BBiMax 外链。运行时由两页13文件精简为单页12文件，工具校验/部署/线上核验与 README、AGENTS、LAYOUT 同步为单一首页。 |
