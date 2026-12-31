@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   萌芽の资料库 · 版本历史页
-  · 当前版本：v1.0.6（正式版）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。版本规则与快速更新约定见 README.md 与 AGENTS.md。
+  · 当前版本：v1.0.7（正式版）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。版本规则与快速更新约定见 README.md 与 AGENTS.md。
   · 全部正式版更新日志合并在「正式版本」区的唯一卡片中并始终展开；测试版按日归并后收进折叠归档并注明“当日 N 次更新”。发布时同步本页、CHANGELOG.md 与首页页脚。
   · 三套主题配色、渐变与外观切换、深色模式和图标路径均与首页保持一致，所有资源均为本地文件。
 -->
@@ -1200,8 +1200,8 @@
         <div class="summary__item">
           <dt>当前版本</dt>
           <dd class="summary__release">
-            <span class="summary__version">v1.0.6</span>
-            <span class="summary__hash" data-commit-hash title="GitHub 提交短哈希">543011e</span>
+            <span class="summary__version">v1.0.7</span>
+            <span class="summary__hash" data-commit-hash title="GitHub 提交短哈希">5b10556</span>
             <span class="summary__stage">正式版</span>
           </dd>
         </div>
@@ -1224,7 +1224,7 @@
 
         <article class="release release--current release--stable" aria-labelledby="release-current">
           <div class="release__meta">
-            <span class="release__version">v1.0.6</span>
+            <span class="release__version">v1.0.7</span>
             <span class="release__badge">正式版</span>
             <time datetime="2026-12-31">2026年12月31日</time>
           </div>
@@ -1234,7 +1234,7 @@
             <span>全部正式版 · 自 <code>v1.0.0</code> 起</span>
           </p>
           <ul class="release__changes">
-            <li><span class="change-tag">版本号</span><p>正式版采用 <code>vMAJOR.MINOR.PATCH</code> 语义化格式，当前正式版为 <code>v1.0.6</code>。修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；每次更新都递增版本号，不再使用日期码或迭代次数后缀。页脚和版本概况在版本号后显示 7 位提交短哈希；源码静态回退值为 <code>c7888d9</code>，正式站点和 GitHub Pages 发布时替换为当次提交短哈希。全部正式版更新日志合并至当前版本，不再单设正式版归档。</p></li>
+            <li><span class="change-tag">版本号</span><p>正式版采用 <code>vMAJOR.MINOR.PATCH</code> 语义化格式，当前正式版为 <code>v1.0.7</code>。修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；每次更新都递增版本号，不再使用日期码或迭代次数后缀。页脚和版本概况在版本号后显示 7 位提交短哈希；源码静态回退值为 <code>c7888d9</code>，正式站点和 GitHub Pages 发布时替换为当次提交短哈希。全部正式版更新日志合并至当前版本，不再单设正式版归档。</p></li>
             <li><span class="change-tag">正式版基线</span><p>采用语义化 HTML5 与原生 CSS / JavaScript，零框架、零第三方依赖；补齐 <code>lang</code>、<code>viewport</code>、唯一 <code>h1</code>、<code>time</code> 与 <code>mailto:</code>，加入跳过导航、键盘焦点、<code>aria-*</code> 状态、装饰图形隐藏、<code>prefers-reduced-motion</code> 与强制高对比度回退。使用本地多尺寸图标与 1024px 立绘（WebP 优先、PNG 回退），从 320px 起完成响应式适配。</p></li>
             <li><span class="change-tag">主题与外观</span><p>提供霜地（默认）<code>#E2F0CB</code>、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code> 三套主题，每套均有浅色、深色变量；默认外观跟随系统，手动切换后持久化并跨页、跨标签页同步。首屏三色渐变、霜点 / 星点纹样与柔光、渐变标题、卡片斜向渐变、按钮、边框、头像光环和阴影随主题联动；切换采用 View Transitions，并遵守 <code>prefers-reduced-motion</code>。</p></li>
             <li><span class="change-tag">主题控件</span><p>页脚右侧依次为浅深开关、带可见「主题配色：」标签的纯文字下拉、历史记录（版本历史页为「返回首页」）入口，三者同组右对齐并垂直居中。菜单在按钮上方展开，列出霜地 / 霞绯 / 梨花白，当前项高亮，支持方向键、Esc 与点击外部关闭；当前配色名使用固定的 <code>3.05em</code> 槽位，切换「梨花白」不会撑宽按钮或右侧列。窄屏下版本徽标与返回首页入口等宽，三个操作控件按相同规则换行。</p></li>
@@ -1250,6 +1250,7 @@
             <li><span class="change-tag">日志排版</span><p>统一正式版更新日志排版：桌面端采用固定 7.2rem 标签列与等宽正文列，所有标签同宽、正文起始线一致，并以细分隔线和统一行内边距形成有序条目；≤520px 保持标签在上、正文满宽的单列阅读方式。</p></li>
             <li><span class="change-tag">页面说明</span><p>精简版本页底部说明：只保留当前正式版、短哈希含义、正式版日志汇总与测试版本用途；版本递增规则、源码回退值和发布实现等维护细节不再展示给访问者。</p></li>
             <li><span class="change-tag">友链布局</span><p>精简友链页已收录站点区域：压缩收录区标题与卡片留白，缩小站点标记和外链箭头，改用自适应的紧凑卡片网格；桌面三列、平板两列、窄屏单列，保留站点名称、简介、域名与整块外链入口，使同屏能展示更多友链。</p></li>
+            <li><span class="change-tag">友链标题</span><p>移除友链页收录区标题前的多余英文眉题及包裹层，让「已收录站点」与数量徽标直接对齐，减少视觉干扰并保持页面简洁。</p></li>
             <li><span class="change-tag">验证</span><p>完成 121 个宽度无溢出与版式回归、三套主题浅深模式的切换与持久化、减弱动效、键盘焦点、六种主题组合的对比度审计，以及线上三页与静态资源检查。</p></li>
           </ul>
         </article>
@@ -1350,7 +1351,7 @@
 
       <!-- 版本说明：只向访问者说明当前正式版与短哈希，以及正式版日志和测试版本归档。 -->
       <aside class="version-note" aria-label="版本说明">
-        <p><strong>版本说明：</strong>当前正式版为 <code>v1.0.6</code>；页脚与版本概况中的短哈希标识本次发布。</p>
+        <p><strong>版本说明：</strong>当前正式版为 <code>v1.0.7</code>；页脚与版本概况中的短哈希标识本次发布。</p>
         <p><strong>日志归档：</strong>本页汇总全部正式版日志，底部测试版本仅作历史记录。</p>
       </aside>
     </main>
