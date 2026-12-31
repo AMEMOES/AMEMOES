@@ -2,9 +2,9 @@
 
 > **基准确认日期**：2026-12-31
 
-> **站点版本**：v1.0.10正式版（最近更新 2026-12-31）
+> **站点版本**：v1.0.11正式版（最近更新 2026-12-31）
 
-> **当前界面基线**：v1.0.10 · 2026-12-31（版本历史页已取消，首页与友链页页脚仅保留不可点击版本标签；保留快速更新机制、紧凑友链网格与两页主题控件）
+> **当前界面基线**：v1.0.11 · 2026-12-31（版本历史页已取消，首页与友链页页脚仅保留不可点击版本标签；保留快速更新机制、紧凑友链网格与两页主题控件）
 
 本文件是两个运行时页面（`index.html`、`links.html`）的**布局与视觉单一基线**。上下文压缩、换人维护或隔一段时间再改时，先读本文件，再对照 `README.md` 的功能与主题说明；不要凭记忆重写样式。
 
@@ -46,7 +46,7 @@
 | `--radius-page` | `clamp(1.6rem, 4vw, 2.5rem)` | 同左 |
 | `--radius-card` | `clamp(1.2rem, 2.6vw, 1.65rem)` | 同左 |
 
-- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号（如 `v1.0.10`）、色值等短文本。
+- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号（如 `v1.0.11`）、色值等短文本。
 - `.page-shell`：`display:flex; flex-direction:column; gap:var(--gap)`，宽度 `min(calc(100% - 2rem), var(--shell))` 并水平居中；上下内边距分别为 `clamp(1rem,3vw,2rem)`、`clamp(1.5rem,3vw,2.25rem)`。`≤400px` 时宽度改为 `calc(100% - 1.25rem)`。
 - 没有任何 `position:fixed` 的常驻外观控件，页脚控件在正常文档流中；不要为它们额外加底部占位。
 
@@ -113,7 +113,7 @@ footer.site-footer
 
 **页脚版本标签样式**
 
-- `.site-footer__version`：首页与友链页共用的不可点击胶囊标签，inline-flex，gap 约 `0.35rem`，padding `0.25rem 0.72rem`，小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`。当前显示版本 `v1.0.10` 与小号页脚短哈希 `.site-footer__hash`（`data-commit-hash`、`aria-hidden="true"`、title，本地回退值 `c7888d9`，正式部署时替换为当次提交前 7 位）。不要再加 `href`、点击语义或 hover 效果，不要改回链接或恢复版本历史页。**`≤860px` 由 `appearance.css` 统一设 `min-inline-size:9.82rem; justify-content:center`**，让两个页面的操作组保持同宽、同高、同换行。实测1440px：标签137.6×29.4px、操作组366.9×29.6px；768px：标签157.1×29.4px、操作组386.4×29.6px单行；390 / 320px：操作组宽370 / 300px、高66.2px，标签换到下一行且右对齐。
+- `.site-footer__version`：首页与友链页共用的不可点击胶囊标签，inline-flex，gap 约 `0.35rem`，padding `0.25rem 0.72rem`，小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`。当前显示版本 `v1.0.11` 与小号页脚短哈希 `.site-footer__hash`（`data-commit-hash`、`aria-hidden="true"`、title，本地回退值 `c7888d9`，正式部署时替换为当次提交前 7 位）。不要再加 `href`、点击语义或 hover 效果，不要改回链接或恢复版本历史页。**`≤860px` 由 `appearance.css` 统一设 `min-inline-size:9.82rem; justify-content:center`**，让两个页面的操作组保持同宽、同高、同换行。实测1440px：标签137.6×29.4px、操作组366.9×29.6px；768px：标签157.1×29.4px、操作组386.4×29.6px单行；390 / 320px：操作组宽370 / 300px、高66.2px，标签换到下一行且右对齐。
 
 ## 4. 主题与外观控件（页脚，共享 CSS/JS）
 
@@ -188,7 +188,7 @@ footer.site-footer
 
 - 根元素状态：`data-palette=shuangdi|xiafei|lihua`；`data-appearance=system|light|dark`；`data-mode=light|dark`。脚本初始默认 `{palette:'shuangdi', appearance:'system'}`；`localStorage` 键见 4.2。首次访问跟随系统；手动拨动开关后保存显式浅/深。
 - 主题变化优先用 View Transitions；菜单开合动画、主题滑块移动、箭头旋转、卡片过渡都受 `prefers-reduced-motion` 降级。不要引入依赖运动才能使用的信息。
-- 当前版本为 **`v1.0.10` 正式版**（最近更新 2026-12-31）。版本号格式是 `vMAJOR.MINOR.PATCH` 语义化版本：修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；**每次更新都递增版本号，不再附加日期码或迭代次数后缀。**首页与友链页的页脚版本标签显示 7 位部署短哈希（`data-commit-hash`、`.site-footer__hash`）：源码静态回退值固定为 `c7888d9`，正式部署与 GitHub Pages 发布时替换为当次提交短哈希，不得手动改回退值或删除节点与样式。
+- 当前版本为 **`v1.0.11` 正式版**（最近更新 2026-12-31）。版本号格式是 `vMAJOR.MINOR.PATCH` 语义化版本：修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；**每次更新都递增版本号，不再附加日期码或迭代次数后缀。**首页与友链页的页脚版本标签显示 7 位部署短哈希（`data-commit-hash`、`.site-footer__hash`）：源码静态回退值固定为 `c7888d9`，正式部署与 GitHub Pages 发布时替换为当次提交短哈希，不得手动改回退值或删除节点与样式。
 - 版本历史网页已取消，两页页脚只保留不可点击的版本标签，位置不随版本号改变；`CHANGELOG.md` 仅作为仓库内部底稿。
 - 术语：只写「正式版」，不要写「正式上线版」；版本归档、历史记录、主题配色等名称与第5节现状一致。
 - 发布：仓库只保留静态网页及其维护文档，不包含上传/部署脚本或 CI 配置。打包时只包含运行时文件（两 HTML、appearance.css/js、images/，共13个运行时文件），新增文档不进生产包，也不要从站点页面链接到未发布的文档。版本以 `CHANGELOG.md` 维护底稿为准；GitHub Releases 与 Git 标签均已停用，不创建、保留或推送 Release 或标签，本地发布包、校验和与发布说明保留在仓库外。
@@ -233,3 +233,4 @@ footer.site-footer
 | 2026-12-31 | 停用 GitHub Releases：快速工具的 ship/publish 只创建或复用 Git 标签，不再调用 Release 创建、更新、上传或核验；online 只核验站点；README、AGENTS 与 LAYOUT 同步为无 Release 流程，Git 标签与本地交付物保留。 |
 | 2026-12-31 | 停用 Git 标签：快速工具不再创建或推送标签，预检只核对 main 同步，发布报告标记标签与 Release 均已停用；GitHub 与本地现有标签已删除，README、AGENTS 与 LAYOUT 同步为无标签、无 Release 流程。 |
 | 2026-12-31 | 取消版本更新历史网页：删除 changelog.html 及 LAYOUT 中的整节说明；页脚由 a.site-footer__link 改为不可点击的 span.site-footer__version，移除历史图标、跳转语义与 hover，仅保留版本号与短哈希。运行时由三页14个文件精简为两页13个文件，日志只维护在 CHANGELOG.md，部署与线上核验改为两页。 |
+| 2026-12-31 | 内部更新记录改为更新时间统计：CHANGELOG.md 从版本章节改为「更新时间记录」，仅追加时间条目；原详细内容与早期测试记录迁入历史归档。快速工具改为顶部插入时间条目，页面与版本标签机制不变。 |
