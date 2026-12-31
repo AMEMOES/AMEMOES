@@ -5,7 +5,7 @@
  *   1. 在首屏绘制前应用三套主题配色（霜地默认、霞绯、梨花白）与
  *      初始跟随系统 / 手动浅色或深色的外观，避免闪烁。
  *   2. 页脚主题操作组：浅色 / 深色切换开关、主题配色下拉选择与历史记录入口，支持键盘与读屏操作。
- *   3. 把选择保存到 localStorage，首页、友链页与版本记录页共享同一偏好。
+ *   3. 把选择保存到 localStorage，首页与友链页共享同一偏好。
  *   4. 切换时优先使用 View Transitions 做整页交叉淡入淡出，渐变光晕仍由 CSS 缓慢流动。
  * 说明：只使用原生 DOM API，无第三方依赖。
  */
@@ -242,7 +242,7 @@
       systemDark.addListener(handleSystemChange);
     }
 
-    // 同一浏览器打开首页与版本记录页时，另一标签页的修改也会同步。
+// 同一浏览器打开首页或友链页时，另一标签页的修改也会同步。
     window.addEventListener('storage', (event) => {
       if (event.key === null || event.key === STORAGE_KEYS.palette || event.key === STORAGE_KEYS.appearance || event.key === LEGACY_APPEARANCE_KEY) {
         state = readState();

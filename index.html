@@ -6,7 +6,7 @@
   · 所有新窗口外链均使用 target="_blank" 与 rel="noopener noreferrer"。
   · 本地 images/ 目录包含霜地主题图标、Apple Touch 图标和首屏角色立绘。
   · 更新寄语：首页主要文本更新时，将“本页内容于…更新”的日期同步为更新当天，并同步修改 time 的 datetime。
-  · 当前版本：v1.0.9（正式版）。版本规则与快速更新约定见 README.md 与 AGENTS.md；不要只改单个页面中的版本号。
+  · 当前版本：v1.0.10（正式版）。版本规则与快速更新约定见 README.md 与 AGENTS.md；不要只改单个页面中的版本号。
 -->
 <html lang="zh-CN" data-palette="shuangdi" data-appearance="system">
 <head>
@@ -978,8 +978,8 @@
       margin-left: 0;
     }
 
-    /* 页脚版本号：做成胶囊形超链接，指向版本历史页 changelog.html。 */
-    .site-footer__link {
+    /* 页脚版本标签：仅显示当前版本与提交短哈希。 */
+    .site-footer__version {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
@@ -992,16 +992,6 @@
       font-size: 0.76rem;
       font-weight: 600;
       line-height: 1.6;
-      text-decoration: none;
-      transition:
-        color 0.2s ease,
-        border-color 0.2s ease,
-        background-color 0.2s ease;
-    }
-
-    .site-footer__link svg {
-      width: 0.85rem;
-      height: 0.85rem;
     }
 
     .site-footer__hash {
@@ -1014,12 +1004,6 @@
     .site-footer__hash::before {
       margin-right: 0.28rem;
       content: "·";
-    }
-
-    .site-footer__link:hover {
-      border-color: var(--accent);
-      color: var(--accent-strong);
-      background: var(--accent-soft);
     }
 
     /* ==========================================================================
@@ -1497,13 +1481,10 @@
                 </label>
               </div>
             </div>
-            <a class="site-footer__link" href="changelog.html" title="查看历史版本记录（当前为正式版）" aria-label="查看 v1.0.9 版本历史记录（正式版）">
-              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-                <path d="M3.5 10a6.5 6.5 0 1 0 1.91-4.6L3.5 7.25M3.5 3.5v3.75h3.75M10 6.5v3.8l2.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              v1.0.9
-              <span class="site-footer__hash" data-commit-hash aria-hidden="true" title="GitHub 提交短哈希">e3c64f2</span>
-            </a>
+            <span class="site-footer__version" title="当前版本">
+              v1.0.10
+              <span class="site-footer__hash" data-commit-hash aria-hidden="true" title="GitHub 提交短哈希">f9f7db5</span>
+            </span>
           </div>
         </div>
     </footer>
