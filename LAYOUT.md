@@ -1,8 +1,10 @@
 # 萌芽の资料库 · 页面布局与视觉基线
 
-> **基准确认日期**：2026-12-25  
-> **站点版本**：v1.0.13 正式版（2026-12-24）  
-> **当前界面基线**：v1.0.13 · 2026-12-25（首页更新信息移至页脚；资料与群组入口合并为同一张卡；移除独立友链大卡片）
+> **基准确认日期**：2026-12-31
+
+> **站点版本**：1.0.1（YYMMDD.迭代次数占位）正式版（最近更新 2026-12-31）
+
+> **当前界面基线**：1.0.1（YYMMDD.迭代次数占位） · 2026-12-31（统一版本号格式、合并全部正式版更新日志；版本历史只保留合并后的正式版卡片与两条测试归档）
 
 本文件是三个运行时页面（`index.html`、`links.html`、`changelog.html`）的**布局与视觉单一基线**。上下文压缩、换人维护或隔一段时间再改时，先读本文件，再对照 `README.md` 的功能与主题说明；不要凭记忆重写样式。
 
@@ -15,7 +17,7 @@
 5. **三页同步**：页脚主题控件在三页使用同一套 DOM 顺序与共享 CSS；修改一处必须同步另外两页。`changelog.html` 的页脚按钮是「返回首页」，另外两页是历史记录徽标，其余结构一致。
 6. **验收**：至少回归 1440、768、390、320px；确认无横向溢出、页脚无重叠、主题菜单可点击/键盘操作、深浅开关状态正确、默认仍跟随系统。改完执行 `git diff --check`。
 
-已明确移除、**不要复活**的设计：首页底部独立「友情链接」大卡片（`.card.friend-links` 及「查看友链页」入口，首页只在左侧页脚保留文字链接）；把资料入口与群组入口拆回两张独立卡片；右下角悬浮调色盘按钮/大弹窗；三枚颜色圆球；主题选项中的颜色代码或「默认」文字；「测试版本归档」小字；独立的「正式版归档」区块。
+已明确移除、**不要复活**的设计：首页底部独立「友情链接」大卡片（`.card.friend-links` 及「查看友链页」入口，首页只在左侧页脚保留文字链接）；把资料入口与群组入口拆回两张独立卡片；右下角悬浮调色盘按钮/大弹窗；三枚颜色圆球；主题选项中的颜色代码或「默认」文字；「测试版本归档」小字；独立的「正式版归档」区块（全部正式版日志现已合并到当前正式版卡片，不得拆回）；部署短哈希、`v` 前缀及旧的 `vMAJOR.MINOR.PATCH` 当前版本格式。
 
 ---
 
@@ -45,7 +47,7 @@
 | `--radius-page` | `clamp(1.6rem, 4vw, 2.5rem)` | 同左 |
 | `--radius-card` | `clamp(1.2rem, 2.6vw, 1.65rem)` | 同左 |
 
-- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号、短哈希、色值等短文本。
+- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号（含 `YYMMDD.迭代次数占位`）、色值等短文本。
 - `.page-shell`：`display:flex; flex-direction:column; gap:var(--gap)`，宽度 `min(calc(100% - 2rem), var(--shell))` 并水平居中；上下内边距分别为 `clamp(1rem,3vw,2rem)`、`clamp(1.5rem,3vw,2.25rem)`。`≤400px` 时宽度改为 `calc(100% - 1.25rem)`。
 - 没有任何 `position:fixed` 的常驻外观控件，页脚控件在正常文档流中；不要为它们额外加底部占位。
 
@@ -112,7 +114,7 @@ footer.site-footer
 
 **历史记录入口样式**
 
-- `.site-footer__link`：inline-flex，gap 约 `0.35rem`，**三页 padding 必须统一为 `0.25rem 0.72rem`**（此前 links / changelog 仍是0.22rem，导致其版本/返回胶囊比首页及主题下拉矮约1px）；小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`，版本号 + 小号短哈希；首页/友链页码后短哈希由部署替换。**`≤860px` 由 `appearance.css` 统一设 `min-inline-size:9.82rem; justify-content:center`**，让版本徽标与「返回首页」胶囊同宽，三页操作组的三个按钮在相同宽度下同宽、同高、同换行。实测≤860px：768/420px 控制组386.42×29.59px 单行，390/320px 折成「开关+主题配色」上一行、「版本/返回首页」下一行且右对齐（390px 控制组370×66.22px，320px 300×66.22px；三个控件自身高度29.59 / 29.48 / 29.44px）。>860px 桌面端不受该 min-width 规则影响。
+- `.site-footer__link`：inline-flex，gap 约 `0.35rem`，**三页 padding 必须统一为 `0.25rem 0.72rem`**；小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`，当前只放版本号 `1.0.1（YYMMDD.迭代次数占位）`（首页、友链页）或返回首页箭头+文字（版本历史页）；**不再附加短哈希、没有 `[data-commit-hash]`**。**`≤860px` 由 `appearance.css` 统一设 `min-inline-size:14.62rem; justify-content:center`**，让长版本徽标与「返回首页」胶囊同宽（约233.91px），三页操作组的三个按钮在相同宽度下同宽、同高、同换行。实测≤860px：768px 控制组463.22×29.59px 单行；420px/390px/320px 折成「开关+主题配色」上一行、「版本/返回首页」下一行且右对齐，控制组高度66.22px、宽度分别为388/370/300px（420px 已不能容纳463px级长徽标）。>860px 桌面端不受该 min-width 规则影响；1440px 首页/友链页操作组463.03px，版本历史页325.53px。
 - 版本历史页是 `.site-footer__link href="index.html"`，文案「返回首页」，左侧为返回箭头图标；不要在版本历史页再加一个指向自身的版本历史徽标。
 
 ## 4. 主题与外观控件（页脚，共享 CSS/JS）
@@ -159,11 +161,11 @@ footer.site-footer
 - **合并卡（资料 + 群组）**：`main` 第一张 `section.card.resource-panel` 现在同时包含 `.resource-grid` 与 `.community-section`，**只保留一个外卡边框、圆角与阴影**，不要再拆回两张 `.card`。外卡在 `appearance.css` 的 `.card.resource-panel` 中覆写背景为：右下 `--warm-glow` 径向光 + 从 `--surface`（上）过渡到 `--warm`（下）的斜向渐变；普通 `.card` 的浅渐变规则仍然共享给另两页。
 - **群组入口（合并卡下半区）**：使用 `.community-section`（不再带 `.card` / `.community-card` 类），`display:grid` 左说明 `minmax(15rem,.85fr)` / 右 `.channel-list` `minmax(0,1.15fr)`，`gap:clamp(0.9rem,2.2vw,1.5rem)`。与上方资料区之间用 `border-top:1px solid var(--warm-line)` 分隔，并留 `margin-top/padding-top:clamp(0.9rem,2.2vw,1.35rem)`；不再有单独外框。频道列表两列，每项为图标+文字+箭头。`≤860px` 群组区改单列（`gap:0.8rem`），`≤520px` 频道列表单列。1440px 合并卡总高约259px（原两卡合计约281px）。
 - **提示卡**：`.notes-card` 现为单列整宽卡片（`display:block`），内部 `.notes-card__tips` 仍是两条「图标+文本」的 grid；`aria-label="站点提示与联系方式"`。**不要再把 update-note 放回这里**，原两栏栅格及 `≤840px` 单列规则已移除。
-- **更新信息**：`.update-note` 在首页页脚 `.site-footer__side` 的顶部、主题操作组正上方，与操作组等宽并靠右；日期保持 `<time datetime="2026-12-24">`。移动时只改位置，不改日期/寄语；「马到成功！」保留 inner `span.nowrap`，日期 `time` 保留 `white-space:nowrap`。1440px 实测：更新信息高约63.5px、操作组约29.6px、间距6.4px，右侧列总高约99.5px；页脚左列高约96.7px、与右列顶端相同，底部仅差约2.8px。
+- **更新信息**：`.update-note` 在首页页脚 `.site-footer__side` 的顶部、主题操作组正上方，与操作组等宽并靠右；本轮日期更新为 `<time datetime="2026-12-31">`，可见文案「本页内容于2026年12月31日更新，」；寄语保留「马到成功！愿伟大的祖国更加繁荣昌盛！」和 inner `span.nowrap`。更新时同步改日期与寄语；日期 `time` 保留 `white-space:nowrap`。1440px 实测：更新信息高约63.5px；版本号变长后首页操作组宽约463.0px，更新信息跟随同宽，右侧列高仍约99.5px；页脚左列高约96.7px，左右顶部对齐。
 - **首页友链入口**：首页已移除独立的 `.card.friend-links` 大卡片及其全部内联样式（原左介绍/右 BBiMax 的 `.friend-link`、「查看友链页」等），不要再恢复。首页只在左侧页脚保留「友情链接：BBiMax」纯文字链接；完整友链卡片只出现在 `links.html`。
 - **首页专属断点**：`≤860` 群组区单列并把域名列表靠左；`≤760` 资料两栏单列；`≤680` 首屏改四行（见下）且域名列表固定 2×2 等宽网格；`≤520` 频道单列、resource-link与提示略缩；`≤400` page-shell/卡片内边距/h2/domain字号收紧；`≤360` hero说明0.92rem；`≤350` hero padding-inline1.1rem、说明0.85rem、域名按钮更紧。
 - **首页首屏≤680px顺序**：`.hero__content{display:contents}` 后成为四行：①问候语+右侧小头像（5.2rem），②主标题跨满，③说明，④域名导航（`flex-direction:column`，域名列表固定 2×2 等宽网格，`.domain` 内容居中）。不要恢复为左右双栏或按内容宽度自然换行。
-- **固定文案/数据**：顶部 `欢迎访问`；H1 `萌芽の资料库` + `by AMEMOES`；维护说明以「本站专注动画、游戏等内容的转载和分享，由管理员 AMEMOES 维护并更新。」为准；更新寄语日期与正文按 `README.md` 的日期约定同步（本轮基线为 2026-12-24，纯样式改动不改日期）。
+- **固定文案/数据**：顶部 `欢迎访问`；H1 `萌芽の资料库` + `by AMEMOES`；维护说明以「本站专注动画、游戏等内容的转载和分享，由管理员 AMEMOES 维护并更新。」为准；更新寄语日期与正文按 `README.md` 的日期约定同步（本轮版本更新基线为 2026-12-31，纯样式改动不改日期）。
 
 ### 5.2 友链页 `links.html`
 
@@ -198,25 +200,24 @@ footer.site-footer
 ```
 
 - `--shell:60rem`；首屏尺寸/结构与友链页相同，仅标题/导语/返回链接不同。H1「版本记录」、导语「记录萌芽の资料库的每一次改进，让每个版本都有迹可循。」
-- **版本概况 `.summary`**：语义化 `<dl>`，三列 `repeat(3,minmax(0,1fr))`，列间 1px `--line` 竖线；每项 padding `clamp(0.95rem,2.4vw,1.25rem) clamp(1rem,2.6vw,1.55rem)`；当前值依次为版本 `v1.0.13` + 短哈希 + `正式版` 徽标、最近更新 `2026-12-24`、记录总数 `4 条记录`。`≤560px` 改单列三行，每项内部 `dt` 左 `dd` 右（flex space-between），列间竖线改顶部横线。
-- **正式版本区**：`section.history[aria-labelledby="stable-title"]`，标题 h2「正式版本」右侧小字「生产可用 · 始终展开」。内部唯一 `article.release.release--current.release--stable`（带主题高亮轻微渐变、`--warm-line` 边框）。标题当前 H3「显示部署短哈希与版本归档规则」。当前版本卡始终展开、只有一条。
-- **版本归档区**：`section.history[aria-labelledby="archive-title"]`，标题 h2「版本归档」，副标题「过往正式版与测试版 · 合并归档」。内部**仅一个** `details.test-archive.official-archive`，默认无 `open`。summary 为存档盒图标 + 标题行（`<code>v1.0.0–v1.0.12</code>` + 胶囊「合并归档」）+ 副信息「13 个过往正式版 · 2 条测试记录」+ 右侧展开/收起箭头，不设 eyebrow 小字。
+- **版本概况 `.summary`**：语义化 `<dl>`，>860px 三列 `repeat(3,minmax(0,1fr))`，列间1px `--line` 竖线，每项 padding `clamp(0.95rem,2.4vw,1.25rem) clamp(1rem,2.6vw,1.55rem)`。第一项只显示长版本 `1.0.1（YYMMDD.迭代次数占位）` + `正式版` 徽标（**不再有短哈希 `.summary__hash` 节点**）；`最近更新 2026-12-31`；记录总数 `3 条记录`。`.summary__version` 字体 `clamp(0.9rem,1.55vw,1rem)`、等宽，1440px 单行宽约248.5px，徽标换到下方；`dt` `white-space:nowrap`。**`≤860px` `.summary` 改单列三行**，每项内部 `dt` 左、`dd` 右（flex space-between），列间竖线改顶部横线；390/360px 版式下版本号单行、`正式版` 徽标落到第二行。`≤347px` 仅第一项 `.summary__item:first-child` 改为纵向，标签在上、版本徽标在下，避免「当前版本」被挤断。
+- **正式版本区**：`section.history[aria-labelledby="stable-title"]`，标题 h2「正式版本」右侧小字「生产可用 · 始终展开」。内部唯一 `article.release.release--current.release--stable`（`id`/`aria-labelledby="release-current"`，带主题高亮轻微渐变、`--warm-line` 边框）。H3 为「全部正式版更新日志合并总览」，版本胶囊为 `1.0.1（YYMMDD.迭代次数占位）`，日期 `2026-12-31`；旧正式版与当前正式版的全部更新合并为 **12 条** `.release__changes` 项（版本号、正式版基线、主题与外观、主题控件、首屏、资料与群组、友情链接、更新信息与页脚、配色说明、移动端、历史调整、验证）。顶部 `.release__versions` 的标签改为「合并范围」、`v1.0.0 → v1.0.13`、共14个正式版；这是历史范围说明，不是当前版本号。当前正式版卡片始终展开、只有一条。
+- **版本归档区**：`section.history[aria-labelledby="archive-title"]`，标题 h2「版本归档」，副标题「测试版本 · 合并归档」。内部**仅一个** `details.test-archive`（不再带 `official-archive`），默认无 `open`。summary 为存档盒图标 + 标题行（`<code>v0.1.0-test.20</code>` + 胶囊「测试版归档」）+ 副信息「另含 v0.1.0-test.0 回溯基线 · 共 2 条测试记录」+ 右侧展开/收起箭头。**旧的 v1.0.0–v1.0.12 正式版归档卡片已删除，不要恢复。**
 - 展开后的 `.test-archive__body`（`--surface-muted` 底、顶部1px 边线、内边距 `clamp(.75rem,2.2vw,1.35rem)`）内是**单个** `ol.release-list`，含三条 `<li><article>`，顺序固定：
-  1. `v1.0.0–v1.0.12` 正式版日志合并归档（`article.release.release--baseline`, `id=release-official-archive`，含合并的各正式版摘要）
-  2. `v0.1.0-test.20`（2026-12-22，最终测试版，当日20次更新汇总）
-  3. `v0.1.0-test.0`（2026-03-10，历史测试基线，回溯编号）
-- **记录总数始终按 `<article>` 计：4 条** = 1 条当前正式版 + 1 条正式版合并归档 + 2 条测试归档；不要拆回独立「正式版归档」或「测试版本」区块。更新新正式版时才按既定归档规则把上一版并入；纯样式/文案修正不改版本号、不改记录数。
+  1. `v0.1.0-test.20`（2026-12-22，最终测试版，当日20次更新汇总）
+  2. `v0.1.0-test.0`（2026-03-10，历史测试基线，回溯编号）
+- **记录总数始终按 `<article>` 计：3 条** = 1 条合并全部正式版更新的当前正式版卡片 + 2 条测试归档；不要拆回独立「正式版归档」或把已合并的正式版日志逐版本拆出。
 - **时间线**：`.release-list` 相对定位、gap 1rem；伪元素竖线位于卡片左侧；每项 `padding-left:2.4rem`，圆点约0.7rem、主题强调色（首项用金色强调）。`≤520px` 左侧缩至1.8rem、`≤400px` 1.55rem 并调整线和圆点；不要改回普通无时间线列表。
 - **日志卡片**：`.release` padding `clamp(1.2rem,2.8vw,1.9rem)`、`--line` 边框、`--radius-card`、`--shadow-soft`；`.release__meta` flex-wrap（版本胶囊、阶段徽标、日期）；`.release__title` `clamp(1.2rem,2.4vw,1.48rem)`；`.release__changes` 单列 grid，每条 `[.change-tag | p]`，桌面标签最小宽3.2rem；**`≤520px` 每条改 `flex-direction:column`：`.change-tag` 独占一行、`min-width:0; margin-top:0`，正文占满卡片可用宽度，不再沿用2.9rem标签列挤压成窄竖栏**；`.release__changes a` 统一为主题强调色、粗体下划线链接（hover 变 `--accent`），覆盖归档里的 BBiMax / 中国色链接，不能回退为浏览器默认蓝色/紫色。`.release--baseline` 用 `--surface-soft` 降低层级；`.release--current` 只用轻微主题渐变高亮。
 - **版本说明 `.version-note`**：细边框、左3px金色强调、浅底；正文两段且仅两段：`版本规则`、`日志归档`。版本号 `code` 不换行。不要加回称谓说明、长解释、多余的 eyebrow。
-- **响应式**：`≤620px` 页脚规则同前；`≤560px` 首屏与 `.summary` 改版、归档 summary 内边距降到1rem、body为.75rem；`≤520px` 时间线紧凑且日志条目改为标签在上、正文在下；`≤400px` 页面内边距、release padding1.1rem、归档内边距等再收紧。
+- **响应式**：`≤860px` `.summary` 改单列三行；`≤620px` 页脚规则同前；`≤560px` 首屏改版、归档 summary 内边距降到1rem、body为.75rem；`≤520px` 时间线紧凑且日志条目改为标签在上、正文在下；`≤400px` 页面内边距、release padding1.1rem、归档内边距等再收紧；`≤347px` `.summary__item:first-child` 纵向。
 
 ## 6. 状态、数据与发布约定（影响布局/内容）
 
 - 根元素状态：`data-palette=shuangdi|xiafei|lihua`；`data-appearance=system|light|dark`；`data-mode=light|dark`。脚本初始默认 `{palette:'shuangdi', appearance:'system'}`；`localStorage` 键见 4.2。首次访问跟随系统；手动拨动开关后保存显式浅/深。
 - 主题变化优先用 View Transitions；菜单开合动画、主题滑块移动、箭头旋转、卡片过渡都受 `prefers-reduced-motion` 降级。不要引入依赖运动才能使用的信息。
-- 三页静态短哈希占位当前均为 `c7888d9`；每次发布打包时才替换为当次发布提交的前 7 位；**不要手动把回退值改成上次线上哈希**。线上显示短哈希会随发布变化，不是布局常量。
-- 当前版本为 **v1.0.13 正式版**（2026-12-24），正式版本区只保留该版日志；以后发布新正式版时才归档旧正式版与测试版。页脚操作组固定位置不随版本号改变。
+- 当前版本为 **`1.0.1（YYMMDD.迭代次数占位）` 正式版**（最近更新 2026-12-31）。版本号格式是 `MAJOR.MINOR.PATCH（YYMMDD.迭代次数）`：括号内 `YYMMDD` 为两位年、月、日，点号后为迭代次数；当前按指定内容保留 `YYMMDD.迭代次数占位`，不使用 `v` 前缀，不显示部署短哈希（`data-commit-hash`、`.site-footer__hash`、`.summary__hash` 均已移除，不要恢复）。发布打包不再做短哈希替换。
+- 全部正式版更新日志已合并到当前正式版的唯一卡片（12项），「版本归档」仅保留 2 条测试版本；不再新增或恢复独立正式版归档。页脚操作组固定位置不随版本号改变。
 - 术语：只写「正式版」，不要写「正式上线版」；版本归档、历史记录、主题配色等名称与第5节现状一致。
 - 发布：仓库只保留静态网页及其维护文档，不包含上传/部署脚本或 CI 配置。打包时只包含运行时文件（三 HTML、appearance.css/js、images/），新增文档不进生产包，也不要从站点页面链接到未发布的文档。
 
@@ -251,3 +252,4 @@ footer.site-footer
 | 2026-12-25 | 修复切换梨花白时页脚右侧被撑宽：`.theme-picker__value` 由自然宽度改为固定 `inline-size:3.05em`（略宽于三字配色名），三页三种配色的按钮/操作组/首页右侧列与更新信息宽度在 7 档宽度下完全一致，回归 121 宽度并同步 README/日志。 |
 | 2026-12-25 | 移动端样式统一：≤680px 首页域名按钮改 2×2 等宽网格并居中内容，消除 3+1 孤行；≤520px 版本日志标签改为正文上方独立一行、正文全宽；归档内未套主题色的链接统一为主题强调色；回归三页 320–1440 宽度、浅深与三主题。 |
 | 2026-12-25 | 统一三页移动端页脚按钮：`.site-footer__link` 内边距三页同为0.25rem（links/changelog由0.22补正，恢复与首页、主题下拉的等高效），`appearance.css` ≤860px统一最小宽度9.82rem并居中内容，使首页、友链页、版本历史页的「开关 / 主题配色 / 版本徽标或返回首页」三个按钮同宽、同高、右对齐并按相同规则换行。 |
+| 2026-12-31 | 版本号格式改为 `1.0.1（YYMMDD.迭代次数占位）`（`MAJOR.MINOR.PATCH（YYMMDD.迭代次数）`，去 `v` 前缀与短哈希）；三页页脚/版本概况/版本规则改用新格式，`.site-footer__link` ≤860px min-width改为14.62rem保持三页按钮一致；全部正式版更新日志合并为当前卡片12项并删除正式版归档，汇总仅剩3条（1正式版+2测试），同步日期2026-12-31、摘要/版本规则换行与文档。 |

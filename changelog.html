@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
   萌芽の资料库 · 版本历史页
-  · 当前版本：v1.0.13（正式版，2026-12-24）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。版本徽标附短提交哈希，发布打包时写入当次提交的真实值。
-  · 正式版始终在「正式版本」区展开；测试版按日归并后统一收进折叠归档并注明“当日 N 次更新”。发布时同步本页、CHANGELOG.md 与首页页脚。
+  · 当前版本：1.0.1（YYMMDD.迭代次数占位）（正式版）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。版本号使用「MAJOR.MINOR.PATCH（YYMMDD.迭代次数）」格式，不再使用 v 前缀与部署短哈希。
+  · 全部正式版更新日志合并在「正式版本」区的唯一卡片中并始终展开；测试版按日归并后收进折叠归档并注明“当日 N 次更新”。发布时同步本页、CHANGELOG.md 与首页页脚。
   · 三套主题配色、渐变与外观切换、深色模式和图标路径均与首页保持一致，所有资源均为本地文件。
 -->
 <html lang="zh-CN" data-palette="shuangdi" data-appearance="system">
@@ -361,6 +361,7 @@
       font-weight: 700;
       line-height: 1.5;
       letter-spacing: 0.1em;
+      white-space: nowrap;
     }
 
     .summary dd {
@@ -375,20 +376,7 @@
     .summary__version {
       color: var(--accent-strong) !important;
       font-family: var(--font-mono);
-      font-size: clamp(0.9rem, 1.75vw, 1.08rem);
-    }
-
-    .summary__hash {
-      color: var(--ink-faint) !important;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-    }
-
-    .summary__hash::before {
-      margin-right: 0.25rem;
-      content: "·";
+      font-size: clamp(0.9rem, 1.55vw, 1rem);
     }
 
     /* 当前版本后紧跟阶段徽标，用于明确显示正式版 / 测试版状态。 */
@@ -1010,6 +998,30 @@
       }
     }
 
+    /* 版本号带上时间戳占位后较长：851–860px 的平板宽度也改为三行键值，避免在词中断行。 */
+    @media (max-width: 860px) {
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .summary__item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.78rem 1.1rem;
+      }
+
+      .summary__item + .summary__item {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .summary dd {
+        margin: 0;
+      }
+    }
+
     @media (max-width: 560px) {
       /* 窄屏把返回按钮和小头像放在同一行，标题与说明重新占满整行。 */
       .hero {
@@ -1044,27 +1056,6 @@
         grid-column: 1 / -1;
         grid-row: 3;
         margin-top: 0.85rem;
-      }
-
-      .summary {
-        grid-template-columns: 1fr;
-      }
-
-      .summary__item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 0.78rem 1.1rem;
-      }
-
-      .summary__item + .summary__item {
-        border-top: 1px solid var(--line);
-        border-left: 0;
-      }
-
-      .summary dd {
-        margin: 0;
       }
 
       .test-archive__summary {
@@ -1137,6 +1128,15 @@
       }
     }
 
+    @media (max-width: 347px) {
+      /* 320px 级极窄屏：第一项“当前版本”改为标签在上、版本号在下，避免标签被挤成两行。 */
+      .summary__item:first-child {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.24rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -1186,18 +1186,17 @@
         <div class="summary__item">
           <dt>当前版本</dt>
           <dd class="summary__release">
-            <span class="summary__version">v1.0.13</span>
-            <span class="summary__hash" data-commit-hash title="GitHub 提交短哈希">c7888d9</span>
+            <span class="summary__version">1.0.1（YYMMDD.迭代次数占位）</span>
             <span class="summary__stage">正式版</span>
           </dd>
         </div>
         <div class="summary__item">
           <dt>最近更新</dt>
-          <dd><time datetime="2026-12-24">2026-12-24</time></dd>
+          <dd><time datetime="2026-12-31">2026-12-31</time></dd>
         </div>
         <div class="summary__item">
           <dt>记录总数</dt>
-          <dd>4 条记录</dd>
+          <dd>3 条记录</dd>
         </div>
       </dl>
 
@@ -1208,41 +1207,44 @@
           <p>生产可用 · 始终展开</p>
         </div>
 
-        <article class="release release--current release--stable" aria-labelledby="release-v1-0-13">
+        <article class="release release--current release--stable" aria-labelledby="release-current">
           <div class="release__meta">
-            <span class="release__version">v1.0.13</span>
+            <span class="release__version">1.0.1（YYMMDD.迭代次数占位）</span>
             <span class="release__badge">正式版</span>
-            <time datetime="2026-12-24">2026年12月24日</time>
+            <time datetime="2026-12-31">2026年12月31日</time>
           </div>
-          <h3 class="release__title" id="release-v1-0-13">显示部署短哈希与版本归档规则</h3>
+          <h3 class="release__title" id="release-current">全部正式版更新日志合并总览</h3>
           <p class="release__versions">
-            <span class="release__versions-label">版本轨迹</span>
-            <code>v1.0.12</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.13</code>
+            <span class="release__versions-label">合并范围</span>
+            <code>v1.0.0</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.13</code>
+            <span>共 14 个正式版</span>
           </p>
           <ul class="release__changes">
-            <li><span class="change-tag">版本徽标</span><p>首页与友链页页脚版本胶囊、版本历史页「当前版本」在版本号后显示部署短哈希，以小号等宽次级文字与分隔点区分；本地静态回退值为 <code>c7888d9</code>，发布打包时替换。</p></li>
-            <li><span class="change-tag">发布合并</span><p>确定 <strong>v1.0.13</strong> 为正式版，将 <code>v1.0.1</code>–<code>v1.0.13</code> 共 13 次正式版累计更新合并为一个发布提交并同步 <code>v1.0.13</code> 标签。</p></li>
-            <li><span class="change-tag">日志归档</span><p>发布新正式版后，当前「正式版本」区只显示本次正式版的更新；以前发布过的正式版日志会与测试版本一起合并到下方「版本归档」中，不再单列卡片。<code>v1.0.0</code>–<code>v1.0.12</code> 已合并归档，逐条历史原文保留在 Git 历史中。</p></li>
-            <li><span class="change-tag">文案</span><p>首屏域名入口说明改为「本站已启用这些域名，均可访问本站。」，明确这些均为本站可用域名；同步校正首屏样式与 HTML 注释中的布局描述。</p></li>
-            <li><span class="change-tag">外观</span><p>主题配色改为带可见「主题配色：」标签的纯文字下拉选择，按钮显示当前配色名与箭头，标签与当前值同字号、同字重并垂直居中；下拉放在页脚历史记录入口左侧（版本历史页为返回首页入口），与入口同组靠右并垂直居中对齐。浅色 / 深色切换开关移出右下角悬浮区，放到主题配色下拉左侧，并缩小至与下拉按钮等高、垂直居中对齐。菜单纵向列出霜地 / 霞绯 / 梨花白，当前项高亮、霜地为默认，白色圆角面板向上展开，选择后收起，并支持方向键、Esc 与点击外部关闭。版权与配色来源说明各占一行并统一左对齐。移除三枚色球；保留即时预览、偏好持久化、跨标签页同步、系统初始值、键盘焦点与减弱动效。</p></li>
-            <li><span class="change-tag">页脚</span><p>将首页「本页内容于…更新」日期与寄语从访问提示卡右侧移到页脚主题操作组上方，在右侧列中与操作组等宽右对齐；更新信息字号、行高、内边距与间距收紧以配合页脚，提示卡改为整宽单列；同时将首页页脚左右两列改为顶部对齐，让左列与上方卡片保持适当间距。在三页左侧页脚末尾追加纯文字「友情链接：BBiMax」入口，分别链接友链页与 BBiMax 官网；同时移除首页底部独立的「友情链接」大卡片，首页仅保留该文字入口；并将「搬运内容索引」「其他功能站点」与群组入口合并为同一张卡片，资料两栏在上、群组入口在下，以暖色分隔线区分。</p></li>
-            <li><span class="change-tag">配色切换</span><p>为主题配色按钮的当前值设置固定的 <code>3.05em</code> 槽位，切换至三字的「梨花白」时按钮不再变宽，三页页脚右侧操作组、首页更新信息与右侧列宽度保持稳定。</p></li>
-            <li><span class="change-tag">配色说明</span><p>在三页页脚「主题配色源自 中国色」后补充实际采用的霜地 <code>#E2F0CB</code>、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code>，色名与色值保持成组不换行。</p></li>
-            <li><span class="change-tag">移动端</span><p>首页域名入口在 <code>≤680px</code> 改为 2×2 等宽网格并居中内容，消除中等手机宽度下的 3+1 孤行；版本历史日志在 <code>≤520px</code> 改为标签在上、正文在下，正文恢复整宽阅读，并让归档里的站点与配色来源链接沿用主题强调色；三页页脚操作组在 ≤860px 统一：版本徽标与返回首页入口同宽，三个控件视觉等高、右对齐并按相同规则换行（390px 与 320px 均为「开关 + 主题配色」一行、版本徽标/返回首页独占下一行）。</p></li>
-            <li><span class="change-tag">验证</span><p>完成 121 个宽度无溢出与版式回归、三套主题浅深模式的切换与持久化、减弱动效、键盘焦点、六种主题组合的对比度审计，以及线上三页与静态资源检查；首页更新寄语日期保持 2026-12-24。</p></li>
+            <li><span class="change-tag">版本号</span><p>版本号格式改为 <code>MAJOR.MINOR.PATCH（YYMMDD.迭代次数）</code>，当前正式版为 <code>1.0.1（YYMMDD.迭代次数占位）</code>。括号内 <code>YYMMDD</code> 为两位年、两位月、两位日，点号后为迭代次数；不再使用 <code>v</code> 前缀，也不再在页面显示部署短哈希。全部正式版更新日志合并至当前版本，不再单设正式版归档。</p></li>
+            <li><span class="change-tag">正式版基线</span><p>采用语义化 HTML5 与原生 CSS / JavaScript，零框架、零第三方依赖；补齐 <code>lang</code>、<code>viewport</code>、唯一 <code>h1</code>、<code>time</code> 与 <code>mailto:</code>，加入跳过导航、键盘焦点、<code>aria-*</code> 状态、装饰图形隐藏、<code>prefers-reduced-motion</code> 与强制高对比度回退。使用本地多尺寸图标与 1024px 立绘（WebP 优先、PNG 回退），从 320px 起完成响应式适配。</p></li>
+            <li><span class="change-tag">主题与外观</span><p>提供霜地（默认）<code>#E2F0CB</code>、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code> 三套主题，每套均有浅色、深色变量；默认外观跟随系统，手动切换后持久化并跨页、跨标签页同步。首屏三色渐变、霜点 / 星点纹样与柔光、渐变标题、卡片斜向渐变、按钮、边框、头像光环和阴影随主题联动；切换采用 View Transitions，并遵守 <code>prefers-reduced-motion</code>。</p></li>
+            <li><span class="change-tag">主题控件</span><p>页脚右侧依次为浅深开关、带可见「主题配色：」标签的纯文字下拉、历史记录（版本历史页为「返回首页」）入口，三者同组右对齐并垂直居中。菜单在按钮上方展开，列出霜地 / 霞绯 / 梨花白，当前项高亮，支持方向键、Esc 与点击外部关闭；当前配色名使用固定的 <code>3.05em</code> 槽位，切换「梨花白」不会撑宽按钮或右侧列。窄屏下版本徽标与返回首页入口等宽，三个操作控件按相同规则换行。</p></li>
+            <li><span class="change-tag">首屏</span><p>将欢迎语、页面标题、维护说明与四个域名入口整合成一张主题渐变卡，去掉重复标题；<code>AMEMOES.COM.CN</code> 为主域名高亮，后接 <code>.COM</code>、<code>.CN</code>、<code>.MOE</code>，统一 HTTPS 外链、箭头与对齐样式；说明文案为「本站已启用这些域名，均可访问本站。」。手机端按「问候语 + 头像、标题、说明、域名入口」四行排列，域名入口固定为 2×2 等宽网格；桌面保持左文右图。</p></li>
+            <li><span class="change-tag">资料与群组</span><p>将「搬运内容索引」「其他功能站点」左右合并在同一张资料卡，并把 QQ 群组、TG 公告栏并入同一外卡下半区：资料两栏在上，群组入口在下，以暖色分隔线区分，外卡由清透的 <code>surface</code> 过渡到 <code>warm</code> 背景；保留整块可点入口、图标与右上箭头。<code>≤760px</code> 资料两栏单列，<code>≤520px</code> 频道按钮单列。</p></li>
+            <li><span class="change-tag">友情链接</span><p>上线独立友链页 <code>links.html</code>，收录 <a href="https://www.bbimax.com/" target="_blank" rel="noopener noreferrer">BBiMax</a>（BB的设计源码分享站）并提供交换友链邮箱；首页移除旧的独立友链大卡片，三页左侧页脚统一提供纯文字「友情链接：BBiMax」入口，分别链接友链页与 BBiMax 官网。</p></li>
+            <li><span class="change-tag">更新信息与页脚</span><p>首页「本页内容于2026年12月31日更新，马到成功！愿伟大的祖国更加繁荣昌盛！」移到页脚主题操作组正上方，字号、行高、内边距与间距收紧并与操作组等宽右对齐；页面左列依次展示 ICP 备案、版权、配色来源与友情链接，首页左右两列顶部对齐。</p></li>
+            <li><span class="change-tag">配色说明</span><p>主题配色注明源自「<a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer">中国色</a>」，三页页脚列出实际采用的霜地 <code>#E2F0CB</code>、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code>，色名与色值成组不换行。</p></li>
+            <li><span class="change-tag">移动端</span><p>从 320px 起的窄屏布局统一细节：资料与群组按可用宽度依次单列，版本历史日志在 <code>≤520px</code> 改为标签在上、正文占满卡片宽度；归档中的站点与配色来源链接沿用主题强调色；三页页脚操作组在 <code>≤860px</code> 使用相同尺寸与换行规则。</p></li>
+            <li><span class="change-tag">历史调整</span><p>正式版历史中试验并回退的六套临时主题、渐变透明边框、右下角调色盘与首页底部大友链卡等方案已移除，不作为当前功能；旧版版本号、部署短哈希与自动发布流程亦停止使用。</p></li>
+            <li><span class="change-tag">验证</span><p>完成 121 个宽度无溢出与版式回归、三套主题浅深模式的切换与持久化、减弱动效、键盘焦点、六种主题组合的对比度审计，以及线上三页与静态资源检查。</p></li>
           </ul>
         </article>
 
       </section>
 
-      <!-- 版本归档：过往正式版与测试版本合并收纳于此，默认收起；展开后按记录查看。 -->
+      <!-- 版本归档：仅保留测试版本，默认收起；正式版日志已全部合并至上方正式版本卡片。 -->
       <section class="history" aria-labelledby="archive-title">
         <div class="history__heading">
           <h2 id="archive-title">版本归档</h2>
-          <p>过往正式版与测试版 · 合并归档</p>
+          <p>测试版本 · 合并归档</p>
         </div>
 
-        <details class="test-archive official-archive">
+        <details class="test-archive">
           <summary class="test-archive__summary">
             <span class="test-archive__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" focusable="false">
@@ -1251,8 +1253,8 @@
               </svg>
             </span>
             <span class="test-archive__text">
-              <span class="test-archive__title"><code>v1.0.0–v1.0.12</code><span class="test-archive__badge">合并归档</span></span>
-              <span class="test-archive__meta">13 个过往正式版 · 2 条测试记录</span>
+              <span class="test-archive__title"><code>v0.1.0-test.20</code><span class="test-archive__badge">测试版归档</span></span>
+              <span class="test-archive__meta">另含 v0.1.0-test.0 回溯基线 · 共 2 条测试记录</span>
             </span>
             <span class="test-archive__toggle" aria-hidden="true">
               <span class="test-archive__toggle-closed">展开查看</span>
@@ -1264,31 +1266,7 @@
           </summary>
 
           <div class="test-archive__body">
-            <ol class="release-list" aria-label="按日期倒序排列的版本归档记录">
-              <li>
-                <article class="release release--baseline" aria-labelledby="release-official-archive">
-                  <div class="release__meta">
-                    <span class="release__version">v1.0.0–v1.0.12</span>
-                    <span class="release__badge">合并归档</span>
-                    <span class="release__badge release__badge--count">13 个版本</span>
-                    <time datetime="2026-12-24">2026年12月24日</time>
-                  </div>
-                  <h3 class="release__title" id="release-official-archive">v1.0.0–v1.0.12 正式版日志合并归档</h3>
-                  <p class="release__versions">
-                    <span class="release__versions-label">归档范围</span>
-                    <code>v1.0.0</code><span class="arrow" aria-hidden="true">→</span><code>v1.0.12</code>
-                    <span>共 13 个过往正式版</span>
-                  </p>
-                  <ul class="release__changes">
-                    <li><span class="change-tag">正式版基线</span><p>首个正式版 <strong>v1.0.0</strong>（2026-12-22）结束初始测试周期，整合 <code>v0.1.0-test.0</code>–<code>v0.1.0-test.20</code> 的功能与内容：三套主题配色（霜地 <code>#E2F0CB</code> 默认、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code>）、浅色 / 深色 / 跟随系统、渐变首屏与视图过渡、响应式布局、优化后的本地图标与角色立绘、语义化结构与无障碍；配套 README、本地同步工具与 GitHub Actions 自动部署。</p></li>
-                    <li><span class="change-tag">首屏</span><p>将欢迎卡片并入首屏并去除重复标题，把域名入口移入首屏底部与说明共用主题渐变卡片；随后收紧首屏内边距、字号、立绘与间距，桌面保持左文右图，680px 以下依次呈现问候与头像、标题、说明、域名入口，320px 下四个域名按钮仍整齐排成两行。</p></li>
-                    <li><span class="change-tag">内容入口</span><p>搬运内容索引与其他功能站点合并为一张卡片，标题精简为「搬运内容索引」「其他功能站点」；移除首页分区数字序号，统一域名入口的 HTTPS 外链、对齐与交互样式；其余资料、社群、提示与友链模块的间距、字号和内边距同步收紧。</p></li>
-                    <li><span class="change-tag">友情链接</span><p>新增首页底部友情链接模块与独立友链页 <code>links.html</code>，收录 <a href="https://www.bbimax.com/" target="_blank" rel="noopener noreferrer">BBiMax</a>（BB的设计源码分享站），提供“查看友链页”和交换友链的邮箱入口；友链卡片使用主题色与字母徽标。</p></li>
-                    <li><span class="change-tag">主题与文案</span><p>主题悬浮入口升级为随当前主题换色的调色盘按钮；首页更新寄语采用“本页内容于2026年12月24日更新”，统一顿号、版权句号与“其他”等用词规范，并同步 README 与样式说明。</p></li>
-                    <li><span class="change-tag">验证</span><p>完成 121 个宽度无溢出与版式回归、三套主题浅深模式的切换与持久化、减弱动效、键盘焦点、六种主题组合的对比度审计与页面运行状态检查；首页更新寄语日期保持 2026-12-24。</p></li>
-                  </ul>
-                </article>
-              </li>
+            <ol class="release-list" aria-label="按日期倒序排列的测试版本归档记录">
               <!-- 2026-12-22 / 当日 20 次更新合并为一条（最终测试版，已归档） -->
               <li>
                 <article class="release" aria-labelledby="release-2026-12-22">
@@ -1353,8 +1331,8 @@
 
       <!-- 版本说明：只保留版本号规则与日志归档约定。 -->
       <aside class="version-note" aria-label="版本说明">
-        <p><strong>版本规则：</strong>当前为 <code>v1.0.13</code> 正式版，版本号按 <code>vMAJOR.MINOR.PATCH</code> 语义化递增：修复递增 PATCH，向后兼容的新功能递增 MINOR，重大变更递增 MAJOR。</p>
-        <p><strong>日志归档：</strong>当前「正式版本」区只显示本版更新；以后发布新正式版时，以前正式版的日志会与测试版本一起并入「版本归档」，不再单列。测试版本不用于生产环境。</p>
+        <p><strong>版本规则：</strong>当前为正式版 <code>1.0.1（YYMMDD.迭代次数占位）</code>，版本号格式为 <code>MAJOR.MINOR.PATCH（YYMMDD.迭代次数）</code>：括号前按主版本号.次版本号.修订号递增，括号内 <code>YYMMDD</code> 为两位年、两位月、两位日，点号后为迭代次数；不再使用 <code>v</code> 前缀和部署短哈希。</p>
+        <p><strong>日志归档：</strong>全部正式版更新日志已合并到上方唯一的「正式版本」卡片，不再单设正式版归档；下方仅保留 2 条测试版本记录，测试版本不用于生产环境。</p>
       </aside>
     </main>
 
