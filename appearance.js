@@ -2,10 +2,10 @@
  * 萌芽の资料库 · 主题配色与外观控制器 appearance.js
  * ---------------------------------------------------------------------------
  * 功能：
- *   1. 在首屏绘制前应用三套主题配色（霜地默认、霞绯、梨花白）与
+ *   1. 在首屏绘制前应用三套主题配色（霜地默认、霞绯、灼华）与
  *      初始跟随系统 / 手动浅色或深色的外观，避免闪烁。
- *   2. 页脚主题操作组：浅色 / 深色切换开关、主题配色下拉选择与历史记录入口，支持键盘与读屏操作。
- *   3. 把选择保存到 localStorage，首页与友链页共享同一偏好。
+ *   2. 页脚主题操作组：浅色 / 深色切换开关、主题配色下拉选择与不可点击版本标签，支持键盘与读屏操作。
+ *   3. 把选择保存到 localStorage。
  *   4. 切换时优先使用 View Transitions 做整页交叉淡入淡出，渐变光晕仍由 CSS 缓慢流动。
  * 说明：只使用原生 DOM API，无第三方依赖。
  */
@@ -16,7 +16,7 @@
   const PALETTES = Object.freeze({
     shuangdi: { name: '霜地', isDefault: true },
     xiafei: { name: '霞绯' },
-    lihua: { name: '梨花白' }
+    zhuohua: { name: '灼华' }
   });
   const APPEARANCES = Object.freeze({
     system: { label: '跟随系统' },
@@ -44,7 +44,7 @@
       const savedPalette = window.localStorage.getItem(STORAGE_KEYS.palette);
       // 兼容此前主题面板保存过的外观选择；旧外观值仍为 system / light / dark。
       const savedAppearance = window.localStorage.getItem(STORAGE_KEYS.appearance) || window.localStorage.getItem(LEGACY_APPEARANCE_KEY);
-      // 旧默认主题（萌芽绿）的内部编号是 mengya，升级后仍沿用为新的默认主题霜地。
+      // 旧默认主题 mengya 解析为霜地；已移除的梨花白 lihua 不在有效表中，自动回退默认霜地。
       if (savedPalette === 'mengya') palette = 'shuangdi';
       else if (savedPalette && owns(PALETTES, savedPalette)) palette = savedPalette;
       if (savedAppearance && owns(APPEARANCES, savedAppearance)) appearance = savedAppearance;
@@ -242,7 +242,7 @@
       systemDark.addListener(handleSystemChange);
     }
 
-// 同一浏览器打开首页或友链页时，另一标签页的修改也会同步。
+    // 同一浏览器打开其他标签页时，主题偏好的修改也会同步。
     window.addEventListener('storage', (event) => {
       if (event.key === null || event.key === STORAGE_KEYS.palette || event.key === STORAGE_KEYS.appearance || event.key === LEGACY_APPEARANCE_KEY) {
         state = readState();

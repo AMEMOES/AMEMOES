@@ -2,7 +2,7 @@
   萌芽の资料库 · 主题配色、外观模式与渐变样式 appearance.css
   =============================================================================
   · 三套主题配色：霜地 #E2F0CB（默认，浅色与无脚本深色变量位于页面内联样式）、
-    霞绯 #FF6B6B、梨花白 #F8F5F0；每套都提供浅色与深色变量。
+    霞绯 #FF6B6B、灼华 #FF5C7F；每套都提供浅色与深色变量。
   · 主题配色源自「中国色」https://zhongguose.com/ ；页脚与样式注释保留来源说明。
   · 页脚主题操作组依次为浅深切换开关、主题配色文字下拉与历史记录入口；appearance.js 写入 data-palette、data-appearance 与 data-mode。
   · 渐变、流动光晕与 View Transitions 让配色切换和动效更连贯；未启用脚本时，
@@ -60,7 +60,7 @@
 
 /* =============================================================================
    2. 新增主题配色（浅色与深色分别成套）
-   霞绯 #FF6B6B、梨花白 #F8F5F0；默认的霜地继续使用页面内联变量，
+   霞绯 #FF6B6B、灼华 #FF5C7F；默认的霜地继续使用页面内联变量，
    并在 :root[data-mode="dark"] 中保存其深色变量。
    ============================================================================= */
 
@@ -79,11 +79,11 @@
   --halo-4: #d67880;
 }
 
-:root[data-palette="lihua"] {
-  --halo-1: #fffdf8;
-  --halo-2: #f0e8f0;
-  --halo-3: #dbc8dc;
-  --halo-4: #ad8fb5;
+:root[data-palette="zhuohua"] {
+  --halo-1: #fff6f8;
+  --halo-2: #ffe0e8;
+  --halo-3: #ffb6c8;
+  --halo-4: #d97a96;
 }
 
 /* 霞绯 #FF6B6B · 浅色 */
@@ -166,90 +166,90 @@
   --selection-ink: #fff0ec;
 }
 
-/* 梨花白 #F8F5F0 · 浅色 */
-:root[data-palette="lihua"] {
-  --page: #f8f5f0;
-  --surface: #fffefc;
-  --surface-soft: #f1ebe4;
-  --surface-muted: #f8f3ed;
-  --ink: #2f2833;
-  --ink-soft: #5e5361;
-  --ink-faint: #6b5f6d;
-  --line: rgba(58, 47, 62, 0.13);
-  --line-strong: rgba(58, 47, 62, 0.27);
-  --accent: #7d596f;
-  --accent-strong: #624157;
-  --accent-soft: #f1e2e9;
-  --accent-line: rgba(98, 65, 87, 0.35);
-  --focus-ring: #7a4f65;
-  --glow-warm: rgba(235, 203, 164, 0.28);
-  --glow-green: rgba(191, 172, 208, 0.22);
-  --shadow: 0 24px 60px rgba(46, 35, 50, 0.12);
-  --shadow-soft: 0 10px 28px rgba(46, 35, 50, 0.06);
-  --hero-a: #2b2533;
-  --hero-b: #5b4663;
-  --hero-c: #6c4d68;
-  --hero-ink: #fffaf3;
-  --hero-soft: rgba(255, 250, 243, 0.90);
-  --gold: #f4d1af;
-  --gold-strong: #795140;
-  --gold-soft: #f5e6d7;
-  --gold-ink: #6f4938;
-  --warm: #fcf3e9;
-  --warm-line: rgba(121, 81, 64, 0.19);
+/* 灼华 #FF5C7F · 浅色 */
+:root[data-palette="zhuohua"] {
+  --page: #fff0f4;
+  --surface: #fffafb;
+  --surface-soft: #ffe4eb;
+  --surface-muted: #fff2f6;
+  --ink: #3a1725;
+  --ink-soft: #714553;
+  --ink-faint: #80515f;
+  --line: rgba(92, 28, 49, 0.13);
+  --line-strong: rgba(92, 28, 49, 0.27);
+  --accent: #b72852;
+  --accent-strong: #941b40;
+  --accent-soft: #ffdbe5;
+  --accent-line: rgba(148, 27, 64, 0.35);
+  --focus-ring: #a51f46;
+  --glow-warm: rgba(255, 171, 130, 0.26);
+  --glow-green: rgba(255, 92, 127, 0.18);
+  --shadow: 0 24px 60px rgba(82, 24, 42, 0.14);
+  --shadow-soft: 0 10px 28px rgba(82, 24, 42, 0.07);
+  --hero-a: #341326;
+  --hero-b: #901f48;
+  --hero-c: #a13259;
+  --hero-ink: #fff4f7;
+  --hero-soft: rgba(255, 244, 247, 0.86);
+  --gold: #ffd0b8;
+  --gold-strong: #953a43;
+  --gold-soft: #ffe2d5;
+  --gold-ink: #7f333d;
+  --warm: #fff1ed;
+  --warm-line: rgba(137, 54, 61, 0.20);
   --warm-glow: rgba(255, 255, 255, 0.55);
-  --cta-bg: #624257;
-  --cta-hover: #472d42;
-  --cta-ink: #fffaf5;
-  --chip-bg: rgba(47, 40, 51, 0.045);
-  --selection-bg: #e6d4de;
-  --selection-ink: #352532;
+  --cta-bg: #a8204a;
+  --cta-hover: #84163a;
+  --cta-ink: #fff8fa;
+  --chip-bg: rgba(58, 23, 37, 0.05);
+  --selection-bg: #ffc2d2;
+  --selection-ink: #421121;
 }
 
-/* 梨花白 #F8F5F0 · 深色 */
-:root[data-palette="lihua"][data-mode="dark"] {
-  --page: #111016;
-  --surface: #1b1822;
-  --surface-soft: #241e2b;
-  --surface-muted: #211c28;
-  --ink: #f7f0eb;
-  --ink-soft: #cdc0ca;
-  --ink-faint: #ab9ca8;
-  --line: rgba(247, 240, 235, 0.13);
-  --line-strong: rgba(247, 240, 235, 0.27);
-  --accent: #d7adbf;
-  --accent-strong: #eac8d5;
-  --accent-soft: #3d2e3b;
-  --accent-line: rgba(234, 200, 213, 0.35);
-  --focus-ring: #f1d6c4;
-  --glow-warm: rgba(225, 189, 146, 0.14);
-  --glow-green: rgba(174, 148, 188, 0.16);
+/* 灼华 #FF5C7F · 深色 */
+:root[data-palette="zhuohua"][data-mode="dark"] {
+  --page: #1c0c15;
+  --surface: #29131f;
+  --surface-soft: #331a28;
+  --surface-muted: #2e1624;
+  --ink: #fff0f4;
+  --ink-soft: #ddb8c4;
+  --ink-faint: #c39ba8;
+  --line: rgba(255, 234, 240, 0.13);
+  --line-strong: rgba(255, 234, 240, 0.27);
+  --accent: #ff90a8;
+  --accent-strong: #ffb6c6;
+  --accent-soft: #4c2031;
+  --accent-line: rgba(255, 182, 198, 0.35);
+  --focus-ring: #ffd0da;
+  --glow-warm: rgba(255, 145, 111, 0.15);
+  --glow-green: rgba(255, 92, 127, 0.16);
   --shadow: 0 26px 70px rgba(0, 0, 0, 0.34);
   --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.17);
-  --hero-a: #221c29;
-  --hero-b: #4d3b57;
-  --hero-c: #6c5068;
-  --hero-ink: #fff9f2;
-  --hero-soft: rgba(255, 249, 242, 0.84);
-  --gold: #efd0b7;
-  --gold-strong: #f0d3b9;
-  --gold-soft: #40322c;
-  --gold-ink: #eed2b9;
-  --warm: #28211e;
-  --warm-line: rgba(231, 203, 176, 0.18);
-  --warm-glow: rgba(226, 193, 164, 0.07);
-  --cta-bg: #edcfc1;
-  --cta-hover: #ffe1d1;
-  --cta-ink: #342029;
-  --chip-bg: rgba(247, 240, 235, 0.055);
-  --selection-bg: #5a3d51;
-  --selection-ink: #fff2eb;
+  --hero-a: #270f1d;
+  --hero-b: #74203f;
+  --hero-c: #913055;
+  --hero-ink: #fff4f7;
+  --hero-soft: rgba(255, 244, 247, 0.84);
+  --gold: #ffd0b8;
+  --gold-strong: #ffc9b3;
+  --gold-soft: #4b2631;
+  --gold-ink: #ffd1c1;
+  --warm: #301a24;
+  --warm-line: rgba(255, 183, 190, 0.18);
+  --warm-glow: rgba(255, 146, 164, 0.08);
+  --cta-bg: #ff9bb1;
+  --cta-hover: #ffbccb;
+  --cta-ink: #3d1020;
+  --chip-bg: rgba(255, 236, 242, 0.055);
+  --selection-bg: #78243f;
+  --selection-ink: #fff0f4;
 }
 
 /* =============================================================================
    3. 渐变主题、流动光晕与平滑颜色过渡
    -----------------------------------------------------------------------------
-   默认的霜地与霞绯、梨花白都使用同一套渐变规则：
+   默认的霜地与霞绯、灼华都使用同一套渐变规则：
    首屏渐变缓慢流动、标题与按钮使用渐变着色。
    颜色切换时由 appearance.js 调用 View Transitions（若支持）做整页淡入淡出；
    其余浏览器仍有组件级的颜色、边框与阴影过渡。以下所有动画都尊重
@@ -260,7 +260,7 @@
   --ease-theme: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* 首屏：三色渐变（霜地、霞绯、梨花白都提供第三色）+ 流动光带。 */
+/* 首屏：三色渐变（霜地、霞绯、灼华都提供第三色）+ 流动光带。 */
 .hero {
   position: relative;
   isolation: isolate;
@@ -515,7 +515,7 @@ body,
 }
 
 .theme-picker__value {
-  /* 当前配色名有 2 字 / 3 字两种宽度；固定槽位略宽于最长名称，切换时按钮与页脚右列不跳动。 */
+  /* 三套配色名均为 2 字；保留同一固定槽位，切换时按钮与页脚右列不跳动。 */
   inline-size: 3.05em;
   color: var(--ink);
   font-size: inherit;
