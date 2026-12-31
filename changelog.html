@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   萌芽の资料库 · 版本历史页
-  · 当前版本：1.0.1（YYMMDD.迭代次数占位）（正式版）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。版本号使用「MAJOR.MINOR.PATCH（YYMMDD.迭代次数）」格式，不再使用 v 前缀与部署短哈希。
+  · 当前版本：1.0.1（261231.1）（正式版）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。版本号使用「MAJOR.MINOR.PATCH（YYMMDD.迭代次数）」格式，不再使用 v 前缀与部署短哈希。
   · 全部正式版更新日志合并在「正式版本」区的唯一卡片中并始终展开；测试版按日归并后收进折叠归档并注明“当日 N 次更新”。发布时同步本页、CHANGELOG.md 与首页页脚。
   · 三套主题配色、渐变与外观切换、深色模式和图标路径均与首页保持一致，所有资源均为本地文件。
 -->
@@ -376,7 +376,20 @@
     .summary__version {
       color: var(--accent-strong) !important;
       font-family: var(--font-mono);
-      font-size: clamp(0.9rem, 1.55vw, 1rem);
+      font-size: clamp(0.9rem, 1.75vw, 1.08rem);
+    }
+
+    .summary__hash {
+      color: var(--ink-faint) !important;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .summary__hash::before {
+      margin-right: 0.25rem;
+      content: "·";
     }
 
     /* 当前版本后紧跟阶段徽标，用于明确显示正式版 / 测试版状态。 */
@@ -998,30 +1011,6 @@
       }
     }
 
-    /* 版本号带上时间戳占位后较长：851–860px 的平板宽度也改为三行键值，避免在词中断行。 */
-    @media (max-width: 860px) {
-      .summary {
-        grid-template-columns: 1fr;
-      }
-
-      .summary__item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: 0.78rem 1.1rem;
-      }
-
-      .summary__item + .summary__item {
-        border-top: 1px solid var(--line);
-        border-left: 0;
-      }
-
-      .summary dd {
-        margin: 0;
-      }
-    }
-
     @media (max-width: 560px) {
       /* 窄屏把返回按钮和小头像放在同一行，标题与说明重新占满整行。 */
       .hero {
@@ -1056,6 +1045,27 @@
         grid-column: 1 / -1;
         grid-row: 3;
         margin-top: 0.85rem;
+      }
+
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      .summary__item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.78rem 1.1rem;
+      }
+
+      .summary__item + .summary__item {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .summary dd {
+        margin: 0;
       }
 
       .test-archive__summary {
@@ -1128,15 +1138,6 @@
       }
     }
 
-    @media (max-width: 347px) {
-      /* 320px 级极窄屏：第一项“当前版本”改为标签在上、版本号在下，避免标签被挤成两行。 */
-      .summary__item:first-child {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.24rem;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -1186,7 +1187,7 @@
         <div class="summary__item">
           <dt>当前版本</dt>
           <dd class="summary__release">
-            <span class="summary__version">1.0.1（YYMMDD.迭代次数占位）</span>
+            <span class="summary__version">1.0.1（261231.1）</span>
             <span class="summary__stage">正式版</span>
           </dd>
         </div>
@@ -1209,7 +1210,7 @@
 
         <article class="release release--current release--stable" aria-labelledby="release-current">
           <div class="release__meta">
-            <span class="release__version">1.0.1（YYMMDD.迭代次数占位）</span>
+            <span class="release__version">1.0.1（261231.1）</span>
             <span class="release__badge">正式版</span>
             <time datetime="2026-12-31">2026年12月31日</time>
           </div>
@@ -1220,7 +1221,7 @@
             <span>共 14 个正式版</span>
           </p>
           <ul class="release__changes">
-            <li><span class="change-tag">版本号</span><p>版本号格式改为 <code>MAJOR.MINOR.PATCH（YYMMDD.迭代次数）</code>，当前正式版为 <code>1.0.1（YYMMDD.迭代次数占位）</code>。括号内 <code>YYMMDD</code> 为两位年、两位月、两位日，点号后为迭代次数；不再使用 <code>v</code> 前缀，也不再在页面显示部署短哈希。全部正式版更新日志合并至当前版本，不再单设正式版归档。</p></li>
+            <li><span class="change-tag">版本号</span><p>版本号格式改为 <code>MAJOR.MINOR.PATCH（YYMMDD.迭代次数）</code>，当前正式版为 <code>1.0.1（261231.1）</code>。括号内 <code>YYMMDD</code> 为两位年、两位月、两位日，点号后为迭代次数，<strong>每次更新都要填入实际日期码并递增迭代次数</strong>；不再使用 <code>v</code> 前缀，也不再在页面显示部署短哈希。全部正式版更新日志合并至当前版本，不再单设正式版归档。</p></li>
             <li><span class="change-tag">正式版基线</span><p>采用语义化 HTML5 与原生 CSS / JavaScript，零框架、零第三方依赖；补齐 <code>lang</code>、<code>viewport</code>、唯一 <code>h1</code>、<code>time</code> 与 <code>mailto:</code>，加入跳过导航、键盘焦点、<code>aria-*</code> 状态、装饰图形隐藏、<code>prefers-reduced-motion</code> 与强制高对比度回退。使用本地多尺寸图标与 1024px 立绘（WebP 优先、PNG 回退），从 320px 起完成响应式适配。</p></li>
             <li><span class="change-tag">主题与外观</span><p>提供霜地（默认）<code>#E2F0CB</code>、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code> 三套主题，每套均有浅色、深色变量；默认外观跟随系统，手动切换后持久化并跨页、跨标签页同步。首屏三色渐变、霜点 / 星点纹样与柔光、渐变标题、卡片斜向渐变、按钮、边框、头像光环和阴影随主题联动；切换采用 View Transitions，并遵守 <code>prefers-reduced-motion</code>。</p></li>
             <li><span class="change-tag">主题控件</span><p>页脚右侧依次为浅深开关、带可见「主题配色：」标签的纯文字下拉、历史记录（版本历史页为「返回首页」）入口，三者同组右对齐并垂直居中。菜单在按钮上方展开，列出霜地 / 霞绯 / 梨花白，当前项高亮，支持方向键、Esc 与点击外部关闭；当前配色名使用固定的 <code>3.05em</code> 槽位，切换「梨花白」不会撑宽按钮或右侧列。窄屏下版本徽标与返回首页入口等宽，三个操作控件按相同规则换行。</p></li>
@@ -1331,7 +1332,7 @@
 
       <!-- 版本说明：只保留版本号规则与日志归档约定。 -->
       <aside class="version-note" aria-label="版本说明">
-        <p><strong>版本规则：</strong>当前为正式版 <code>1.0.1（YYMMDD.迭代次数占位）</code>，版本号格式为 <code>MAJOR.MINOR.PATCH（YYMMDD.迭代次数）</code>：括号前按主版本号.次版本号.修订号递增，括号内 <code>YYMMDD</code> 为两位年、两位月、两位日，点号后为迭代次数；不再使用 <code>v</code> 前缀和部署短哈希。</p>
+        <p><strong>版本规则：</strong>当前为正式版 <code>1.0.1（261231.1）</code>，版本号格式为 <code>MAJOR.MINOR.PATCH（YYMMDD.迭代次数）</code>：括号前按主版本号.次版本号.修订号递增，括号内 <code>YYMMDD</code> 为两位年、两位月、两位日，点号后为迭代次数；<strong>每次更新都要填入实际日期码并递增迭代次数，不得保留占位或沿用旧值。</strong>当前 <code>YYMMDD</code> 为 <code>261231</code>、迭代次数为 <code>1</code>。不再使用 <code>v</code> 前缀和部署短哈希。</p>
         <p><strong>日志归档：</strong>全部正式版更新日志已合并到上方唯一的「正式版本」卡片，不再单设正式版归档；下方仅保留 2 条测试版本记录，测试版本不用于生产环境。</p>
       </aside>
     </main>
