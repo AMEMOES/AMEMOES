@@ -2,9 +2,9 @@
 
 > **基准确认日期**：2026-12-31
 
-> **站点版本**：v1.0.6正式版（最近更新 2026-12-31）
+> **站点版本**：v1.0.7正式版（最近更新 2026-12-31）
 
-> **当前界面基线**：v1.0.6 · 2026-12-31（保留 v 前缀、动态短哈希与快速更新机制；日志为固定标签列与统一分隔行，友链改为紧凑卡片与宽屏三列网格）
+> **当前界面基线**：v1.0.7 · 2026-12-31（保留 v 前缀、动态短哈希与快速更新机制；日志为固定标签列与统一分隔行，友链为紧凑卡片与宽屏三列网格，不再显示英文眉题）
 
 本文件是三个运行时页面（`index.html`、`links.html`、`changelog.html`）的**布局与视觉单一基线**。上下文压缩、换人维护或隔一段时间再改时，先读本文件，再对照 `README.md` 的功能与主题说明；不要凭记忆重写样式。
 
@@ -47,7 +47,7 @@
 | `--radius-page` | `clamp(1.6rem, 4vw, 2.5rem)` | 同左 |
 | `--radius-card` | `clamp(1.2rem, 2.6vw, 1.65rem)` | 同左 |
 
-- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号（如 `v1.0.6`）、色值等短文本。
+- 基础字号 16px，正文行高 1.75；`--font-sans` 使用平台中文界面字体栈，`--font-mono` 只用于域名、版本号（如 `v1.0.7`）、色值等短文本。
 - `.page-shell`：`display:flex; flex-direction:column; gap:var(--gap)`，宽度 `min(calc(100% - 2rem), var(--shell))` 并水平居中；上下内边距分别为 `clamp(1rem,3vw,2rem)`、`clamp(1.5rem,3vw,2.25rem)`。`≤400px` 时宽度改为 `calc(100% - 1.25rem)`。
 - 没有任何 `position:fixed` 的常驻外观控件，页脚控件在正常文档流中；不要为它们额外加底部占位。
 
@@ -114,7 +114,7 @@ footer.site-footer
 
 **历史记录入口样式**
 
-- `.site-footer__link`：inline-flex，gap 约 `0.35rem`，**三页 padding 必须统一为 `0.25rem 0.72rem`**；小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`。首页、友链页在 `v1.0.6` 后显示小号页脚短哈希 `.site-footer__hash`（`data-commit-hash`、`aria-hidden="true"`，本地回退值 `c7888d9`，正式部署时替换为当次提交前 7 位），版本历史页仍为返回首页箭头+文字。**`≤860px` 由 `appearance.css` 统一设 `min-inline-size:9.82rem; justify-content:center`**，让版本徽标与「返回首页」胶囊同宽（实测约157.11px），三页操作组的三个按钮同宽、同高、同换行。实测≤860px：768 / 420px 控制组386.42×29.59px 单行；390 / 320px 折成「开关+主题配色」上一行、「版本 / 返回首页」下一行且右对齐，控制组宽分别为370 / 300px、高66.22px（三个控件高度29.59 / 29.48 / 29.44px）。>860px 桌面端不受该 min-width 规则影响；1440px 首页 / 友链页操作组379px、版本徽标宽约149.69px，版本历史页操作组325.53px。
+- `.site-footer__link`：inline-flex，gap 约 `0.35rem`，**三页 padding 必须统一为 `0.25rem 0.72rem`**；小胶囊（`border-radius:999px`），`--surface` 背景，等宽字体 `0.76rem`。首页、友链页在 `v1.0.7` 后显示小号页脚短哈希 `.site-footer__hash`（`data-commit-hash`、`aria-hidden="true"`，本地回退值 `c7888d9`，正式部署时替换为当次提交前 7 位），版本历史页仍为返回首页箭头+文字。**`≤860px` 由 `appearance.css` 统一设 `min-inline-size:9.82rem; justify-content:center`**，让版本徽标与「返回首页」胶囊同宽（实测约157.11px），三页操作组的三个按钮同宽、同高、同换行。实测≤860px：768 / 420px 控制组386.42×29.59px 单行；390 / 320px 折成「开关+主题配色」上一行、「版本 / 返回首页」下一行且右对齐，控制组宽分别为370 / 300px、高66.22px（三个控件高度29.59 / 29.48 / 29.44px）。>860px 桌面端不受该 min-width 规则影响；1440px 首页 / 友链页操作组379px、版本徽标宽约149.69px，版本历史页操作组325.53px。
 - 版本历史页是 `.site-footer__link href="index.html"`，文案「返回首页」，左侧为返回箭头图标；不要在版本历史页再加一个指向自身的版本历史徽标。
 
 ## 4. 主题与外观控件（页脚，共享 CSS/JS）
@@ -181,7 +181,7 @@ footer.site-footer
 - `--shell:60rem`，`--gap:clamp(0.85rem,2vw,1.15rem)`，`main` 为单列 grid。
 - **页首横幅**：`grid-template-columns:minmax(0,1fr) clamp(6.5rem,15vw,9.75rem)`，列距 `clamp(1.25rem,4vw,2.5rem)`，padding `clamp(1.5rem,4.6vw,3.25rem)`；左侧依次是带左箭头的胶囊 `.back-link`、H1「友情链接」（`clamp(2.5rem,6.8vw,4.25rem)`）、导语（最大宽度 34rem、`clamp(1rem,1.6vw,1.06rem)`）；右侧圆形头像最大9.75rem。
 - `≤560px`：`.hero__content{display:contents}`，第一行 `back-link` + 小头像（4.75rem），第二行大标题，第三行导语。
-- **已收录站点**：`.friends-panel` 纵向 flex，gap `0.72rem`、padding `clamp(1rem,2vw,1.4rem)`；头部 `.friends-panel__head` 两端居中，左侧 eyebrow `FRIEND LINKS` 与 h2「已收录站点」同行基线排列（标题 `clamp(1.2rem,2.2vw,1.45rem)`），右侧小号数量胶囊；导语 0.86rem/行高1.65。`ul.friends-list` 使用 **`repeat(auto-fill,minmax(min(100%,15rem),1fr))`**、gap `0.78rem`，每项是可整块点击的 `.friend-link`。`auto-fill` 会保留空网格轨道，因此只有一条友链时卡片也保持列宽，不被拉成整行大卡。实测 1440 / 1280 / 1024 为三列（1440px 单卡约296.1×94.3px，面板高218.1px；900px 仍三列），768 / 620 为两列（768px 单卡约344.8×92px），≤540px 为单列（390px 卡片约337.6×88.2px、320px约267.6×86.1px）。当前仅 BBiMax 一条（数量徽标「1 个站点」）。
+- **已收录站点**：`.friends-panel` 纵向 flex，gap `0.72rem`、padding `clamp(1rem,2vw,1.4rem)`；头部 `.friends-panel__head` 仅保留 h2「已收录站点」（`clamp(1.2rem,2.2vw,1.45rem)`）与右侧小号数量胶囊，两端对齐并垂直居中；不要再加入 `FRIEND LINKS` 英文眉题或多余包裹层。导语 0.86rem/行高1.65。`ul.friends-list` 使用 **`repeat(auto-fill,minmax(min(100%,15rem),1fr))`**、gap `0.78rem`，每项是可整块点击的 `.friend-link`。`auto-fill` 会保留空网格轨道，因此只有一条友链时卡片也保持列宽，不被拉成整行大卡。实测 1440 / 1280 / 1024 为三列（1440px 单卡约296.1×94.3px；900px 仍三列），768 / 620 为两列，≤540px 为单列（390px 卡片约337.6×88.2px、320px约267.6×86.1px）。当前仅 BBiMax 一条（数量徽标「1 个站点」）。
 - **交换友链卡片**：`.friends-apply` 横向 flex（图标 2.8rem 方在左、说明在右）；暖色边框、主题强调图标底。`≤400px` 收紧间距与图标至2.45rem、卡片内边距1.1rem。
 - `≤400px`：`.page-shell` 宽度规则同全局；`hero` padding-inline1.25rem。
 - **内容约定**：仅内部页脚链接为「返回首页」；所有友链外链均 `target="_blank" rel="noopener noreferrer"`；列表数量徽标与 `li` 数保持一致；交换友链邮箱使用 `mailto:` 链接。
@@ -200,8 +200,8 @@ footer.site-footer
 ```
 
 - `--shell:60rem`；首屏尺寸/结构与友链页相同，仅标题/导语/返回链接不同。H1「版本记录」、导语「记录萌芽の资料库的每一次改进，让每个版本都有迹可循。」
-- **版本概况 `.summary`**：语义化 `<dl>`，三列 `repeat(3,minmax(0,1fr))`，列间1px `--line` 竖线；每项 padding `clamp(0.95rem,2.4vw,1.25rem) clamp(1rem,2.6vw,1.55rem)`。第一项显示版本 `v1.0.6` + 小号短哈希 `.summary__hash`（`data-commit-hash`，本地回退值 `c7888d9`，发布时替换为当次提交短哈希）+ `正式版` 徽标；`最近更新 2026-12-31`；记录总数 `3 条记录`。`.summary__version` 字体 `clamp(0.9rem,1.75vw,1.08rem)`、等宽（1440px 实测版本宽60.8px、概况高91.4px）；`dt` `white-space:nowrap`。**`≤560px` .summary 改单列三行**，每项内部 `dt` 左、`dd` 右（flex space-between），列间竖线改顶部横线；768px 概况高84px，620px 三列时徽标自然换到第二行、概况高102.8px；≤560px 高148.9px，320px 时版本号、短哈希与徽标仍同一行且无溢出。
-- **正式版本区**：`section.history[aria-labelledby="stable-title"]`，标题 h2「正式版本」右侧小字「生产可用 · 始终展开」。内部唯一 `article.release.release--current.release--stable`（`id`/`aria-labelledby="release-current"`，带主题高亮轻微渐变、`--warm-line` 边框）。H3 为「全部正式版更新日志合并总览」，版本胶囊为 `v1.0.6`，日期 `2026-12-31`；全部正式版更新持续合并进同一张卡片的 `.release__changes` 列表，末端保留「验证」。顶部 `.release__versions` 用「合并范围」+「全部正式版 · 自 `v1.0.0` 起」；不再硬编码正式版总数或日志条目数，条目以当前卡片及 `CHANGELOG.md` 的同序配对为准。当前正式版卡片始终展开、只有一条。
+- **版本概况 `.summary`**：语义化 `<dl>`，三列 `repeat(3,minmax(0,1fr))`，列间1px `--line` 竖线；每项 padding `clamp(0.95rem,2.4vw,1.25rem) clamp(1rem,2.6vw,1.55rem)`。第一项显示版本 `v1.0.7` + 小号短哈希 `.summary__hash`（`data-commit-hash`，本地回退值 `c7888d9`，发布时替换为当次提交短哈希）+ `正式版` 徽标；`最近更新 2026-12-31`；记录总数 `3 条记录`。`.summary__version` 字体 `clamp(0.9rem,1.75vw,1.08rem)`、等宽（1440px 实测版本宽60.8px、概况高91.4px）；`dt` `white-space:nowrap`。**`≤560px` .summary 改单列三行**，每项内部 `dt` 左、`dd` 右（flex space-between），列间竖线改顶部横线；768px 概况高84px，620px 三列时徽标自然换到第二行、概况高102.8px；≤560px 高148.9px，320px 时版本号、短哈希与徽标仍同一行且无溢出。
+- **正式版本区**：`section.history[aria-labelledby="stable-title"]`，标题 h2「正式版本」右侧小字「生产可用 · 始终展开」。内部唯一 `article.release.release--current.release--stable`（`id`/`aria-labelledby="release-current"`，带主题高亮轻微渐变、`--warm-line` 边框）。H3 为「全部正式版更新日志合并总览」，版本胶囊为 `v1.0.7`，日期 `2026-12-31`；全部正式版更新持续合并进同一张卡片的 `.release__changes` 列表，末端保留「验证」。顶部 `.release__versions` 用「合并范围」+「全部正式版 · 自 `v1.0.0` 起」；不再硬编码正式版总数或日志条目数，条目以当前卡片及 `CHANGELOG.md` 的同序配对为准。当前正式版卡片始终展开、只有一条。
 - **版本归档区**：`section.history[aria-labelledby="archive-title"]`，标题 h2「版本归档」，副标题「测试版本 · 合并归档」。内部**仅一个** `details.test-archive`（不再带 `official-archive`），默认无 `open`。summary 为存档盒图标 + 标题行（`<code>v0.1.0-test.20</code>` + 胶囊「测试版归档」）+ 副信息「另含 v0.1.0-test.0 回溯基线 · 共 2 条测试记录」+ 右侧展开/收起箭头。**旧的 v1.0.0–v1.0.12 正式版归档卡片已删除，不要恢复。**
 - 展开后的 `.test-archive__body`（`--surface-muted` 底、顶部1px 边线、内边距 `clamp(.75rem,2.2vw,1.35rem)`）内是**单个** `ol.release-list`，含三条 `<li><article>`，顺序固定：
   1. `v0.1.0-test.20`（2026-12-22，最终测试版，当日20次更新汇总）
@@ -216,7 +216,7 @@ footer.site-footer
 
 - 根元素状态：`data-palette=shuangdi|xiafei|lihua`；`data-appearance=system|light|dark`；`data-mode=light|dark`。脚本初始默认 `{palette:'shuangdi', appearance:'system'}`；`localStorage` 键见 4.2。首次访问跟随系统；手动拨动开关后保存显式浅/深。
 - 主题变化优先用 View Transitions；菜单开合动画、主题滑块移动、箭头旋转、卡片过渡都受 `prefers-reduced-motion` 降级。不要引入依赖运动才能使用的信息。
-- 当前版本为 **`v1.0.6` 正式版**（最近更新 2026-12-31）。版本号格式是 `vMAJOR.MINOR.PATCH` 语义化版本：修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；**每次更新都递增版本号，不再附加日期码或迭代次数后缀。**页脚和版本概况显示 7 位部署短哈希（`data-commit-hash`、`.site-footer__hash`、`.summary__hash`）：源码静态回退值固定为 `c7888d9`，正式部署与 GitHub Pages 发布时替换为当次提交短哈希，不得手动改回退值或删除节点与样式。
+- 当前版本为 **`v1.0.7` 正式版**（最近更新 2026-12-31）。版本号格式是 `vMAJOR.MINOR.PATCH` 语义化版本：修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；**每次更新都递增版本号，不再附加日期码或迭代次数后缀。**页脚和版本概况显示 7 位部署短哈希（`data-commit-hash`、`.site-footer__hash`、`.summary__hash`）：源码静态回退值固定为 `c7888d9`，正式部署与 GitHub Pages 发布时替换为当次提交短哈希，不得手动改回退值或删除节点与样式。
 - 全部正式版更新日志已合并到当前正式版的唯一卡片，条目与 `CHANGELOG.md` 当前正式版逐条同序成对、数量由内容决定，不硬编码；「版本归档」仅保留 2 条测试版本，不再新增或恢复独立正式版归档。页脚操作组固定位置不随版本号改变。
 - 术语：只写「正式版」，不要写「正式上线版」；版本归档、历史记录、主题配色等名称与第5节现状一致。
 - 发布：仓库只保留静态网页及其维护文档，不包含上传/部署脚本或 CI 配置。打包时只包含运行时文件（三 HTML、appearance.css/js、images/），新增文档不进生产包，也不要从站点页面链接到未发布的文档。
@@ -259,3 +259,4 @@ footer.site-footer
 | 2026-12-31 | 统一正式版更新日志排版：桌面端每条改为 7.2rem 固定标签列与 minmax(0,1fr) 正文列、间距1rem、上下内边距0.62rem，标签等宽居中、正文同一起始线，相邻条目加细分隔线；≤520px 标签在上、正文满宽，保持细分隔线和统一内边距。 |
 | 2026-12-31 | 精简版本页底部说明框：只保留当前正式版与短哈希标识本次发布，以及本页汇总全部正式版日志、测试版本仅作历史记录；移除版本递增细则、源码回退值、发布实现等长解释。 |
 | 2026-12-31 | 精简友链页布局：已收录站点区标题改为与 FRIEND LINKS 同行，收紧面板内边距、导语、数量胶囊与卡片留白；friend-link 的标记块缩至2.8rem、箭头1.9rem，列表改用 auto-fill minmax(15rem,1fr) 并固定空轨道，1440px三列、768px两列、≤540px单列；单卡约296×94px，面板高约218px。 |
+| 2026-12-31 | 移除友链页已收录站点区的英文眉题及多余包裹层：h2「已收录站点」与右侧数量胶囊直接两端对齐，删除 eyebrow 及相关样式；紧凑卡片与多列网格规则保持不变。 |
