@@ -2,7 +2,7 @@
   萌芽の资料库 · 主题配色、外观模式与渐变样式 appearance.css
   =============================================================================
   · 三套主题配色：霜地 #E2F0CB（默认，浅色与无脚本深色变量位于页面内联样式）、
-    霞绯 #FF6B6B、灼华 #FF5C7F；每套都提供浅色与深色变量。
+    灼华 #FF5C7F；每套都提供浅色与深色变量。
   · 主题配色源自「中国色」https://zhongguose.com/ ；页脚与样式注释保留来源说明。
   · 页脚主题操作组依次为浅深切换开关、主题配色文字下拉与历史记录入口；appearance.js 写入 data-palette、data-appearance 与 data-mode。
   · 渐变、流动光晕与 View Transitions 让配色切换和动效更连贯；未启用脚本时，
@@ -60,7 +60,7 @@
 
 /* =============================================================================
    2. 新增主题配色（浅色与深色分别成套）
-   霞绯 #FF6B6B、灼华 #FF5C7F；默认的霜地继续使用页面内联变量，
+   灼华 #FF5C7F；默认的霜地继续使用页面内联变量，
    并在 :root[data-mode="dark"] 中保存其深色变量。
    ============================================================================= */
 
@@ -72,98 +72,11 @@
   --halo-4: #72a58b;
 }
 
-:root[data-palette="xiafei"] {
-  --halo-1: #fff8ed;
-  --halo-2: #ffe3c8;
-  --halo-3: #ffbfad;
-  --halo-4: #d67880;
-}
-
 :root[data-palette="zhuohua"] {
   --halo-1: #fff6f8;
   --halo-2: #ffe0e8;
   --halo-3: #ffb6c8;
   --halo-4: #d97a96;
-}
-
-/* 霞绯 #FF6B6B · 浅色 */
-:root[data-palette="xiafei"] {
-  --page: #fff0ed;
-  --surface: #fffaf8;
-  --surface-soft: #ffe7e1;
-  --surface-muted: #fff3ef;
-  --ink: #3b1920;
-  --ink-soft: #704651;
-  --ink-faint: #7e5661;
-  --line: rgba(91, 36, 47, 0.13);
-  --line-strong: rgba(91, 36, 47, 0.27);
-  --accent: #bd3a47;
-  --accent-strong: #9f2834;
-  --accent-soft: #ffddd6;
-  --accent-line: rgba(159, 40, 52, 0.35);
-  --focus-ring: #a82a3a;
-  --glow-warm: rgba(255, 164, 111, 0.28);
-  --glow-green: rgba(255, 107, 107, 0.19);
-  --shadow: 0 24px 60px rgba(77, 26, 35, 0.14);
-  --shadow-soft: 0 10px 28px rgba(77, 26, 35, 0.07);
-  --hero-a: #321526;
-  --hero-b: #8f2d43;
-  --hero-c: #9a3c45;
-  --hero-ink: #fff7f2;
-  --hero-soft: rgba(255, 247, 242, 0.86);
-  --gold: #ffd2b0;
-  --gold-strong: #934032;
-  --gold-soft: #ffe4d0;
-  --gold-ink: #87342a;
-  --warm: #fff0e4;
-  --warm-line: rgba(135, 50, 42, 0.20);
-  --warm-glow: rgba(255, 255, 255, 0.55);
-  --cta-bg: #ac3042;
-  --cta-hover: #862034;
-  --cta-ink: #fff9f5;
-  --chip-bg: rgba(59, 25, 32, 0.05);
-  --selection-bg: #ffc8c1;
-  --selection-ink: #3d111a;
-}
-
-/* 霞绯 #FF6B6B · 深色 */
-:root[data-palette="xiafei"][data-mode="dark"] {
-  --page: #190d13;
-  --surface: #26141c;
-  --surface-soft: #301a24;
-  --surface-muted: #2b1720;
-  --ink: #fff0ee;
-  --ink-soft: #d8b6bd;
-  --ink-faint: #ba96a2;
-  --line: rgba(255, 233, 235, 0.13);
-  --line-strong: rgba(255, 233, 235, 0.27);
-  --accent: #ff9095;
-  --accent-strong: #ffb4b5;
-  --accent-soft: #48232d;
-  --accent-line: rgba(255, 180, 181, 0.35);
-  --focus-ring: #ffd0cc;
-  --glow-warm: rgba(255, 141, 107, 0.15);
-  --glow-green: rgba(255, 107, 107, 0.14);
-  --shadow: 0 26px 70px rgba(0, 0, 0, 0.34);
-  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.17);
-  --hero-a: #2c1020;
-  --hero-b: #7d2940;
-  --hero-c: #993f44;
-  --hero-ink: #fff7f4;
-  --hero-soft: rgba(255, 247, 244, 0.84);
-  --gold: #ffd3b4;
-  --gold-strong: #ffc9b0;
-  --gold-soft: #4b2a27;
-  --gold-ink: #ffd1b5;
-  --warm: #2e1b1e;
-  --warm-line: rgba(255, 187, 162, 0.18);
-  --warm-glow: rgba(255, 155, 128, 0.08);
-  --cta-bg: #ffaeb0;
-  --cta-hover: #ffc8c4;
-  --cta-ink: #3a111a;
-  --chip-bg: rgba(255, 236, 232, 0.055);
-  --selection-bg: #6f2839;
-  --selection-ink: #fff0ec;
 }
 
 /* 灼华 #FF5C7F · 浅色 */
@@ -249,7 +162,7 @@
 /* =============================================================================
    3. 渐变主题、流动光晕与平滑颜色过渡
    -----------------------------------------------------------------------------
-   默认的霜地与霞绯、灼华都使用同一套渐变规则：
+   默认的霜地与灼华都使用同一套渐变规则：
    首屏渐变缓慢流动、标题与按钮使用渐变着色。
    颜色切换时由 appearance.js 调用 View Transitions（若支持）做整页淡入淡出；
    其余浏览器仍有组件级的颜色、边框与阴影过渡。以下所有动画都尊重
@@ -260,7 +173,7 @@
   --ease-theme: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* 首屏：三色渐变（霜地、霞绯、灼华都提供第三色）+ 流动光带。 */
+/* 首屏：三色渐变（霜地与灼华都提供第三色）+ 流动光带。 */
 .hero {
   position: relative;
   isolation: isolate;
