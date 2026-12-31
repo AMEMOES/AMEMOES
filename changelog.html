@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   萌芽の资料库 · 版本历史页
-  · 当前版本：1.0.2（261231.2）（正式版）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。版本规则与快速更新约定见 README.md 与 AGENTS.md。
+  · 当前版本：v1.0.3（正式版）；纯静态 HTML + 原生主题与外观脚本，无第三方依赖。版本规则与快速更新约定见 README.md 与 AGENTS.md。
   · 全部正式版更新日志合并在「正式版本」区的唯一卡片中并始终展开；测试版按日归并后收进折叠归档并注明“当日 N 次更新”。发布时同步本页、CHANGELOG.md 与首页页脚。
   · 三套主题配色、渐变与外观切换、深色模式和图标路径均与首页保持一致，所有资源均为本地文件。
 -->
@@ -1187,7 +1187,8 @@
         <div class="summary__item">
           <dt>当前版本</dt>
           <dd class="summary__release">
-            <span class="summary__version">1.0.2（261231.2）</span>
+            <span class="summary__version">v1.0.3</span>
+            <span class="summary__hash" data-commit-hash title="GitHub 提交短哈希">c7888d9</span>
             <span class="summary__stage">正式版</span>
           </dd>
         </div>
@@ -1210,7 +1211,7 @@
 
         <article class="release release--current release--stable" aria-labelledby="release-current">
           <div class="release__meta">
-            <span class="release__version">1.0.2（261231.2）</span>
+            <span class="release__version">v1.0.3</span>
             <span class="release__badge">正式版</span>
             <time datetime="2026-12-31">2026年12月31日</time>
           </div>
@@ -1220,7 +1221,7 @@
             <span>全部正式版 · 自 <code>v1.0.0</code> 起</span>
           </p>
           <ul class="release__changes">
-            <li><span class="change-tag">版本号</span><p>版本号格式改为 <code>MAJOR.MINOR.PATCH（YYMMDD.迭代次数）</code>，当前正式版为 <code>1.0.2（261231.2）</code>。括号前按改动范围递增（常规更新递增 PATCH、功能新增递增 MINOR、不兼容调整递增 MAJOR）；括号内 <code>YYMMDD</code> 为更新当天的两位年、两位月、两位日，点号后为迭代次数。<strong>每次更新都要填入当天日期码、递增括号前版本号并递增迭代次数</strong>；不再使用 <code>v</code> 前缀，也不再在页面显示部署短哈希。全部正式版更新日志合并至当前版本，不再单设正式版归档。</p></li>
+            <li><span class="change-tag">版本号</span><p>正式版采用 <code>vMAJOR.MINOR.PATCH</code> 语义化格式，当前正式版为 <code>v1.0.3</code>。修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；每次更新都递增版本号，不再使用日期码或迭代次数后缀。页脚和版本概况在版本号后显示 7 位提交短哈希；源码静态回退值为 <code>c7888d9</code>，正式站点和 GitHub Pages 发布时替换为当次提交短哈希。全部正式版更新日志合并至当前版本，不再单设正式版归档。</p></li>
             <li><span class="change-tag">正式版基线</span><p>采用语义化 HTML5 与原生 CSS / JavaScript，零框架、零第三方依赖；补齐 <code>lang</code>、<code>viewport</code>、唯一 <code>h1</code>、<code>time</code> 与 <code>mailto:</code>，加入跳过导航、键盘焦点、<code>aria-*</code> 状态、装饰图形隐藏、<code>prefers-reduced-motion</code> 与强制高对比度回退。使用本地多尺寸图标与 1024px 立绘（WebP 优先、PNG 回退），从 320px 起完成响应式适配。</p></li>
             <li><span class="change-tag">主题与外观</span><p>提供霜地（默认）<code>#E2F0CB</code>、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code> 三套主题，每套均有浅色、深色变量；默认外观跟随系统，手动切换后持久化并跨页、跨标签页同步。首屏三色渐变、霜点 / 星点纹样与柔光、渐变标题、卡片斜向渐变、按钮、边框、头像光环和阴影随主题联动；切换采用 View Transitions，并遵守 <code>prefers-reduced-motion</code>。</p></li>
             <li><span class="change-tag">主题控件</span><p>页脚右侧依次为浅深开关、带可见「主题配色：」标签的纯文字下拉、历史记录（版本历史页为「返回首页」）入口，三者同组右对齐并垂直居中。菜单在按钮上方展开，列出霜地 / 霞绯 / 梨花白，当前项高亮，支持方向键、Esc 与点击外部关闭；当前配色名使用固定的 <code>3.05em</code> 槽位，切换「梨花白」不会撑宽按钮或右侧列。窄屏下版本徽标与返回首页入口等宽，三个操作控件按相同规则换行。</p></li>
@@ -1230,8 +1231,9 @@
             <li><span class="change-tag">更新信息与页脚</span><p>首页「本页内容于2026年12月31日更新，马到成功！愿伟大的祖国更加繁荣昌盛！」移到页脚主题操作组正上方，字号、行高、内边距与间距收紧并与操作组等宽右对齐；页面左列依次展示 ICP 备案、版权、配色来源与友情链接，首页左右两列顶部对齐。</p></li>
             <li><span class="change-tag">配色说明</span><p>主题配色注明源自「<a href="https://zhongguose.com/" target="_blank" rel="noopener noreferrer">中国色</a>」，三页页脚列出实际采用的霜地 <code>#E2F0CB</code>、霞绯 <code>#FF6B6B</code>、梨花白 <code>#F8F5F0</code>，色名与色值成组不换行。</p></li>
             <li><span class="change-tag">移动端</span><p>从 320px 起的窄屏布局统一细节：资料与群组按可用宽度依次单列，版本历史日志在 <code>≤520px</code> 改为标签在上、正文占满卡片宽度；归档中的站点与配色来源链接沿用主题强调色；三页页脚操作组在 <code>≤860px</code> 使用相同尺寸与换行规则。</p></li>
-            <li><span class="change-tag">历史调整</span><p>正式版历史中试验并回退的六套临时主题、渐变透明边框、右下角调色盘与首页底部大友链卡等方案已移除，不作为当前功能；旧版版本号、部署短哈希与自动发布流程亦停止使用。</p></li>
-            <li><span class="change-tag">更新机制</span><p>建立快速更新机制：版本号、日期码、迭代次数与当前版本说明由同一流程同步，HTML 与 Markdown 日志以相同标签和正文成对维护；实际改动按范围选择轻量一致性检查或完整响应式与对比度回归。生产包、校验和与发布说明按完整版本标识生成，不再手工重复替换，也不再硬编码日志条目数或正式版总数。</p></li>
+            <li><span class="change-tag">历史调整</span><p>正式版历史中试验并回退的六套临时主题、渐变透明边框、右下角调色盘与首页底部大友链卡等方案已移除，不作为当前功能；旧版版本号与自动发布流程亦停止使用，部署短哈希保留用于展示当前提交。</p></li>
+            <li><span class="change-tag">更新机制</span><p>建立快速更新机制：版本号、当前版本说明与发布短哈希由同一流程维护，HTML 与 Markdown 日志以相同标签和正文成对维护；实际改动按范围选择轻量一致性检查或完整响应式与对比度回归。生产包、校验和与发布说明按完整版本标识生成，不再手工重复替换，也不再硬编码日志条目数或正式版总数。</p></li>
+            <li><span class="change-tag">版本显示</span><p>版本号恢复为 vMAJOR.MINOR.PATCH，只按语义化规则递增，不再附带日期码或迭代次数；页脚与版本概况恢复 7 位提交短哈希，源码保留固定回退值，正式站点与 GitHub Pages 发布时写入当次提交短哈希。</p></li>
             <li><span class="change-tag">验证</span><p>完成 121 个宽度无溢出与版式回归、三套主题浅深模式的切换与持久化、减弱动效、键盘焦点、六种主题组合的对比度审计，以及线上三页与静态资源检查。</p></li>
           </ul>
         </article>
@@ -1332,7 +1334,7 @@
 
       <!-- 版本说明：只保留版本号规则与日志归档约定。 -->
       <aside class="version-note" aria-label="版本说明">
-        <p><strong>版本规则：</strong>当前为正式版 <code>1.0.2（261231.2）</code>，版本号格式为 <code>MAJOR.MINOR.PATCH（YYMMDD.迭代次数）</code>：括号前按改动范围递增（常规更新递增 PATCH、功能新增递增 MINOR、不兼容调整递增 MAJOR）；括号内 <code>YYMMDD</code> 为两位年、两位月、两位日，点号后为迭代次数；<strong>每次更新都要填入当天日期码、递增括号前版本号并递增迭代次数，不得保留占位或沿用旧值。</strong>当前 <code>YYMMDD</code> 为 <code>261231</code>、迭代次数为 <code>2</code>。不再使用 <code>v</code> 前缀和部署短哈希。</p>
+        <p><strong>版本规则：</strong>当前为正式版 <code>v1.0.3</code>，版本号格式为 <code>vMAJOR.MINOR.PATCH</code> 语义化版本：修复和常规调整递增 PATCH，功能新增递增 MINOR，重大变更递增 MAJOR；<strong>每次更新都递增版本号，不再附加日期码或迭代次数后缀。</strong>页脚与版本概况显示 7 位部署短哈希：源码静态回退值为 <code>c7888d9</code>，正式站点和 GitHub Pages 发布时替换为当次提交短哈希。旧占位版本号不得恢复。</p>
         <p><strong>日志归档：</strong>全部正式版更新日志已合并到上方唯一的「正式版本」卡片，不再单设正式版归档；下方仅保留 2 条测试版本记录，测试版本不用于生产环境。</p>
       </aside>
     </main>
